@@ -153,7 +153,8 @@ function checkVi(ans,w){const a=nVi(ans);if(!a)return 0;const parts=[nVi(w.v),..
 let ZH=null;const pickV=()=>{try{const vs=speechSynthesis.getVoices();ZH=vs.find(v=>/zh[-_]CN/i.test(v.lang)&&/natural|online|neural/i.test(v.name))||vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}catch(e){}};
 try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
 let sayT=0;
-function say(t){try{const s=speechSynthesis;const go=()=>{const u=new SpeechSynthesisUtterance(t.replace(/…/g,''));u.lang='zh-CN';u.rate=.85;u.volume=.9;if(!ZH)pickV();if(ZH)u.voice=ZH;s.speak(u)};
+let AU=null;function gtts(t){try{if(AU)AU.pause();AU=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-CN&ttsspeed=0.85&q='+encodeURIComponent(t.replace(/…/g,'')));AU.play().catch(()=>{})}catch(e){}}
+function say(t){if(!ZH)pickV();if(!ZH){gtts(t);return}try{const s=speechSynthesis;const go=()=>{const u=new SpeechSynthesisUtterance(t.replace(/…/g,''));u.lang='zh-CN';u.rate=.85;u.volume=.9;if(!ZH)pickV();if(ZH)u.voice=ZH;s.speak(u)};
   clearTimeout(sayT);if(s.speaking||s.pending){s.cancel();sayT=setTimeout(go,120)}else go()}catch(e){}}
 const groups=["Chào hỏi & giao tiếp", "Người & đại từ", "Quốc gia & ngôn ngữ", "Số đếm & tiền", "Thời gian", "Vị trí & địa điểm", "Phương tiện đi lại", "Ăn uống & mua bán", "Học tập & công việc", "Sở thích & hoạt động", "Từ hỏi, hư từ & tính từ"];
 $('set').innerHTML=`<option value="*">Tất cả (${ALL.length} từ)</option>`+groups.map(g=>`<option value="${esc(g)}">${esc(g)} (${ALL.filter(w=>w.g===g).length})</option>`).join('');
