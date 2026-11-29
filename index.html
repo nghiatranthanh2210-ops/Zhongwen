@@ -102,6 +102,10 @@ select{font-size:16px;max-width:100%}
 .chip{font-family:"Noto Serif SC",serif;font-size:22px;min-height:48px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}.chip.on{border-color:var(--red)}
 .btn:disabled,.chip:disabled{opacity:.55;cursor:not-allowed}
 .spk{display:flex;justify-content:center;margin:6px 0 16px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}.swc{display:flex;flex-direction:column;align-items:center;gap:4px}
+.swt{width:120px;height:120px;border:1px solid var(--line);border-radius:10px;background:var(--bg) linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat;position:relative}
+.swt::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat;pointer-events:none}
+.plist li{cursor:pointer}.plist li.on{background:color-mix(in srgb,var(--red) 8%,transparent)}
 .form{display:grid;gap:6px;max-width:360px}.form input{font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:16px 0 6px}.dd{border:1px solid var(--line);border-radius:10px;padding:6px 0;text-align:center;font-size:13px;display:flex;flex-direction:column}.dd.on{background:var(--okbg);border-color:var(--ok)}.dd.td{outline:2px solid var(--red);outline-offset:1px}.spk button{width:96px;height:96px;border-radius:50%;font-size:40px;border:2px solid var(--red);background:var(--bg);cursor:pointer}
 @media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:84px}}
@@ -234,6 +238,29 @@ function exam(){clearInterval(examT);const w=words();if(w.length<8)return empty(
       keyH=null;$('ag').onclick=exam};
     next()}}
 
+/* ---------- THỨ TỰ NÉT (Hanzi Writer) ---------- */
+let SW=[],hwLoading=null;
+function loadHW(){if(window.HanziWriter)return Promise.resolve();if(hwLoading)return hwLoading;
+  hwLoading=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js';sc.onload=res;sc.onerror=()=>{hwLoading=null;rej()};document.head.appendChild(sc)});return hwLoading}
+function strokeHint(){const g=$('gram');if(!g)return;g.classList.remove('hide');SW=[];
+  g.innerHTML=`<h2>Thứ tự nét</h2><p class="small">Viết xong từ nào thì bấm vào ô đáp án (hoặc ✓) của từ đó để xem cách viết từng nét và tập viết lại.</p>`}
+function stroke(w){const g=$('gram');if(!g)return;g.classList.remove('hide');const ch=[...w.h].filter(c=>/[一-鿿]/.test(c));
+  g.innerHTML=`<h2>Thứ tự nét</h2><p class="small" style="margin:0 0 10px"><b>${esc(w.v)}</b> · <span style="color:var(--red)">${esc(w.p)}</span></p>
+  <div class="sw">${ch.map((c,i)=>`<div class="swc"><div id="sw${i}" class="swt"></div><span class="small" id="swn${i}">${esc(c)}</span></div>`).join('')}</div>
+  <div class="bar" style="margin-top:12px"><button class="btn pri" id="swa">▶ Xem từng nét</button><button class="btn" id="swq">✍ Tập viết</button></div>
+  <p class="small" id="swm" style="margin-top:8px">Nét màu đỏ là bộ thủ. Bấm "Tập viết" rồi vẽ từng nét bằng chuột hoặc ngón tay.</p>`;
+  SW=[];const ink=getComputedStyle(document.body).color;
+  loadHW().then(()=>{if(!$('swa'))return;ch.forEach((c,i)=>{const el=$('sw'+i);if(!el)return;
+      SW.push(HanziWriter.create(el,c,{width:120,height:120,padding:8,showOutline:true,strokeColor:ink,radicalColor:'#d42a20',outlineColor:'rgba(128,128,128,.28)',drawingColor:ink,drawingWidth:12,strokeAnimationSpeed:1,delayBetweenStrokes:300,showHintAfterMisses:2,
+        onLoadCharDataSuccess:d=>{const n=$('swn'+i);if(n)n.textContent=c+' · '+d.strokes.length+' nét'},
+        onLoadCharDataError:()=>{const m=$('swm');if(m)m.textContent='Không tải được dữ liệu nét chữ. Mở app bằng link GitHub và kiểm tra mạng.'}}))});
+    let busy=false;
+    $('swa').onclick=async()=>{if(busy)return;busy=true;for(const wr of SW){await new Promise(r=>wr.animateCharacter({onComplete:r}))}busy=false};
+    $('swq').onclick=()=>{const m=$('swm');m.textContent='Vẽ từng nét theo đúng thứ tự. Sai 2 lần máy sẽ nháy gợi ý.';let i=0,miss=0;
+      const next=()=>{if(i>=SW.length){m.textContent=miss?`✓ Xong cả từ, sai ${miss} nét. Tập lại cho thuộc nhé.`:'✓ Viết đúng hết các nét! +5 điểm';if(!miss)gain(5);return}
+        SW[i++].quiz({onMistake:()=>miss++,onComplete:next})};next()};
+  }).catch(()=>{const m=$('swm');if(m)m.textContent='Không tải được bộ hướng dẫn nét. Mở app bằng link GitHub (không chạy được trong Claude) và kiểm tra mạng.'})}
+
 /* ---------- VIẾT RA GIẤY: danh sách từ ngẫu nhiên ---------- */
 let P={n:store.get('paper-n',10),dir:store.get('paper-dir','h'),py:store.get('paper-py',true),list:null,src:null};
 function paper(re){const w=words();if(!w.length)return empty();if(re||!P.list||P.src!==w){P.src=w;P.list=shuf(w).slice(0,Math.min(P.n,w.length))}drawPaper()}
@@ -245,13 +272,15 @@ function drawPaper(){const H=P.dir==='h';
   <ol class="plist">${P.list.map((w,k)=>`<li><span class="no">${k+1}.</span>${H?`<span class="cue"><b>${esc(w.v)}</b>${P.py?`<span>${esc(w.p)}</span>`:''}</span><span class="ans hid" data-k="${k}" title="Bấm để xem đáp án">${esc(w.h)}</span>`:`<span class="ans" style="cursor:default">${esc(w.h)}</span><span class="cue ans hid v" data-k="${k}" title="Bấm để xem đáp án" style="display:block;font-size:16px"><b>${esc(w.v)}</b><span>${esc(w.p)}</span></span>`}<button class="mk" data-k="${k}" aria-label="Viết đúng">✓</button></li>`).join('')}</ol>
   <p class="small" style="margin-top:12px" id="psum"></p>`;
   const sum=()=>{const n=st.querySelectorAll('.mk.on').length;$('psum').textContent=n?`Viết đúng ${n}/${P.list.length} từ.`:''};
-  st.querySelectorAll('.ans.hid').forEach(a=>a.onclick=()=>{if(a.classList.contains('hid')){a.classList.remove('hid');say(P.list[+a.dataset.k].h)}});
-  st.querySelectorAll('.mk').forEach(b=>b.onclick=()=>{const on=!b.classList.contains('on');b.classList.toggle('on',on);if(on){gain(5);const a=st.querySelector(`.ans.hid[data-k="${b.dataset.k}"]`);if(a)a.classList.remove('hid')}sum()});
+  const pick=k=>{st.querySelectorAll('.plist li').forEach((li,j)=>li.classList.toggle('on',j===k));stroke(P.list[k])};
+  st.querySelectorAll('.plist li').forEach((li,k)=>li.addEventListener('click',e=>{if(e.target.closest('.mk'))return;const a=li.querySelector('.ans.hid');if(H&&a)return;pick(k)}));
+  st.querySelectorAll('.ans.hid').forEach(a=>a.onclick=()=>{if(a.classList.contains('hid')){a.classList.remove('hid');say(P.list[+a.dataset.k].h)}pick(+a.dataset.k)});
+  st.querySelectorAll('.mk').forEach(b=>b.onclick=()=>{const on=!b.classList.contains('on');b.classList.toggle('on',on);if(on){gain(5);const a=st.querySelector(`.ans.hid[data-k="${b.dataset.k}"]`);if(a)a.classList.remove('hid')}pick(+b.dataset.k);sum()});
   $('pn').onchange=()=>{P.n=+$('pn').value;store.set('paper-n',P.n);paper(true)};
   $('pd').onclick=()=>{P.dir=H?'v':'h';store.set('paper-dir',P.dir);drawPaper()};
   if($('pp'))$('pp').onclick=()=>{P.py=!P.py;store.set('paper-py',P.py);drawPaper()};
-  $('pa').onclick=()=>st.querySelectorAll('.ans.hid').forEach(a=>a.classList.remove('hid'));
-  $('pr').onclick=()=>paper(true);keyH=null}
+  $('pa').onclick=()=>{st.querySelectorAll('.ans.hid').forEach(a=>a.classList.remove('hid'));pick(0)};
+  $('pr').onclick=()=>paper(true);keyH=null;H?strokeHint():pick(0)}
 
 /* ---------- THẺ GHI NHỚ ---------- */
 let C={list:[],i:0,front:'h'};
