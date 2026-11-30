@@ -105,6 +105,7 @@ select{font-size:16px;max-width:100%}
 .sw{display:flex;flex-wrap:wrap;gap:10px}.swc{display:flex;flex-direction:column;align-items:center;gap:4px}
 .swt{width:120px;height:120px;border:1px solid var(--line);border-radius:10px;background:var(--bg) linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat;position:relative}
 .swt::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat;pointer-events:none}
+.gp summary{cursor:pointer}.gram details .gt td{font-size:13.5px}.gt td.tn{white-space:nowrap}
 .plist li{cursor:pointer}.plist li.on{background:color-mix(in srgb,var(--red) 8%,transparent)}
 .form{display:grid;gap:6px;max-width:360px}.form input{font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:16px 0 6px}.dd{border:1px solid var(--line);border-radius:10px;padding:6px 0;text-align:center;font-size:13px;display:flex;flex-direction:column}.dd.on{background:var(--okbg);border-color:var(--ok)}.dd.td{outline:2px solid var(--red);outline-offset:1px}.spk button{width:96px;height:96px;border-radius:50%;font-size:40px;border:2px solid var(--red);background:var(--bg);cursor:pointer}
@@ -289,6 +290,48 @@ function drawPaper(){const H=P.dir==='h';
     if(w){st.querySelectorAll('.plist li').forEach(li=>li.classList.remove('on'));stroke(w)}else{const g=$('gram');g.classList.remove('hide');g.innerHTML='<h2>Thứ tự nét</h2><p class="small">Không tìm thấy từ này trong 300 từ của app.</p>'}};
   $('pr').onclick=()=>paper('new');keyH=null;H?strokeHint():pick(0)}
 
+/* ---------- PHÁT ÂM: cách đọc từng âm + biến âm ---------- */
+const TM={'ā':['a',1],'á':['a',2],'ǎ':['a',3],'à':['a',4],'ē':['e',1],'é':['e',2],'ě':['e',3],'è':['e',4],'ī':['i',1],'í':['i',2],'ǐ':['i',3],'ì':['i',4],'ō':['o',1],'ó':['o',2],'ǒ':['o',3],'ò':['o',4],'ū':['u',1],'ú':['u',2],'ǔ':['u',3],'ù':['u',4],'ǖ':['ü',1],'ǘ':['ü',2],'ǚ':['ü',3],'ǜ':['ü',4]};
+const INI=['zh','ch','sh','b','p','m','f','d','t','n','l','g','k','h','j','q','x','r','z','c','s','y','w'];
+const FIN=['iang','iong','uang','ueng','ang','eng','ing','ong','ian','iao','uai','uan','üan','ai','ei','ao','ou','an','en','in','un','ün','ia','ie','iu','ua','uo','ui','üe','ue','er','a','o','e','i','u','ü'];
+function segPy(py){const out=[];py.toLowerCase().replace(/…/g,' ').split(/[\s'’·\-,.?!，？]+/).filter(Boolean).forEach(ck=>{let b='';const tn=[];for(const ch of ck){const t=TM[ch];b+=t?t[0]:ch;tn.push(t?t[1]:0)}
+  let i=0;while(i<b.length){if(b[i]==='r'&&out.length&&(i+1>=b.length||!/[aeiouü]/.test(b[i+1]))){out[out.length-1].er=true;i++;continue}let ini='';for(const c of INI)if(b.startsWith(c,i)){ini=c;break}const j=i+ini.length;let fin='';
+    for(const f of FIN){if(!b.startsWith(f,j))continue;const nx=b[j+f.length];if(/(n|ng|r)$/.test(f)&&nx&&/[aeiouü]/.test(nx))continue;fin=f;break}
+    if(!fin){if(b[j]==='r'&&out.length){out[out.length-1].er=true;i=j+1;continue}i++;continue}
+    const end=j+fin.length;out.push({ini,fin,tone:tn.slice(i,end).find(x=>x)||5,raw:[...ck].slice(i,end).join('')});i=end}});return out}
+const IT={b:'gần "p" nhẹ, không bật hơi',p:'"p" bật hơi mạnh',m:'như "m"',f:'như "ph"',d:'gần "t", không bật hơi',t:'"th" bật hơi',n:'như "n"',l:'như "l"',g:'gần "c/k", không bật hơi',k:'"kh" bật hơi mạnh',h:'"h" khàn trong cổ, gần "kh"',j:'gần "ch", mặt lưỡi chạm lợi dưới',q:'"ch" bật hơi mạnh',x:'gần "x", lưỡi phẳng',zh:'"tr" uốn lưỡi, không bật hơi',ch:'"tr" uốn lưỡi, bật hơi',sh:'"s" uốn lưỡi',r:'"r" uốn lưỡi nhẹ, gần "d"',z:'"ch" lưỡi phẳng (như "dz")',c:'"x" bật hơi (như "ts")',s:'như "x"',y:'đọc như "i"',w:'đọc như "u"'};
+const FT={a:'"a"',o:'"ô" (bo ≈ "bua")',e:'"ơ" sâu trong cổ',i:'"i"',u:'"u"','ü':'tròn môi đọc "uy"',ai:'"ai"',ei:'"ây"',ao:'"ao"',ou:'"âu"',an:'"an"',en:'"ân"',ang:'"ang"',eng:'"âng"',ong:'"ung"',er:'"ơ" rồi uốn lưỡi',ia:'"ia"',ie:'"iê"',iao:'"iao"',iu:'"iêu" (viết tắt của iou)',ian:'"iên" (không đọc "ian")',in:'"in"',iang:'"iang"',ing:'"inh"',iong:'"iung"',ua:'"oa"',uo:'"uô"',uai:'"oai"',ui:'"uây" (viết tắt của uei)',uan:'"oan"',un:'"uân" (viết tắt của uen)',uang:'"oang"',ueng:'"uâng"','üe':'"uê" tròn môi','üan':'"uyên"','ün':'"uyn"',ue:'"uê" tròn môi'};
+function finTip(ini,fin){if(fin==='i'&&['z','c','s'].includes(ini))return '"ư", không đọc "i"';if(fin==='i'&&['zh','ch','sh','r'].includes(ini))return '"ư" uốn lưỡi, không đọc "i"';
+  if(['j','q','x','y'].includes(ini)){if(fin==='u')return 'u ở đây là ü: tròn môi đọc "uy"';if(fin==='un')return '"uyn" (u ở đây là ü)';if(fin==='uan')return '"uyên" (u ở đây là ü)';if(fin==='ue')return '"uê" tròn môi'}
+  if(ini==='y'){const Y={e:'"iê"',an:'"iên"',ou:'"iêu"',ong:'"iung"',a:'"ia"',ao:'"iao"'};if(Y[fin])return Y[fin]}
+  if(ini==='w'){const W={o:'"uô"',ei:'"uây"',en:'"uân"',eng:'"uâng"',a:'"oa"',ai:'"oai"',an:'"oan"',ang:'"oang"'};if(W[fin])return W[fin]}
+  return FT[fin]||''}
+const TN={1:['ˉ','ngang, cao, giữ đều'],2:['ˊ','đi lên, như dấu sắc'],3:['ˇ','xuống thấp rồi lên'],4:['ˋ','đi xuống mạnh, dứt khoát'],5:['·','nhẹ: ngắn, không nhấn']};
+const PSHEET=`<p class="small" style="margin:10px 0 4px"><b>Thanh điệu</b></p><table class="gt"><tbody>
+<tr><td class="py">mā</td><td>1: ngang, cao, giữ đều</td></tr><tr><td class="py">má</td><td>2: đi lên, như dấu sắc</td></tr><tr><td class="py">mǎ</td><td>3: xuống thấp rồi lên; trong câu thường chỉ đọc thấp</td></tr><tr><td class="py">mà</td><td>4: đi xuống mạnh, dứt khoát</td></tr><tr><td class="py">ma</td><td>nhẹ: ngắn, không nhấn</td></tr></tbody></table>
+<p class="small" style="margin:10px 0 4px"><b>Cặp phụ âm không bật hơi / bật hơi</b></p><table class="gt"><tbody>
+<tr><td class="py">b / p</td><td>"p" nhẹ / "p" phụt hơi</td></tr><tr><td class="py">d / t</td><td>"t" / "th"</td></tr><tr><td class="py">g / k</td><td>"c" / "kh"</td></tr><tr><td class="py">j / q</td><td>"ch" / "ch" phụt hơi</td></tr><tr><td class="py">zh / ch</td><td>"tr" / "tr" phụt hơi (uốn lưỡi)</td></tr><tr><td class="py">z / c</td><td>"dz" / "ts" (lưỡi phẳng)</td></tr></tbody></table>
+<p class="small" style="margin:4px 0">Mẹo: để tờ giấy trước miệng, âm bật hơi làm giấy rung.</p>
+<p class="small" style="margin:10px 0 4px"><b>Vần hay đọc sai</b></p><table class="gt"><tbody>
+<tr><td class="py">ü, yu</td><td>tròn môi đọc "uy"; ju qu xu yu: u là ü</td></tr><tr><td class="py">zi ci si</td><td>i đọc "ư"</td></tr><tr><td class="py">zhi chi shi ri</td><td>i đọc "ư" uốn lưỡi</td></tr><tr><td class="py">e</td><td>"ơ" sâu trong cổ</td></tr><tr><td class="py">ian, yan</td><td>"iên"</td></tr><tr><td class="py">ui · iu · un</td><td>"uây" · "iêu" · "uân"</td></tr><tr><td class="py">ong · eng · ing</td><td>"ung" · "âng" · "inh"</td></tr></tbody></table>
+<p class="small" style="margin:10px 0 4px"><b>Biến âm</b></p><table class="gt"><tbody>
+<tr><td class="py">3 + 3</td><td>âm đầu đọc thanh 2: nǐ hǎo → ní hǎo</td></tr><tr><td class="py">3 + khác</td><td>chỉ đọc nửa thanh 3 (xuống thấp, không lên)</td></tr><tr><td class="py">不 + 4</td><td>bù → bú: 不是 bú shì</td></tr><tr><td class="py">一 + 4</td><td>yī → yí: 一共 yígòng</td></tr><tr><td class="py">一 + 1/2/3</td><td>yī → yì: 一些 yìxiē; đếm số giữ yī</td></tr><tr><td class="py">…r (儿)</td><td>uốn lưỡi ở cuối âm: 哪儿 nǎr</td></tr></tbody></table>`;
+function pron(w,show){const g=$('gram');if(!g)return;g.classList.remove('hide');
+  const sheet=`<details class="gp" ${show?'':'open'}><summary><b>Bảng quy tắc chung</b></summary>${PSHEET}</details>`;
+  if(!show){g.innerHTML=`<h2>Phát âm</h2><p class="small">Lật thẻ để xem cách đọc từng âm và biến âm của từ này.</p>${sheet}`;return}
+  const sg=segPy(w.p),R=[];
+  for(let k=0;k<sg.length;k++){const a=sg[k],b=sg[k+1];
+    if(a.tone===3&&b&&b.tone===3)R.push(['Hai thanh 3 liền nhau',`${a.raw} ${b.raw}: âm đầu đọc thành thanh 2, nghe như ${a.raw.normalize('NFD').replace(/̌/,'́').normalize('NFC')} ${b.raw}.`]);
+    else if(a.tone===3&&b)R.push(['Nửa thanh 3',`${a.raw} đứng trước âm khác: chỉ đọc xuống thấp, không lên lại.`]);}
+  if(w.h.includes('不')&&sg.some(x=>x.ini==='b'&&x.fin==='u'&&x.tone===2))R.push(['Biến âm của 不','不 vốn là bù, đứng trước thanh 4 đọc thành bú.']);
+  if(w.h.includes('一')){const y=sg.find(x=>x.ini==='y'&&x.fin==='i');if(y){if(y.tone===2)R.push(['Biến âm của 一','一 vốn là yī, đứng trước thanh 4 đọc thành yí.']);else if(y.tone===4)R.push(['Biến âm của 一','一 vốn là yī, đứng trước thanh 1, 2, 3 đọc thành yì.']);}}
+  if(sg.some(x=>x.tone===5)&&sg.length>1)R.push(['Thanh nhẹ',sg.filter(x=>x.tone===5).map(x=>x.raw).join(', ')+': đọc ngắn và nhẹ, không nhấn.']);
+  if(sg.some(x=>x.er))R.push(['Âm uốn lưỡi 儿 (r)','Chữ r ở cuối âm: đọc xong vần thì cong lưỡi lên.']);
+  const rows=sg.map(x=>`<tr><td class="py" style="font-size:16px">${esc(x.raw)}${x.er?'r':''}</td><td class="tn">${x.tone===5?'nhẹ':'Thanh '+x.tone} ${TN[x.tone][0]}<br><span class="small">${TN[x.tone][1]}</span></td><td>${x.ini?`<b>${esc(x.ini)}</b>: ${IT[x.ini]}<br>`:''}<b>${esc(x.fin)}</b>: ${finTip(x.ini,x.fin)}</td></tr>`).join('');
+  g.innerHTML=`<h2>Phát âm</h2><p class="hz gs">${esc(w.h)}</p><p style="margin:2px 0 6px;font-size:20px;color:var(--red)">${esc(w.p)} <button class="btn" id="psy" style="min-height:34px;padding:0 10px;margin-left:6px">🔊</button></p>
+  <table class="gt"><tbody>${rows}</tbody></table>${R.map(r=>`<div class="gp"><b>${esc(r[0])}</b><p>${esc(r[1])}</p></div>`).join('')}${sheet}`;
+  $('psy').onclick=()=>say(w.h)}
+
 /* ---------- THẺ GHI NHỚ ---------- */
 let C={list:[],i:0,front:'h'};
 function cards(re){const w=words();if(!w.length)return empty();if(re||!C.list.length||C.src!==w)C={list:w.slice(),i:0,front:C.front||'h',src:w};drawCard()}
@@ -297,7 +340,7 @@ function drawCard(){const w=C.list[C.i],fh=C.front==='h';
   st.innerHTML=`<div class="meta"><span>${C.i+1} / ${C.list.length}</span><span>Space: lật · ← →: chuyển</span></div>
   <div class="flip" id="fc"><div class="in"><div class="face"><button class="star ${stars.has(w.id)?'on':''}" id="stb" aria-label="Gắn sao">${stars.has(w.id)?'★':'☆'}</button>${fh?A:`<div class="vi">${esc(w.v)}</div>`}</div><div class="face b">${fh?B:A+`<div class="py">${esc(w.p)}</div>`}</div></div></div>
   <div class="bar" style="justify-content:center;margin-top:14px"><button class="btn" id="pv">← Trước</button><button class="btn" id="sy">🔊 Nghe</button><button class="btn" id="sh">Trộn thẻ</button><button class="btn" id="fr">Mặt trước: ${fh?'Hán tự':'Nghĩa'}</button><button class="btn pri" id="nx">Sau →</button></div>`;
-  const flip=()=>{$('fc').classList.toggle('back');if($('fc').classList.contains('back'))say(w.h)};
+  const flip=()=>{$('fc').classList.toggle('back');const bk=$('fc').classList.contains('back');if(bk)say(w.h);pron(w,bk)};pron(w,false);
   $('fc').onclick=e=>{if(e.target.id!=='stb')flip()};
   $('stb').onclick=()=>{stars.has(w.id)?stars.delete(w.id):stars.add(w.id);store.set('stars',[...stars]);drawCard()};
   const mv=d=>{C.i=(C.i+d+C.list.length)%C.list.length;drawCard()};
@@ -703,7 +746,7 @@ function topic(t){clearInterval(topT);topRun=false;
 
 /* ---------- điều hướng ---------- */
 const MODES={plan,tower,skills,hskk,paper,cards,learn,write,test,match,exam};
-const NOTES={plan:'Việc trong ngày tự đánh dấu ✓ khi bạn làm. Ngày nào có điểm sẽ được tô xanh.',hskk:'Máy chấm phần nói cần micro: mở app bằng link GitHub trên Chrome hoặc Edge. Trong Claude micro bị chặn, hãy dùng Tự chấm.',skills:'Nói: dùng Chrome hoặc Edge và cho phép micro để máy chấm; nếu micro bị chặn thì nghe mẫu rồi tự chấm. Viết: bấm các ô theo thứ tự để ghép câu; phần dịch gõ chữ Hán (cần bộ gõ tiếng Trung) hoặc pinyin.',paper:'Danh sách lấy ngẫu nhiên từ nhóm đang chọn. Bật "★ Chỉ từ gắn sao" để luyện viết riêng từ khó.',tower:'Chơi từ màn 1. Mỗi câu đúng cộng điểm; qua màn lần đầu +100 điểm. Đủ điểm thì lên level.',exam:'Phần Nghe: bấm 🔊 hoặc phím Space để nghe lại. Giọng đọc là giọng tiếng Trung có sẵn trên máy.',cards:'Bấm thẻ hoặc phím Space để lật. ☆ để gắn sao từ khó.',learn:'Học theo bài 20 từ. Trả lời sai thì từ đó quay lại bước 1. Bấm 💾 Lưu bài để chốt ngày học và quay về danh sách bài.',write:'Gõ pinyin có hoặc không dấu thanh. Gõ nghĩa: chỉ cần khớp một trong các nghĩa. Máy chấm sai mà bạn thấy đúng thì bấm "Tôi đã trả lời đúng".',test:'Phím 1–4 để chọn đáp án, Enter để sang câu tiếp.',match:'Kỷ lục lưu riêng cho từng nhóm.'};
+const NOTES={cards:'Bấm thẻ hoặc phím Space để lật; khung bên cạnh hiện cách đọc từng âm và biến âm. ☆ để gắn sao từ khó.',plan:'Việc trong ngày tự đánh dấu ✓ khi bạn làm. Ngày nào có điểm sẽ được tô xanh.',hskk:'Máy chấm phần nói cần micro: mở app bằng link GitHub trên Chrome hoặc Edge. Trong Claude micro bị chặn, hãy dùng Tự chấm.',skills:'Nói: dùng Chrome hoặc Edge và cho phép micro để máy chấm; nếu micro bị chặn thì nghe mẫu rồi tự chấm. Viết: bấm các ô theo thứ tự để ghép câu; phần dịch gõ chữ Hán (cần bộ gõ tiếng Trung) hoặc pinyin.',paper:'Danh sách lấy ngẫu nhiên từ nhóm đang chọn. Bật "★ Chỉ từ gắn sao" để luyện viết riêng từ khó.',tower:'Chơi từ màn 1. Mỗi câu đúng cộng điểm; qua màn lần đầu +100 điểm. Đủ điểm thì lên level.',exam:'Phần Nghe: bấm 🔊 hoặc phím Space để nghe lại. Giọng đọc là giọng tiếng Trung có sẵn trên máy.',learn:'Học theo bài 20 từ. Trả lời sai thì từ đó quay lại bước 1. Bấm 💾 Lưu bài để chốt ngày học và quay về danh sách bài.',write:'Gõ pinyin có hoặc không dấu thanh. Gõ nghĩa: chỉ cần khớp một trong các nghĩa. Máy chấm sai mà bạn thấy đúng thì bấm "Tôi đã trả lời đúng".',test:'Phím 1–4 để chọn đáp án, Enter để sang câu tiếp.',match:'Kỷ lục lưu riêng cho từng nhóm.'};
 function go(m,re){mode=m;gram(null);topRun=false;clearInterval(topT);try{topR&&topR.stop()}catch(e){}clearInterval(timer);clearInterval(examT);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
   $('note').textContent=NOTES[m]+' Sao và kỷ lục lưu trên trình duyệt của máy này.';try{location.hash=m}catch(e){}MODES[m](re)}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.m,true));
