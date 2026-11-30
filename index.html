@@ -239,18 +239,18 @@ function exam(){clearInterval(examT);const w=words();if(w.length<8)return empty(
     next()}}
 
 /* ---------- THỨ TỰ NÉT (Hanzi Writer) ---------- */
-let SW=[],hwLoading=null;
+let SW=[],hwLoading=null,swTok=0;
 function loadHW(){if(window.HanziWriter)return Promise.resolve();if(hwLoading)return hwLoading;
   hwLoading=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js';sc.onload=res;sc.onerror=()=>{hwLoading=null;rej()};document.head.appendChild(sc)});return hwLoading}
-function strokeHint(){const g=$('gram');if(!g)return;g.classList.remove('hide');SW=[];
+function strokeHint(){const g=$('gram');if(!g)return;g.classList.remove('hide');SW=[];swTok++;
   g.innerHTML=`<h2>Thứ tự nét</h2><p class="small">Viết xong từ nào thì bấm vào ô đáp án (hoặc ✓) của từ đó để xem cách viết từng nét và tập viết lại.</p>`}
 function stroke(w){const g=$('gram');if(!g)return;g.classList.remove('hide');const ch=[...w.h].filter(c=>/[一-鿿]/.test(c));
   g.innerHTML=`<h2>Thứ tự nét</h2><p class="small" style="margin:0 0 10px"><b>${esc(w.v)}</b> · <span style="color:var(--red)">${esc(w.p)}</span></p>
   <div class="sw">${ch.map((c,i)=>`<div class="swc"><div id="sw${i}" class="swt"></div><span class="small" id="swn${i}">${esc(c)}</span></div>`).join('')}</div>
   <div class="bar" style="margin-top:12px"><button class="btn pri" id="swa">▶ Xem từng nét</button><button class="btn" id="swq">✍ Tập viết</button></div>
   <p class="small" id="swm" style="margin-top:8px">Nét màu đỏ là bộ thủ. Bấm "Tập viết" rồi vẽ từng nét bằng chuột hoặc ngón tay.</p>`;
-  SW=[];const ink=getComputedStyle(document.body).color;
-  loadHW().then(()=>{if(!$('swa'))return;ch.forEach((c,i)=>{const el=$('sw'+i);if(!el)return;
+  SW=[];const tok=++swTok,ink=getComputedStyle(document.body).color;
+  loadHW().then(()=>{if(tok!==swTok||!$('swa'))return;ch.forEach((c,i)=>{const el=$('sw'+i);if(!el)return;el.innerHTML='';
       SW.push(HanziWriter.create(el,c,{width:120,height:120,padding:8,showOutline:true,strokeColor:ink,radicalColor:'#d42a20',outlineColor:'rgba(128,128,128,.28)',drawingColor:ink,drawingWidth:12,strokeAnimationSpeed:1,delayBetweenStrokes:300,showHintAfterMisses:2,
         onLoadCharDataSuccess:d=>{const n=$('swn'+i);if(n)n.textContent=c+' · '+d.strokes.length+' nét'},
         onLoadCharDataError:()=>{const m=$('swm');if(m)m.textContent='Không tải được dữ liệu nét chữ. Mở app bằng link GitHub và kiểm tra mạng.'}}))});
