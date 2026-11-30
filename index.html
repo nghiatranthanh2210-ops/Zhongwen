@@ -129,6 +129,7 @@ select{font-size:16px;max-width:100%}
   <button role="tab" data-m="tower" aria-selected="false">Vượt màn</button>
   <button role="tab" data-m="skills" aria-selected="false">Nghe Nói Đọc Viết</button>
   <button role="tab" data-m="hskk" aria-selected="false">Luyện nói HSKK</button>
+  <button role="tab" data-m="sound" aria-selected="false">Phân biệt âm</button>
   <button role="tab" data-m="cards" aria-selected="false">Thẻ ghi nhớ</button>
   <button role="tab" data-m="paper" aria-selected="false">Viết ra giấy</button>
   <button role="tab" data-m="learn" aria-selected="false">Học</button>
@@ -744,9 +745,45 @@ function topic(t){clearInterval(topT);topRun=false;
   $('g1').onclick=()=>{mark('hskk');gain(40);toast('✓ Đã ghi nhận bài nói, +40 điểm');topicMenu()};$('g0').onclick=()=>{mark('hskk');topicMenu()};
   $('pl').onclick=()=>say(t.a);$('bk').onclick=()=>{stop();topicMenu()}}
 
+/* ---------- PHÂN BIỆT ÂM: nghe chọn pinyin trong các âm dễ nhầm ---------- */
+const CG=[['zh','z','j'],['ch','c','q'],['sh','s','x'],['b','p'],['d','t'],['g','k'],['r','l'],['n','l'],['f','h']];
+const FG=[['ian','an','ang'],['in','ing'],['en','eng'],['ong','eng'],['ü','u'],['uo','ou'],['ie','ei'],['ui','ei'],['iu','ou'],['ao','ou']];
+function mk(ini,fin,tone){let f=fin;if(['j','q','x','y'].includes(ini))f=f.replace('ü','u');const M={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù','ü':'ǖǘǚǜ'};
+  if(!(tone>=1&&tone<=4))return ini+f;let q=f.indexOf('a');if(q<0)q=f.indexOf('e');if(q<0&&f.includes('ou'))q=f.indexOf('o');
+  if(q<0){for(let k=f.length-1;k>=0;k--)if('aeiouü'.includes(f[k])){q=k;break}}if(q<0)return ini+f;return ini+f.slice(0,q)+M[f[q]][tone-1]+f.slice(q+1)}
+function okSyl(i,f){if(['j','q','x'].includes(i))return 'iü'.includes(f[0])||['u','un','uan','ue'].includes(f);if(['zh','ch','sh','r','z','c','s'].includes(i))return !(f[0]==='i'&&f!=='i')&&f[0]!=='ü';if(['g','k','h','f'].includes(i))return !'iü'.includes(f[0]);if(['b','p','m','d','t'].includes(i))return f[0]!=='ü'&&f!=='ue';return true}
+const pyOf=sg=>sg.map(x=>mk(x.ini,x.fin,x.tone)+(x.er?'r':'')).join(' ');
+function variants(sg){const out=new Map,base=pyOf(sg);let n=0;while(out.size<3&&n++<80){const v=sg.map(x=>({...x})),k=Math.floor(Math.random()*v.length),x=v[k],r=Math.random(),rt=()=>{x.tone=[1,2,3,4].filter(t=>t!==x.tone)[Math.floor(Math.random()*(x.tone===5?4:3))]};
+    if(r<.4){const g=CG.find(g=>g.includes(x.ini));if(g){const o=g.filter(c=>c!==x.ini);x.ini=o[Math.floor(Math.random()*o.length)]}else rt()}
+    else if(r<.65){const g=FG.find(g=>g.includes(x.fin));if(g){const o=g.filter(c=>c!==x.fin);x.fin=o[Math.floor(Math.random()*o.length)]}else rt()}else rt();
+    if(!okSyl(x.ini,x.fin))continue;const pp=pyOf(v);if(pp!==base&&!out.has(pp))out.set(pp,{p:pp,k,ini:x.ini,fin:x.fin,tone:x.tone})}return[...out.values()]}
+function sound(){const w=words().filter(x=>segPy(x.p).length);if(w.length<4)return empty();const qs=shuf(w).slice(0,10),R={i:0,ok:0,wrong:[]};gram(null);
+  const next=()=>{if(R.i>=qs.length){gram(null);result('Phân biệt âm',R.ok,qs.length,R.wrong,sound);return}
+    const x=qs[R.i],sg=segPy(x.p),cor=pyOf(sg),opts=shuf([{p:cor,ok:true},...variants(sg)]),nx=()=>{R.i++;next()};
+    st.innerHTML=`<div class="prog"><i style="width:${R.i/qs.length*100}%"></i></div><div class="meta"><span>Phân biệt âm · câu ${R.i+1}/${qs.length}</span><span>Đúng ${R.ok}</span></div>
+    <div class="lbl">Nghe rồi chọn pinyin đúng (Space: nghe lại)</div><div class="spk"><button id="pl" aria-label="Nghe lại">🔊</button></div>
+    <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}" style="font-size:20px"><kbd>${k+1}</kbd>${esc(o.p)}</button>`).join('')}</div>
+    <div class="fb" id="fb"></div><div class="bar hide" id="go" style="margin-top:12px"><button class="btn pri" id="cont">Tiếp tục (Enter)</button>${SR?'<button class="btn" id="mic">🎤 Đọc lại</button>':''}</div><p class="small" id="heard" style="margin-top:8px"></p>`;
+    gram(null);setTimeout(()=>say(x.h),250);$('pl').onclick=()=>say(x.h);
+    let done=false;const pick=b=>{if(done)return;done=true;const o=opts[+b.dataset.k],ok=!!o.ok;b.classList.add(ok?'ok':'no');st.querySelector(`.opt[data-k="${opts.findIndex(z=>z.ok)}"]`).classList.add('ok');
+      if(ok)R.ok++;else R.wrong.push(x);gain(ok?10:0);let ex='';
+      if(!ok){const c=sg[o.k],d=[],tn=t=>t===5?'thanh nhẹ':'thanh '+t;
+        if(o.ini!==c.ini)d.push(`Phụ âm đúng là <b>${esc(c.ini||'(không có)')}</b>: ${IT[c.ini]||'không có phụ âm đầu'}. Bạn chọn <b>${esc(o.ini||'(không có)')}</b>: ${IT[o.ini]||'không có phụ âm đầu'}.`);
+        if(o.fin!==c.fin)d.push(`Vần đúng là <b>${esc(c.fin)}</b>: ${finTip(c.ini,c.fin)}. Bạn chọn <b>${esc(o.fin)}</b>: ${finTip(o.ini,o.fin)}.`);
+        if(o.tone!==c.tone)d.push(`Đúng là <b>${tn(c.tone)}</b> (${TN[c.tone][1]}), không phải ${tn(o.tone)} (${TN[o.tone][1]}).`);
+        ex=`<br><span class="small">Âm thứ ${o.k+1}: ${d.join(' ')}</span>`}
+      $('fb').className='fb '+(ok?'ok':'no');$('fb').innerHTML=`<b>${ok?'Chính xác!':'Chưa đúng'}</b><span class="hz">${esc(x.h)}</span> · ${esc(cor)} · ${esc(x.v)}${ex}`;
+      pron(x,true);$('go').classList.remove('hide');$('cont').focus();$('cont').onclick=nx;
+      if($('mic'))$('mic').onclick=()=>{$('mic').disabled=true;$('heard').textContent='Đang nghe…';
+        rec(false,e=>{const tgt=plain(x.h);let best=0,bt='';[...e.results[0]].forEach(a=>{const s2=sim(plain(dg(a.transcript)),tgt);if(s2>=best){best=s2;bt=a.transcript}});
+          $('heard').textContent=`Máy nghe được: ${bt} (khớp ${Math.round(best*100)}%)`+(best>=.8?' ✓ Đọc đúng!':' · Nghe lại 🔊 rồi đọc lại.')},er=>{$('heard').textContent=micMsg(er)},()=>{if($('mic'))$('mic').disabled=false})}};
+    st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b));
+    keyH=e=>{if(!done&&/^[1-4]$/.test(e.key))pick(st.querySelectorAll('.opt')[e.key-1]);else if(!done&&e.key===' '){e.preventDefault();say(x.h)}else if(done&&e.key==='Enter'){e.preventDefault();nx()}}};
+  next()}
+
 /* ---------- điều hướng ---------- */
-const MODES={plan,tower,skills,hskk,paper,cards,learn,write,test,match,exam};
-const NOTES={cards:'Bấm thẻ hoặc phím Space để lật; khung bên cạnh hiện cách đọc từng âm và biến âm. ☆ để gắn sao từ khó.',plan:'Việc trong ngày tự đánh dấu ✓ khi bạn làm. Ngày nào có điểm sẽ được tô xanh.',hskk:'Máy chấm phần nói cần micro: mở app bằng link GitHub trên Chrome hoặc Edge. Trong Claude micro bị chặn, hãy dùng Tự chấm.',skills:'Nói: dùng Chrome hoặc Edge và cho phép micro để máy chấm; nếu micro bị chặn thì nghe mẫu rồi tự chấm. Viết: bấm các ô theo thứ tự để ghép câu; phần dịch gõ chữ Hán (cần bộ gõ tiếng Trung) hoặc pinyin.',paper:'Danh sách lấy ngẫu nhiên từ nhóm đang chọn. Bật "★ Chỉ từ gắn sao" để luyện viết riêng từ khó.',tower:'Chơi từ màn 1. Mỗi câu đúng cộng điểm; qua màn lần đầu +100 điểm. Đủ điểm thì lên level.',exam:'Phần Nghe: bấm 🔊 hoặc phím Space để nghe lại. Giọng đọc là giọng tiếng Trung có sẵn trên máy.',learn:'Học theo bài 20 từ. Trả lời sai thì từ đó quay lại bước 1. Bấm 💾 Lưu bài để chốt ngày học và quay về danh sách bài.',write:'Gõ pinyin có hoặc không dấu thanh. Gõ nghĩa: chỉ cần khớp một trong các nghĩa. Máy chấm sai mà bạn thấy đúng thì bấm "Tôi đã trả lời đúng".',test:'Phím 1–4 để chọn đáp án, Enter để sang câu tiếp.',match:'Kỷ lục lưu riêng cho từng nhóm.'};
+const MODES={plan,tower,skills,hskk,sound,paper,cards,learn,write,test,match,exam};
+const NOTES={sound:'Nghe rồi chọn pinyin đúng trong các âm dễ nhầm (zh/z/j, ch/c/q, sh/s/x, thanh điệu, vần). Sau mỗi câu có giải thích chỗ khác nhau và nút đọc lại để luyện nói.',cards:'Bấm thẻ hoặc phím Space để lật; khung bên cạnh hiện cách đọc từng âm và biến âm. ☆ để gắn sao từ khó.',plan:'Việc trong ngày tự đánh dấu ✓ khi bạn làm. Ngày nào có điểm sẽ được tô xanh.',hskk:'Máy chấm phần nói cần micro: mở app bằng link GitHub trên Chrome hoặc Edge. Trong Claude micro bị chặn, hãy dùng Tự chấm.',skills:'Nói: dùng Chrome hoặc Edge và cho phép micro để máy chấm; nếu micro bị chặn thì nghe mẫu rồi tự chấm. Viết: bấm các ô theo thứ tự để ghép câu; phần dịch gõ chữ Hán (cần bộ gõ tiếng Trung) hoặc pinyin.',paper:'Danh sách lấy ngẫu nhiên từ nhóm đang chọn. Bật "★ Chỉ từ gắn sao" để luyện viết riêng từ khó.',tower:'Chơi từ màn 1. Mỗi câu đúng cộng điểm; qua màn lần đầu +100 điểm. Đủ điểm thì lên level.',exam:'Phần Nghe: bấm 🔊 hoặc phím Space để nghe lại. Giọng đọc là giọng tiếng Trung có sẵn trên máy.',learn:'Học theo bài 20 từ. Trả lời sai thì từ đó quay lại bước 1. Bấm 💾 Lưu bài để chốt ngày học và quay về danh sách bài.',write:'Gõ pinyin có hoặc không dấu thanh. Gõ nghĩa: chỉ cần khớp một trong các nghĩa. Máy chấm sai mà bạn thấy đúng thì bấm "Tôi đã trả lời đúng".',test:'Phím 1–4 để chọn đáp án, Enter để sang câu tiếp.',match:'Kỷ lục lưu riêng cho từng nhóm.'};
 function go(m,re){mode=m;gram(null);topRun=false;clearInterval(topT);try{topR&&topR.stop()}catch(e){}clearInterval(timer);clearInterval(examT);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
   $('note').textContent=NOTES[m]+' Sao và kỷ lục lưu trên trình duyệt của máy này.';try{location.hash=m}catch(e){}MODES[m](re)}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.m,true));
