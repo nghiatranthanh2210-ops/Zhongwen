@@ -757,7 +757,7 @@ function variants(sg){const out=new Map,base=pyOf(sg);let n=0;while(out.size<3&&
     if(r<.4){const g=CG.find(g=>g.includes(x.ini));if(g){const o=g.filter(c=>c!==x.ini);x.ini=o[Math.floor(Math.random()*o.length)]}else rt()}
     else if(r<.65){const g=FG.find(g=>g.includes(x.fin));if(g){const o=g.filter(c=>c!==x.fin);x.fin=o[Math.floor(Math.random()*o.length)]}else rt()}else rt();
     if(!okSyl(x.ini,x.fin))continue;const pp=pyOf(v);if(pp!==base&&!out.has(pp))out.set(pp,{p:pp,k,ini:x.ini,fin:x.fin,tone:x.tone})}return[...out.values()]}
-function sound(){const w=words().filter(x=>segPy(x.p).length);if(w.length<4)return empty();const qs=shuf(w).slice(0,10),R={i:0,ok:0,wrong:[]};gram(null);
+function soundWords(){const w=words().filter(x=>segPy(x.p).length);if(w.length<4)return empty();const qs=shuf(w).slice(0,10),R={i:0,ok:0,wrong:[]};gram(null);
   const next=()=>{if(R.i>=qs.length){gram(null);result('Phân biệt âm',R.ok,qs.length,R.wrong,sound);return}
     const x=qs[R.i],sg=segPy(x.p),cor=pyOf(sg),opts=shuf([{p:cor,ok:true},...variants(sg)]),nx=()=>{R.i++;next()};
     st.innerHTML=`<div class="prog"><i style="width:${R.i/qs.length*100}%"></i></div><div class="meta"><span>Phân biệt âm · câu ${R.i+1}/${qs.length}</span><span>Đúng ${R.ok}</span></div>
@@ -780,6 +780,40 @@ function sound(){const w=words().filter(x=>segPy(x.p).length);if(w.length<4)retu
     st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b));
     keyH=e=>{if(!done&&/^[1-4]$/.test(e.key))pick(st.querySelectorAll('.opt')[e.key-1]);else if(!done&&e.key===' '){e.preventDefault();say(x.h)}else if(done&&e.key==='Enter'){e.preventDefault();nx()}}};
   next()}
+
+const TONES=[['ma','妈麻马骂'],['shi','诗十使是'],['ba','八拔把爸'],['tang','汤糖躺烫'],['wen','温文稳问'],['fang','方房访放'],['tong','通同统痛'],['qi','七骑起气'],['shu','书熟鼠树'],['ying','英赢影硬'],['yi','衣姨椅意'],['guo','锅国果过']];
+const PAIRS=[[['zhī','知'],['zī','资'],['jī','鸡']],[['chí','迟'],['cí','词'],['qí','骑']],[['shì','是'],['sì','四'],['xì','细']],[['zhū','猪'],['zū','租'],['jū','居']],[['chū','出'],['cū','粗'],['qū','区']],[['shū','书'],['sū','苏'],['xū','需']],
+ [['bà','爸'],['pà','怕']],[['dà','大'],['tà','踏']],[['gǒu','狗'],['kǒu','口']],[['ròu','肉'],['lòu','漏']],[['rù','入'],['lù','路']],[['nán','南'],['lán','蓝']],[['fēi','飞'],['hēi','黑']],
+ [['fàn','饭'],['fàng','放']],[['shēn','身'],['shēng','生']],[['xīn','新'],['xīng','星']],[['jiān','间'],['jiāng','江']],[['yuè','月'],['yè','夜']],[['lǜ','绿'],['lù','路']],[['qù','去'],['cù','醋']],[['zǎo','早'],['zǒu','走']],[['duō','多'],['dōu','兜']],[['zài','在'],['cài','菜']],[['zhǎo','找'],['zǎo','早']]];
+function mkTone(){const [syl,cs]=TONES[Math.floor(Math.random()*TONES.length)],g=segPy(syl)[0],t=Math.floor(Math.random()*4);
+  return{lbl:'Nghe rồi chọn thanh đúng (Space: nghe lại)',h:[...cs][t],ans:t,opts:[0,1,2,3].map(j=>({p:mk(g.ini,g.fin,j+1),h:[...cs][j]})),
+    explain:k=>`Đúng là thanh ${t+1}: ${TN[t+1][1]}.`+(k!==t?` Bạn chọn thanh ${k+1}: ${TN[k+1][1]}.`:'')}}
+function mkPair(){const g=PAIRS[Math.floor(Math.random()*PAIRS.length)],opts=shuf(g.map(([p,h])=>({p,h}))),ans=Math.floor(Math.random()*opts.length);
+  const tip=o=>{const x=segPy(o.p)[0];return `<b>${esc(o.p)}</b>: ${x.ini?esc(x.ini)+' '+IT[x.ini]+'; ':''}vần ${esc(x.fin)} ${finTip(x.ini,x.fin)}`};
+  return{lbl:'Nghe rồi chọn âm đúng (Space: nghe lại)',h:opts[ans].h,ans,opts,explain:()=>opts.map(tip).join('<br>')}}
+function drill(name,make){const N=10,R={i:0,ok:0,wrong:[]};gram(null);
+  const next=()=>{if(R.i>=N){const pct=R.ok*10;gain(pct>=80?20:0);mark('skills');
+      st.innerHTML=`<div class="lbl">${esc(name)}: kết quả</div><div class="big" style="color:${pct>=80?'var(--ok)':'var(--red)'}">${pct}%</div><p>Đúng ${R.ok}/${N}.</p><div class="bar"><button class="btn pri" id="ag">Làm lại</button><button class="btn" id="bk">Chọn bài khác</button></div>
+      ${R.wrong.length?`<ul class="res">${R.wrong.map(x=>`<li><span class="hz">${esc(x.h)}</span><span><span style="color:var(--red)">${esc(x.p)}</span> · bạn chọn ${esc(x.v)}</span></li>`).join('')}</ul>`:''}`;
+      keyH=null;$('ag').onclick=()=>drill(name,make);$('bk').onclick=sound;return}
+    const q=make(),nx=()=>{R.i++;next()};
+    st.innerHTML=`<div class="prog"><i style="width:${R.i*10}%"></i></div><div class="meta"><span>${esc(name)} · câu ${R.i+1}/${N}</span><span>Đúng ${R.ok}</span></div>
+    <div class="lbl">${q.lbl}</div><div class="spk"><button id="pl" aria-label="Nghe lại">🔊</button></div>
+    <div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}" style="font-size:22px"><kbd>${k+1}</kbd>${esc(o.p)}</button>`).join('')}</div>
+    <div class="fb" id="fb"></div><div class="bar hide" id="cmp" style="margin-top:10px"></div><div class="bar hide" id="go" style="margin-top:12px"><button class="btn pri" id="cont">Tiếp tục (Enter)</button></div>`;
+    setTimeout(()=>say(q.h),250);$('pl').onclick=()=>say(q.h);
+    let done=false;const pick=b=>{if(done)return;done=true;const k=+b.dataset.k,ok=k===q.ans;b.classList.add(ok?'ok':'no');st.querySelector(`.opt[data-k="${q.ans}"]`).classList.add('ok');
+      if(ok)R.ok++;else R.wrong.push({h:q.h,p:q.opts[q.ans].p,v:q.opts[k].p});gain(ok?5:0);
+      $('fb').className='fb '+(ok?'ok':'no');$('fb').innerHTML=`<b>${ok?'Chính xác!':'Chưa đúng'}</b><span class="hz">${esc(q.h)}</span> · ${esc(q.opts[q.ans].p)}<br><span class="small">${q.explain(k)}</span>`;
+      $('cmp').innerHTML='<span class="small" style="flex-basis:100%">Nghe so sánh từng âm:</span>'+q.opts.map((o,j)=>`<button class="btn" data-j="${j}">🔊 <span class="hz">${esc(o.h)}</span> ${esc(o.p)}</button>`).join('');
+      $('cmp').classList.remove('hide');$('cmp').querySelectorAll('button').forEach(b2=>b2.onclick=()=>say(q.opts[+b2.dataset.j].h));
+      $('go').classList.remove('hide');$('cont').focus();$('cont').onclick=nx};
+    st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b));
+    keyH=e=>{const os=st.querySelectorAll('.opt');if(!done&&/^[1-4]$/.test(e.key)&&os[e.key-1])pick(os[e.key-1]);else if(!done&&e.key===' '){e.preventDefault();say(q.h)}else if(done&&e.key==='Enter'){e.preventDefault();nx()}}};
+  next()}
+function sound(){gram(null);st.innerHTML=`<div class="q">Phân biệt âm</div><p class="lbl">Luyện tai nhận ra các âm dễ nhầm. Sau mỗi câu có nút nghe so sánh từng âm và giải thích cách đọc.</p>
+  <div class="tower">${[['w','1','Từ vựng','Nghe từ đã học, chọn pinyin đúng trong các âm dễ nhầm, có nút đọc lại'],['t','2','Thanh điệu','Nghe một âm, chọn thanh 1, 2, 3 hay 4 (mā má mǎ mà…)'],['p','3','Cặp âm dễ nhầm','zh/z/j · ch/c/q · sh/s/x · b/p · d/t · g/k · r/l · n/l · an/ang · in/ing · ü/u…']].map(([k,n,t,s])=>`<button class="floor" data-k="${k}"><span class="n">${n}</span><span><span class="t">${t}</span><br><span class="s">${s}</span></span><span class="small">→</span></button>`).join('')}</div>`;
+  keyH=null;st.querySelectorAll('.floor').forEach(b=>b.onclick=()=>{const k=b.dataset.k;k==='w'?soundWords():k==='t'?drill('Thanh điệu',mkTone):drill('Cặp âm dễ nhầm',mkPair)})}
 
 /* ---------- điều hướng ---------- */
 const MODES={plan,tower,skills,hskk,sound,paper,cards,learn,write,test,match,exam};
