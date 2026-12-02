@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HSK Map – Từ đã nhớ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap">
+<style>
+  :root { --bg:#141a26; --card:#222a38; --line:#2f3a4d; --text:#e8ecf3; --mute:#8b97ab; --ok:#2e9e6a; --okbg:#1d3b30; --acc:#5b8def; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:#0f141d; padding:calc(10px + env(safe-area-inset-top)) 12px 8px; border-bottom:1px solid var(--line); }
+  h1 { font-size:18px; margin:0 0 8px; display:flex; justify-content:space-between; align-items:baseline; }
+  h1 small { color:var(--mute); font-weight:400; font-size:13px; }
+  .row { display:flex; gap:6px; align-items:center; margin-top:6px; }
+  input[type=search] { flex:1; min-width:0; padding:9px 12px; border-radius:20px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:15px; }
+  .tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar { display:none; }
+  button { font:inherit; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:16px; padding:6px 11px; cursor:pointer; white-space:nowrap; }
+  button.on { background:var(--acc); border-color:var(--acc); color:#fff; }
+  .tab small { display:block; font-size:10px; color:inherit; opacity:.8; }
+  .bar { height:4px; background:var(--line); border-radius:2px; overflow:hidden; margin-top:8px; }
+  .bar i { display:block; height:100%; background:var(--ok); width:0; }
+  main { padding:10px 8px 80px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .w { position:relative; background:var(--card); text-align:center; padding:14px 2px 6px; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; }
+  .w::before { content:''; position:absolute; left:10px; right:10px; top:5px; height:5px; background:repeating-linear-gradient(90deg,#5c6578 0 5px,transparent 5px 8px); }  /* city wall */
+  .w .p { font-size:12px; color:#8b97ab; }
+  .w .h { font-size:26px; line-height:1.25; color:#b9c1cf; }
+  .w.k { background:linear-gradient(#4a2e20,#3a2418); }
+  .w.k::before { background:repeating-linear-gradient(90deg,#d9b98a 0 5px,transparent 5px 8px); }
+  .w.k::after { content:''; position:absolute; right:7px; top:2px; border-left:10px solid #d23a2c; border-top:5px solid transparent; border-bottom:5px solid transparent; }  /* conquest flag */
+  .w.k .p { color:#e9c48f; }
+  .w.k .h { color:#ffe6b0; }
+  .more { display:block; margin:12px auto; }
+  .empty { color:var(--mute); text-align:center; padding:30px; }
+  #sheet { position:fixed; left:0; right:0; bottom:0; z-index:10; background:#0f141d; border-top:1px solid var(--line); border-radius:16px 16px 0 0; padding:16px 18px calc(18px + env(safe-area-inset-bottom)); transform:translateY(110%); transition:transform .2s; }
+  #sheet.open { transform:none; }
+  #sheet .h { font-size:56px; text-align:center; line-height:1.2; }
+  #sheet .p { text-align:center; color:#e9a27a; font-size:20px; }
+  #sheet .m { text-align:center; color:var(--mute); margin:8px 0 14px; }
+  #sheet .row { justify-content:center; }
+  #sheet button.big { padding:10px 18px; font-size:16px; }
+  #sheet button.known { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .tool { font-size:13px; padding:5px 9px; }
+  #file { display:none; }
+  #bk { margin-top:8px; }
+  #bk textarea { width:100%; height:90px; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px; font:12px monospace; padding:6px; }
+  #mapv, #cview, #army { max-width:960px; margin:0 auto; }
+  #army { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:center; margin-bottom:10px; padding:10px 12px; border-radius:8px;
+    background:linear-gradient(#3b2618,#2a1b12); border:1px solid #7a5a3a; box-shadow:0 3px 10px #0007; }
+  #army .rk { display:flex; align-items:baseline; gap:8px; }
+  #army .rk b { font:24px/1 'Ma Shan Zheng','KaiTi',serif; color:#f6dfa8; } #army .rk span { color:#d8b88a; font-size:13px; }
+  #army .tr { text-align:right; } #army .tr b { font-size:22px; color:#ffcf6e; font-variant-numeric:tabular-nums; } #army .tr small { color:#d8b88a; margin-left:4px; }
+  #army .bar2 { grid-column:1/-1; height:6px; background:#5a4030; border-radius:3px; overflow:hidden; } #army .bar2 i { display:block; height:100%; background:linear-gradient(90deg,#c8331f,#ffcf6e); width:0; }
+  #army > small { grid-column:1/-1; color:#d8b88a; font-size:12px; }
+  #army .units { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:6px; }
+  #army .units span { font-size:12px; color:#f3e9d2; background:#5a3a26; border:1px solid #8a6a46; border-radius:12px; padding:2px 8px; white-space:nowrap; }
+  #army .units span b { font-family:'Ma Shan Zheng','KaiTi',serif; font-weight:400; color:#ffcf6e; margin-right:3px; }
+  #toast { position:fixed; left:50%; top:16px; transform:translate(-50%,-150%); z-index:20; background:#3b2618; color:#ffe6b0; border:1px solid #d8b88a; border-radius:10px;
+    padding:10px 16px; font-size:15px; box-shadow:0 6px 20px #000a; transition:transform .25s; pointer-events:none; max-width:90vw; text-align:center; }
+  #toast.on { transform:translate(-50%,0); }
+  @media (prefers-reduced-motion:reduce) { #toast { transition:none; } }
+  .cbar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-bottom:8px; }
+  .cbar b { font-size:18px; } .cbar span { color:var(--mute); font-size:13px; flex:1; }
+  #cwrap { position:relative; height:min(72vh,760px); border-top:8px solid #4a3426; border-bottom:8px solid #4a3426; border-radius:4px; overflow:hidden; box-shadow:0 6px 22px #0009; background:#93cdc9; }
+  #cmap { width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
+  .zbtn { position:absolute; right:10px; bottom:10px; display:flex; flex-direction:column; gap:6px; }
+  .zbtn button { width:44px; height:44px; padding:0; font-size:22px; border-radius:8px; background:rgba(239,227,196,.92); color:#3b2a1c; border:1px solid #7a5a3a; }
+  #mapw { position:relative; }
+  #mapw { background:#efe3c4; border-top:10px solid #4a3426; border-bottom:10px solid #4a3426; border-radius:4px; box-shadow:0 6px 22px #0009; overflow:hidden; }
+  #map { width:100%; display:block; cursor:pointer; touch-action:manipulation; }
+  .ban { position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; pointer-events:none; }
+  .ban b { font:600 clamp(10px,2.6vw,18px)/1 Georgia,'Times New Roman',serif; letter-spacing:.5px; color:#f6dfa8; background:#6b3424; padding:4px 7px; border-radius:2px; white-space:nowrap; box-shadow:inset 0 0 0 2px #6b3424, inset 0 0 0 3px #d8b88a, 0 2px 4px #0005; }
+  .ban span { margin-top:3px; font-size:clamp(9px,2.1vw,12px); color:#3b3530; background:rgba(241,233,214,.88); padding:0 4px; border-radius:2px; white-space:nowrap; }
+  .ban em { font-style:normal; color:#fff; background:#b8281f; border-radius:2px; padding:0 3px; margin-right:3px; font-family:'Ma Shan Zheng',serif; }
+  .pl { position:absolute; transform:translate(-50%,0); pointer-events:none; white-space:nowrap; font:clamp(8px,1.9vw,13px)/1 'Ma Shan Zheng','KaiTi',serif; color:#2a2622; text-shadow:0 0 3px #f1e9d6,0 0 2px #f1e9d6; }
+  .pl.cu { color:#4a1650; }
+  .pl.br, .pl.dk { color:#4a3a2a; font-size:clamp(7px,1.6vw,11px); transform:translate(-50%,-50%); }
+  .seal { position:absolute; color:#b8281f; font:clamp(10px,2.6vw,18px)/1.05 'Ma Shan Zheng',serif; padding:3px 4px; border:2px solid #b8281f; border-radius:3px; opacity:.8; pointer-events:none; background:rgba(239,229,204,.4); }
+  .seal.s1 { left:4%; bottom:3%; writing-mode:vertical-rl; }
+  .seal.s2 { left:4%; top:3%; border-radius:50%; padding:5px 7px; }
+  .ttl { position:absolute; right:3.2%; top:4%; writing-mode:vertical-rl; font:clamp(13px,3.4vw,26px)/1 'Ma Shan Zheng',serif; letter-spacing:3px; color:#2b2216; pointer-events:none; }
+  .hint { color:var(--mute); font-size:13px; text-align:center; margin:8px 0 0; }
+  .lv { display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:center; margin-top:10px; font-size:13px; }
+  .lv i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  #msg { color:#7fd3a6; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span><a href="../" style="color:var(--mute);text-decoration:none;font-size:14px;font-weight:400;margin-right:8px">← Zhongwen</a>HSK Map</span> <small id="count"></small></h1>
+  <div class="tabs" id="tabs"></div>
+  <div class="row">
+    <input type="search" id="q" placeholder="Tìm: 学, xue, study" aria-label="Tìm từ">
+  </div>
+  <div class="row tabs">
+    <button data-f="all" class="flt on">Tất cả</button>
+    <button data-f="k" class="flt">Đã chiếm</button>
+    <button data-f="u" class="flt">Chưa chiếm</button>
+    <button id="quick" class="tool" title="Chạm vào thành để chiếm ngay, không mở chi tiết">⚔ Chiếm nhanh</button>
+    <button id="bkb" class="tool">💾 Sao lưu</button>
+  </div>
+  <div id="bk" hidden>
+    <textarea id="bkt" aria-label="Dữ liệu sao lưu" placeholder="Dán dữ liệu sao lưu vào đây để khôi phục"></textarea>
+    <div class="row tabs"><button id="copy" class="tool">Sao chép</button><button id="paste" class="tool">Khôi phục từ ô trên</button><button id="imp" class="tool">Chọn file .json</button><input type="file" id="file" accept=".json,.txt,application/json"><span id="msg"></span></div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+<main><div class="empty" id="load">Đang tải danh sách từ…</div>
+<div id="army" hidden>
+  <div class="rk"><b id="rkz"></b><span id="rkv"></span></div>
+  <div class="tr"><b id="troops"></b><small>quân</small></div>
+  <div class="bar2"><i id="rkbar"></i></div><small id="rknext"></small>
+  <div class="units" id="units"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="cview" hidden>
+  <div class="cbar"><button id="cback" class="tool">← Bản đồ</button><b id="ctitle"></b><span id="cprog"></span><button id="clist" class="tool">📜 Danh sách</button></div>
+  <div id="cwrap"><canvas id="cmap" aria-label="Bản đồ nước, mỗi thành là một từ"></canvas>
+    <div class="zbtn"><button id="zin" aria-label="Phóng to">+</button><button id="zout" aria-label="Thu nhỏ">−</button><button id="zfit" aria-label="Xem cả nước">⤢</button></div></div>
+  <p class="hint">Kéo để di chuyển, chụm 2 ngón hoặc nút + để phóng to; phóng đủ gần sẽ hiện tên thành. Chạm vào một thành để xem từ và chiếm thành. Cờ đỏ là thành đã chiếm, vòng tròn là thành chưa chiếm.</p>
+</section>
+<section id="mapv" hidden><div id="mapw"><canvas id="map" aria-label="Bản đồ các nước HSK"></canvas><div id="labels"></div><div class="ttl">汉语江湖图</div><div class="seal s1">学而时习</div><div class="seal s2">勤</div></div>
+<p class="hint">Mỗi nước là một cấp HSK, mỗi từ là một thành. Nhớ được từ nào là chiếm được thành đó: sương tan, đất đổi sang màu của nước, lan dần từ kinh đô đầu tiên ra ngoài. Chạm vào một nước để xem các thành.</p><div class="lv" id="legend"></div></section><div class="grid" id="grid"></div><button class="more" id="more" hidden>Xem thêm</button><div class="empty" id="empty" hidden>Không có từ nào.</div></main>
+<div id="sheet" role="dialog" aria-label="Chi tiết từ">
+  <div class="h" id="sh"></div><div class="p" id="sp"></div><div class="m" id="sm"></div>
+  <div class="row"><button class="big" id="say">🔊 Nghe</button><button class="big" id="tog"></button><button class="big" id="close">Đóng</button></div>
+</div>
+<script>
+{
+let WORDS = [];             // [hanzi, pinyin, meaning, level(7 = HSK 7–9)] from words.json
+const SEED = ["一", "一下儿", "一些", "一会儿", "一共", "一点儿", "七", "万", "三", "上午", "上班", "上课", "上边", "下午", "下班", "下课", "下边", "不", "不客气", "不过", "东边", "两", "中午", "中国", "中文", "中间", "九", "也", "书", "买", "事", "二", "五", "人", "人民币", "什么", "今天", "介绍", "他", "们", "件", "会", "住", "你", "便宜", "做", "元", "八", "公共汽车", "公司", "六", "再", "再见", "写", "几", "出生", "出租车", "分", "分钟", "到", "刻", "前天", "前边", "北边", "医院", "十", "千", "午饭", "半", "卖", "南边", "卫生间", "去", "去年", "叫", "可乐", "可以", "右边", "号", "号码", "吃", "吃饭", "吉他", "同事", "同学", "名字", "后天", "后边", "吗", "吧", "听", "呢", "周", "周末", "和", "咖啡", "哪", "哪儿", "哪里", "售货员", "商店", "啊", "啤酒", "喜欢", "喝", "四", "国", "图书馆", "在", "地铁", "坏", "坐", "块", "外边", "多少", "大", "大部分", "天", "太", "奶茶", "她", "好", "学习", "学校", "学生", "完", "室", "家", "宿舍", "对", "对不起", "对面", "岁", "工作", "左边", "巧克力", "差", "帅", "师傅", "常常", "干杯", "年", "很", "忙", "怎么", "您", "想", "我", "房间", "手机", "找", "教学楼", "教室", "教师", "旁边", "早上", "早饭", "时候", "时间", "明天", "星期", "昨天", "是", "晚上", "晚饭", "月", "有", "有名", "有空儿", "朋友", "杂志", "来", "来自", "果汁", "校园", "楼", "欢迎", "毛", "水", "水果", "汉语", "汽车", "沙发", "没", "没关系", "没有", "洗手间", "火车", "点", "爱好", "牛奶", "现代", "现在", "班", "瓶", "电影", "电影院", "留学生", "百", "的", "看", "睡觉", "知道", "研究生", "秒", "等", "系", "累", "给", "美", "老师", "考试", "自行车", "船", "节", "茶", "西边", "要", "要是", "角", "认识", "讲座", "词", "词典", "说", "请问", "读", "课本", "谁", "谢谢", "贵", "走", "起床", "路", "辆", "还", "还是", "这", "这些", "这儿", "进", "远", "遍", "那", "那儿", "部分", "都", "里", "里边", "钱", "错", "问题", "难", "零", "零钱", "音乐", "飞机", "饭", "马", "骑", "高兴"];     // words already on the "từ đã và đang học" list
+const KEY = 'hskmap.known.v1', SEEDED = 'hskmap.seeded.v1';
+const LV = ['Tất cả','HSK 1','HSK 2','HSK 3','HSK 4','HSK 5','HSK 6','HSK 7–9'];
+const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ü/g,'v').toLowerCase().replace(/\s+/g,'');
+
+// localStorage can be missing or throw (private mode); fall back to memory only.
+let known = new Set();
+try {
+  known = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+  if (!localStorage.getItem(SEEDED)) { SEED.forEach(s => known.add(s)); localStorage.setItem(SEEDED, '1'); save(); }
+} catch (e) { SEED.forEach(s => known.add(s)); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch (e) {} }
+
+let view = 'map', level = 1, filter = 'all', quick = false, limit = 600, cur = null;
+const $ = id => document.getElementById(id);
+
+function list() {
+  const q = $('q').value.trim(), qs = strip(q);
+  return WORDS.filter(w => (level === 0 || w[3] === level)
+    && (filter === 'all' || (filter === 'k') === known.has(w[0]))
+    && (!q || w[0].includes(q) || w[4].includes(qs) || w[2].toLowerCase().includes(q.toLowerCase())));
+}
+function tabs() {
+  $('tabs').innerHTML = `<button class="tab${view==='map'?' on':''}" data-l="map">🗺 Bản đồ<small>${WORDS.filter(w => known.has(w[0])).length}/${WORDS.length}</small></button>` + LV.map((n,i) => {
+    const ws = i ? WORDS.filter(w => w[3] === i) : WORDS, k = ws.filter(w => known.has(w[0])).length;
+    return `<button class="tab${view!=='map'&&i===level?' on':''}" data-l="${i}">${n}<small>${k}/${ws.length}</small></button>`;
+  }).join('');
+  const ws = view==='grid' && level ? WORDS.filter(w => w[3] === level) : WORDS, k = ws.filter(w => known.has(w[0])).length;
+  $('count').textContent = `Đã chiếm ${k} / ${ws.length} thành`;
+  $('bar').style.width = (100*k/ws.length).toFixed(1) + '%';
+}
+// ---- continent map: each region is one HSK level, each land dot is one word ----
+const MW = 166, MH = 180;
+const SEEDS = [null,[110,134],[72,134],[92,108],[122,98],[125,64],[96,42],[50,76]];
+const NAME = [null,'初心州','桃源州','青松州','明月州','凌云州','墨山州','天下州'];
+const NUM = [null,'一','二','三','四','五','六','七–九'];
+const TINT = [null,[95,32,80],[60,40,80],[42,48,79],[28,45,80],[8,38,83],[190,18,80],[36,30,76]];
+const PLACES = [null,
+  [['拼音村','village'],['启蒙书院','academy'],['书香镇','town']],
+  [['桃花坞','village'],['问道亭','pavilion'],['逍遥派','sect'],['血刀门','cult']],
+  [['青松剑派','sect'],['听涛阁','pagoda'],['松风镇','town'],['神龙教','cult']],
+  [['明月宗','sect'],['揽月台','pavilion'],['月华城','city'],['桃谷村','village']],
+  [['云隐寺','pagoda'],['凌云阁','pagoda'],['飞仙镇','town'],['星宿派','cult']],
+  [['墨池','lake'],['文渊书院','academy'],['墨门','sect'],['天龙寺','temple'],['落雁峡','chasm']],
+  [['华山派','sect'],['武当派','sect'],['烟雨楼','pagoda'],['天机宗','sect'],['江湖客栈','village'],['峨眉派','sect'],['日月神教','cult'],
+   ['镜湖','lake'],['少林寺','temple'],['京城','city'],['丐帮','village'],['五毒教','cult'],['武林盟','sect'],['万丈深渊','chasm'],['断魂崖','chasm']]];
+const BRIDGE_NAMES = ['鹊桥','长虹桥','断桥','奈何桥','望乡桥','云梯桥','天下桥'];
+const DOCK_NAMES = [null,'启航码头','桃花渡','松江渡','月港','云帆港','墨江渡','风陵渡'];
+const FALL_NAMES = ['飞流瀑','凌云瀑','听涛瀑','白龙瀑','落星瀑','银河瀑'];
+const noise = (x,y) => Math.sin(x*.11+1.3)*Math.sin(y*.13+.7) + .5*Math.sin(x*.23+y*.19+2.1) + .25*Math.sin(x*.41-y*.37+.5);
+const hash = i => (i*2654435761 >>> 0) % 1000;
+const N4 = [[1,0],[-1,0],[0,1],[0,-1]];
+let owner, isl = [], dsea, seaCells = [], rivers = [], mounts = [], forests = [], spots = [], docks = [];
+const land = c => owner[c] > 0;
+const inb = (x,y) => x >= 0 && y >= 0 && x < MW && y < MH;
+function hpush(h, p, v) { h.push([p,v]); let i = h.length-1; while (i) { const j = (i-1) >> 1; if (h[j][0] <= h[i][0]) break; [h[i],h[j]] = [h[j],h[i]]; i = j; } }
+function hpop(h) { const top = h[0], last = h.pop(); if (h.length) { h[0] = last; let i = 0; for (;;) { const l = 2*i+1, r = l+1; let m = i;
+  if (l < h.length && h[l][0] < h[m][0]) m = l; if (r < h.length && h[r][0] < h[m][0]) m = r; if (m === i) break; [h[i],h[m]] = [h[m],h[i]]; i = m; } } return top[1]; }
+function buildIslands() {
+  owner = new Int8Array(MW*MH); isl = []; spots = []; mounts = []; forests = []; rivers = []; docks = []; seaCells = [];
+  // 1) one continent with exactly one dot per word, coast pulled in on the south-east
+  const total = WORDS.length, mask = new Uint8Array(MW*MH), inq = new Uint8Array(MW*MH), h = [], C = [82,90];
+  const shape = c => { const x = c%MW, y = c/MW|0, dx = x-C[0], dy = y-C[1], a = Math.atan2(dy,dx);
+    let k = 1 + .2*Math.sin(2*a+.7) + .14*Math.sin(3*a+2) + .09*Math.sin(5*a+1) + .05*Math.sin(9*a);
+    k *= 1 - .3*Math.max(0, Math.cos(a - Math.PI/4));
+    const edge = (x < 4 || y < 4 || x > MW-5 || y > MH-5) ? 1e3 : 0;
+    return Math.hypot(dx,dy)/k + noise(x,y)*5 + noise(x*2.1, y*2.1)*2.4 + edge; };
+  hpush(h, 0, C[1]*MW + C[0]); inq[C[1]*MW + C[0]] = 1;
+  for (let n = 0; n < total && h.length;) { const c = hpop(h); if (mask[c]) continue; mask[c] = 1; n++;
+    const x = c%MW, y = c/MW|0;
+    for (const [dx,dy] of N4) { const nx = x+dx, ny = y+dy, m = ny*MW+nx; if (inb(nx,ny) && !inq[m]) { inq[m] = 1; hpush(h, shape(m), m); } } }
+  // 2) split it into regions sized to each level's word count (weighted Voronoi, weights tuned until sizes match)
+  const cells = []; for (let c = 0; c < MW*MH; c++) if (mask[c]) cells.push(c);
+  const quota = [0], wt = [0,0,0,0,0,0,0,0], asg = new Int8Array(MW*MH);
+  for (let lv = 1; lv <= 7; lv++) { const ws = WORDS.filter(w => w[3] === lv); quota[lv] = ws.length; isl[lv] = { ws, cells: [] }; }
+  const base = new Float32Array(cells.length*8);                 // distance² + border wiggle, fixed across iterations
+  cells.forEach((c,i) => { const x = c%MW, y = c/MW|0; for (let lv = 1; lv <= 7; lv++) { const [sx,sy] = SEEDS[lv]; base[i*8+lv] = (x-sx)**2 + (y-sy)**2 + noise(x*.6 + lv*3.1, y*.6 - lv)*40; } });
+  for (let it = 0; it < 90; it++) {
+    const cnt = [0,0,0,0,0,0,0,0];
+    for (let i = 0; i < cells.length; i++) { let best = 1, bv = 1e18;
+      for (let lv = 1; lv <= 7; lv++) { const v = base[i*8+lv] - wt[lv]; if (v < bv) { bv = v; best = lv; } }
+      asg[cells[i]] = best; cnt[best]++; }
+    for (let lv = 1; lv <= 7; lv++) wt[lv] += .5*(quota[lv] - cnt[lv]);
+  }
+  for (const c of cells) { owner[c] = asg[c]; isl[asg[c]].cells.push(c); }
+  for (let lv = 1; lv <= 7; lv++) { const I = isl[lv];             // centre-out order: first words sit in the heart of the region
+    I.mx = I.cells.reduce((t,c) => t + c%MW, 0)/I.cells.length; I.my = I.cells.reduce((t,c) => t + (c/MW|0), 0)/I.cells.length;
+    I.cells.sort((a,b) => Math.hypot(a%MW - I.mx, (a/MW|0) - I.my) - Math.hypot(b%MW - I.mx, (b/MW|0) - I.my));
+    I.ws.forEach((w,i) => w[5] = I.cells[i]); }
+  // distance from the sea, used for rivers and to keep things off the shore
+  dsea = new Int16Array(MW*MH).fill(-1); const q = [];
+  for (let c = 0; c < MW*MH; c++) { const x = c%MW, y = c/MW|0;
+    if (!land(c)) { seaCells.push(c); continue; }
+    for (const [dx,dy] of N4) { const nx = x+dx, ny = y+dy; if (inb(nx,ny) && !land(ny*MW+nx)) { dsea[c] = 0; q.push(c); break; } } }
+  for (let h = 0; h < q.length; h++) { const c = q[h], x = c%MW, y = c/MW|0;
+    for (const [dx,dy] of N4) { const nx = x+dx, ny = y+dy, n = ny*MW+nx; if (inb(nx,ny) && land(n) && dsea[n] < 0) { dsea[n] = dsea[c]+1; q.push(n); } } }
+  // places: banner first, then landmarks, each on its own region and kept apart
+  const far = (x, y, d) => spots.every(p => Math.hypot(p.x-x, (p.y-y)*(p.type === 'banner' ? .6 : 1)) >= d + (p.type === 'banner' ? 4 : 0));
+  const place = (lv, tx, ty, d, extra) => { let best = null, bd = 1e9;
+    for (const c of isl[lv].cells) { const x = c%MW + .5, y = (c/MW|0) + .5; if (dsea[c] < 2) continue; const dd = Math.hypot(x-tx, y-ty); if (dd < bd && far(x, y, d)) { bd = dd; best = [x,y]; } }
+    if (best) spots.push({ x: best[0], y: best[1], lv, ...extra }); };
+  for (let lv = 1; lv <= 7; lv++) place(lv, isl[lv].mx, isl[lv].my, 12, { type: 'banner' });
+  for (let lv = 1; lv <= 7; lv++) { const I = isl[lv], r = Math.sqrt(I.cells.length/Math.PI), P = PLACES[lv];
+    P.forEach(([nm, type], i) => { const a = i/P.length*6.283 + lv; place(lv, I.mx + Math.cos(a)*r*.62, I.my + Math.sin(a)*r*.62, lv === 7 ? 9 : 7.5, { nm, type }); }); }
+  for (let lv = 1; lv <= 7; lv++) {                              // exploration spreads out from the region's first landmark
+    const I = isl[lv], o = spots.find(p => p.lv === lv && p.type !== 'banner') || { x: I.mx, y: I.my };
+    const dd = c => Math.hypot(c%MW + .5 - o.x, (c/MW|0) + .5 - o.y) + noise((c%MW)*.5, (c/MW|0)*.5)*3;
+    I.ord = [...I.cells].sort((a,b) => dd(a) - dd(b)); }
+  let seed = 3; const rnd = () => (seed = seed*16807 % 2147483647) / 2147483647;
+  const free = (x, y, d) => far(x, y, d) && mounts.every(m => Math.hypot(m[0]-x, m[1]-y) >= 4.5) && forests.every(f => Math.hypot(f[0]-x, f[1]-y) >= 7);
+  for (let t = 0; t < 6000 && mounts.length < 60; t++) {         // mountains: more in the higher levels
+    const c = (rnd()*MW*MH) | 0; if (!land(c) || dsea[c] < 3) continue; const lv = owner[c], x = c%MW + .5, y = (c/MW|0) + .5;
+    if (rnd() > .18 + lv*.1 || noise(x*.9, y*.9) < -.2) continue; if (!free(x, y, 6)) continue; mounts.push([x, y, lv]); }
+  for (let t = 0; t < 4000 && forests.length < 16; t++) {
+    const c = (rnd()*MW*MH) | 0; if (!land(c) || dsea[c] < 2) continue; const x = c%MW + .5, y = (c/MW|0) + .5;
+    if (!free(x, y, 7)) continue; forests.push([x, y]); }
+  // rivers flow downhill in the distance-from-sea field
+  const src = [], all = isl.flatMap(I => I ? I.cells : []).sort((a,b) => dsea[b]-dsea[a] || a-b);
+  for (const c of all) { if (dsea[c] < 7 || src.length >= 6) break; const x = c%MW, y = c/MW|0; if (src.every(s => Math.hypot(s%MW - x, (s/MW|0) - y) >= 26)) src.push(c); }
+  for (const s0 of src) { let c = s0; const seen = new Set([c]), path = [c];
+    for (let k = 0; k < 400 && dsea[c] > 0; k++) { const x = c%MW, y = c/MW|0; let best = -1, bv = 1e9;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = x+dx, ny = y+dy, n = ny*MW+nx;
+        if ((!dx && !dy) || !inb(nx,ny) || !land(n) || seen.has(n)) continue; const v = dsea[n] + noise(nx*2.3, ny*2.3)*.9; if (v < bv) { bv = v; best = n; } }
+      if (best < 0) break; c = best; seen.add(c); path.push(c); }
+    const x = c%MW, y = c/MW|0; for (const [dx,dy] of N4) if (inb(x+dx,y+dy) && !land((y+dy)*MW + x+dx)) { path.push((y+dy)*MW + x+dx); break; }
+    if (path.length > 12) rivers.push(path.map(c => [c%MW + .5, (c/MW|0) + .5])); }
+  for (let lv = 1; lv <= 7; lv++) {                               // one harbour per region that has a coast, facing the open sea
+    let best = -1, bv = -1e9;
+    for (const c of isl[lv].cells) { if (dsea[c] !== 0) continue; const x = c%MW, y = c/MW|0; if (x < 3 || y < 3 || x > MW-4 || y > MH-4) continue;
+      const v = x*.8 + y*.55; if (v > bv && far(x, y, 5)) { bv = v; best = c; } }
+    if (best < 0) continue; const x = best%MW, y = best/MW|0; let dx = 0, dy = 0;
+    for (const [ax,ay] of N4) if (inb(x+ax,y+ay) && !land((y+ay)*MW + x+ax)) { dx += ax; dy += ay; }
+    const L = Math.hypot(dx,dy) || 1; docks.push([x+.5, y+.5, dx/L, dy/L, DOCK_NAMES[lv]]); }
+}
+let off;
+function paint(c, u) {                                          // draws the whole map onto canvas c at u device px per dot
+  off = off || document.createElement('canvas'); off.width = c.width; off.height = c.height;
+  const g = c.getContext('2d'), o = off.getContext('2d');
+  g.setTransform(u,0,0,u,0,0);
+  let seed = 7; const rnd = () => (seed = seed*16807 % 2147483647) / 2147483647;
+  const ink = 'rgba(16,16,20,.82)';
+  g.fillStyle = '#efe3c4'; g.fillRect(0,0,MW,MH);
+  g.strokeStyle = 'rgba(120,100,70,.07)'; g.lineWidth = .15;
+  for (let i = 0; i < 220; i++) { const x = rnd()*MW, y = rnd()*MH, a = rnd()*6.283, l = 1+rnd()*3; g.beginPath(); g.moveTo(x,y); g.lineTo(x+Math.cos(a)*l, y+Math.sin(a)*l); g.stroke(); }
+  const wash = (cells, blur, alpha, grow, color) => {
+    o.setTransform(1,0,0,1,0,0); o.clearRect(0,0,off.width,off.height); o.setTransform(u,0,0,u,0,0);
+    o.fillStyle = color; cells.forEach(i => o.fillRect(i%MW - grow, (i/MW|0) - grow, 1+2*grow, 1+2*grow));
+    g.save(); g.setTransform(1,0,0,1,0,0); g.filter = `blur(${blur*u}px)`; g.globalAlpha = alpha; g.drawImage(off,0,0); g.restore();
+  };
+  wash(seaCells, 3.5, .75, .3, '#93cdc9'); wash(seaCells, .8, .28, 0, '#63a9ad');                   // sea
+  g.strokeStyle = 'rgba(45,105,110,.35)'; g.lineWidth = .2;
+  for (let i = 0, k = 0; i < 3000 && k < 140; i++) { const c0 = seaCells[(rnd()*seaCells.length)|0], x = c0%MW, y = c0/MW|0;
+    let near = false; for (let j = -5; j <= 5 && !near; j++) for (let q = -5; q <= 5; q++) if (inb(x+q,y+j) && land((y+j)*MW + x+q)) { near = true; break; }
+    if (!near) continue; k++; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x+1.2, y-.5, x+2.4, y); g.stroke(); }
+  g.fillStyle = 'rgba(30,26,20,.9)';                                                                                   // rounded ink coastline
+  for (let cc = 0; cc < MW*MH; cc++) if (land(cc) && dsea[cc] === 0) { g.beginPath(); g.arc(cc%MW + .5, (cc/MW|0) + .5, 1.05, 0, 6.283); g.fill(); }
+  const exp = new Uint8Array(MW*MH), fog = [];                  // territory = the land around every conquered city (known word)
+  for (let lv = 1; lv <= 7; lv++) for (const w of isl[lv].ws) { if (w[5] == null || !known.has(w[0])) continue; const x = w[5]%MW, y = w[5]/MW|0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const n = (y+dy)*MW + x+dx; if (inb(x+dx, y+dy) && owner[n] === lv) exp[n] = 1; } }
+  for (let cc = 0; cc < MW*MH; cc++) if (land(cc) && !exp[cc]) fog.push(cc);
+  for (let cc = 0; cc < MW*MH; cc++) { if (!land(cc)) continue; const [h,s,l] = TINT[owner[cc]], n = hash(cc) % 5 - 2;   // watercolour regions
+    g.fillStyle = `hsl(${40 + (h % 40)/10} 32% ${86 + n*.4}%)`;
+    if (dsea[cc] === 0) { g.beginPath(); g.arc(cc%MW + .5, (cc/MW|0) + .5, .8, 0, 6.283); g.fill(); } else g.fillRect(cc%MW - .02, (cc/MW|0) - .02, 1.04, 1.04); }
+  { const ex = []; for (let cc = 0; cc < MW*MH; cc++) if (exp[cc]) ex.push(cc);
+    wash(ex, .9, .8, .35, '#d9a961'); wash(ex, 2.2, .25, .6, '#c9944a'); }
+  wash(fog, 1.6, .14, .25, '#f4ecd8');                                                                            // mist over unexplored land
+  g.strokeStyle = 'rgba(30,26,20,.4)'; g.lineWidth = .2;                                                            // cliffs on south shores
+  for (let cc = 0; cc < MW*MH; cc++) { if (!land(cc) || dsea[cc] || land(cc+MW)) continue; const hs = hash(cc); if (hs % 3 === 0) continue;
+    const x = cc%MW, y = cc/MW|0, h = .8 + (hs % 100)/45; g.beginPath(); g.moveTo(x+.3, y+1.5); g.quadraticCurveTo(x+.7, y+1.5+h*.5, x+.45, y+1.5+h); g.stroke(); }
+  g.fillStyle = 'rgba(206,104,78,.75)';                                                                              // dotted borders
+  for (let cc = 0; cc < MW*MH; cc++) { if (!land(cc)) continue; const x = cc%MW, y = cc/MW|0;
+    if ((x+y) % 2) continue;
+    if (x+1 < MW && land(cc+1) && owner[cc+1] !== owner[cc]) { g.beginPath(); g.arc(x+1, y+.5, .3, 0, 6.283); g.fill(); }
+    if (y+1 < MH && land(cc+MW) && owner[cc+MW] !== owner[cc]) { g.beginPath(); g.arc(x+.5, y+1, .3, 0, 6.283); g.fill(); } }
+  for (const [fx,fy] of forests) for (let k = 0; k < 11; k++) {                                                      // soft tree clumps
+    const a = rnd()*6.283, d = Math.sqrt(rnd())*3, x = fx + Math.cos(a)*d*1.3, y = fy + Math.sin(a)*d;
+    g.fillStyle = 'rgba(30,30,30,.55)'; g.fillRect(x-.05, y, .1, .7);
+    g.fillStyle = `rgba(${92+rnd()*16|0},${110+rnd()*14|0},${96},.45)`; g.beginPath(); g.arc(x, y, .55+rnd()*.35, 0, 6.283); g.fill(); }
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const pts of rivers) for (let pass = 0; pass < 2; pass++) for (let i = 1; i < pts.length; i++) {             // rivers widen toward the sea
+    const w = .35 + .95*i/pts.length; g.strokeStyle = pass ? 'rgba(128,190,192,.95)' : 'rgba(60,110,114,.5)'; g.lineWidth = pass ? w : w + .35;
+    const [x0,y0] = pts[i-1], [x1,y1] = pts[i], [x2,y2] = pts[Math.min(i+1, pts.length-1)];
+    g.beginPath(); g.moveTo((x0+x1)/2, (y0+y1)/2); g.quadraticCurveTo(x1, y1, (x1+x2)/2, (y1+y2)/2); g.stroke(); }
+  const peak = (px, base, hh, w, lean) => { const gr = g.createLinearGradient(px, base-hh, px, base);
+    gr.addColorStop(0,'rgba(40,52,46,.88)'); gr.addColorStop(.6,'rgba(70,88,78,.38)'); gr.addColorStop(1,'rgba(90,110,98,0)'); g.fillStyle = gr;
+    g.beginPath(); g.moveTo(px-w, base); g.bezierCurveTo(px-w*.55, base-hh*.35, px-w*.2+lean, base-hh*.8, px+lean, base-hh);
+    g.bezierCurveTo(px+w*.15+lean, base-hh*.75, px+w*.5, base-hh*.3, px+w, base); g.closePath(); g.fill(); };
+  for (const [x, y, lv] of [...mounts].sort((a,b) => a[1]-b[1])) {                                                 // ink mountain clusters
+    const s = .7 + lv*.08 + rnd()*.35;
+    g.save(); g.filter = `blur(${.5*u}px)`; g.fillStyle = 'rgba(80,100,88,.2)'; g.beginPath(); g.ellipse(x, y, 3.2*s, 1*s, 0, 0, 6.283); g.fill(); g.restore();
+    peak(x - 1.6*s, y, 2.6*s, 1.4*s, (rnd()-.5)*.6); peak(x + 1.5*s, y + .2, 2.2*s, 1.3*s, (rnd()-.5)*.6); peak(x, y + .1, 3.8*s, 1.7*s, (rnd()-.5)*.8);
+  }
+  const roof = (x,y,w) => { g.beginPath(); g.moveTo(x-w, y); g.quadraticCurveTo(x-w*.4, y-.15, x, y-w*.45); g.quadraticCurveTo(x+w*.4, y-.15, x+w, y); g.quadraticCurveTo(x, y-.12, x-w, y); g.fill(); };
+  const house = (x,y,w) => { g.fillRect(x-w*.6, y-w*.7, w*1.2, w*.7); roof(x, y-w*.65, w); };
+  const ICON = {
+    village: (x,y) => { house(x-1.1,y+.2,.8); house(x+.2,y-.1,1); house(x+1.3,y+.35,.7); },
+    academy: (x,y) => { house(x,y,1.3); house(x+1.7,y+.3,.8); g.fillRect(x-1.9,y-2.4,.12,2.4); g.fillRect(x-1.9,y-2.4,.8,.5); },
+    pavilion: (x,y) => { g.fillRect(x-.8,y-1.1,.15,1.1); g.fillRect(x+.65,y-1.1,.15,1.1); roof(x,y-1.05,1.2); g.fillRect(x-1,y-.08,2,.15); },
+    pagoda: (x,y) => { for (let k = 0; k < 4; k++) { const w = 1.1 - k*.18, yy = y - k*.85; g.fillRect(x-w*.45, yy-.75, w*.9, .75); roof(x, yy-.7, w); } g.fillRect(x-.05, y-4.1, .1, .6); },
+    sect: (x,y) => { g.save(); g.strokeStyle = ink; g.lineWidth = .22; g.strokeRect(x-3,y-2.7,6,2.7); g.restore();
+      g.fillRect(x-1.2,y-2.2,2.4,1); roof(x,y-2.15,1.8); roof(x,y-2.7,1.25); house(x-2.2,y-.35,.6); house(x+2.2,y-.35,.6);
+      g.fillRect(x-.6,y-.75,.13,.75); g.fillRect(x+.47,y-.75,.13,.75); roof(x,y-.7,.85); roof(x,y-1.05,.6);
+      g.save(); g.translate(x+2.4,y-2.5); g.scale(.55,.55); ICON.pagoda(0,0); g.restore(); },
+    town: (x,y) => { g.save(); g.strokeStyle = ink; g.lineWidth = .18; g.strokeRect(x-2.4,y-1.5,4.8,1.5); g.restore();
+      house(x-1.5,y-.2,.55); house(x-.5,y-.25,.65); house(x+.6,y-.2,.55); house(x+1.6,y-.25,.5);
+      g.save(); g.translate(x,y-1.5); g.scale(.45,.45); ICON.pagoda(0,0); g.restore(); },
+    city: (x,y) => { g.save(); g.strokeStyle = ink; g.lineWidth = .32; g.strokeRect(x-4,y-3.3,8,3.3); g.restore();
+      for (let k = -3.7; k <= 3.7; k += .62) g.fillRect(x+k-.14, y-3.65, .28, .35);
+      [[-4,-3.3],[4,-3.3],[-4,0],[4,0]].forEach(([dx,dy]) => { g.fillRect(x+dx-.45, y+dy-.9, .9, .9); roof(x+dx, y+dy-.85, .7); });
+      g.fillRect(x-.7,y-.65,1.4,.65); roof(x,y-.6,1.15); roof(x,y-1.05,.8);
+      g.fillRect(x-1.4,y-2.65,2.8,.9); roof(x,y-2.6,2); roof(x,y-3.1,1.45); roof(x,y-3.5,.95);
+      [[-2.8,-.45],[-2,-.45],[2,-.45],[2.8,-.45],[-2.6,-1.75],[2.6,-1.75]].forEach(([dx,dy]) => house(x+dx, y+dy, .48)); },
+    cult: (x,y) => { g.save(); g.strokeStyle = ink; g.lineWidth = .25; g.beginPath(); g.moveTo(x-2.6,y);
+      for (let k = 0; k <= 10; k++) g.lineTo(x-2.6 + k*.52, y - 1.6 - (k%2 ? .45 : 0)); g.lineTo(x+2.6,y); g.stroke(); g.restore();
+      g.beginPath(); g.moveTo(x-.8,y); g.lineTo(x-.35,y-3.6); g.lineTo(x+.35,y-3.6); g.lineTo(x+.8,y); g.fill();
+      roof(x,y-3.55,.9); g.fillRect(x-.04,y-5.2,.08,1.6);
+      g.save(); g.fillStyle = 'rgba(60,20,70,.9)'; g.beginPath(); g.moveTo(x+.04,y-5.2); g.lineTo(x+1.2,y-4.85); g.lineTo(x+.04,y-4.5); g.fill(); g.restore();
+      house(x-1.7,y-.1,.55); house(x+1.7,y-.1,.55); },
+    temple: (x,y) => { for (let k = 0; k < 3; k++) g.fillRect(x-1.6+k*.25, y-.2-k*.25, 3.2-k*.5, .14);
+      g.fillRect(x-1.2,y-1.6,2.4,.9); roof(x,y-1.55,1.8); roof(x,y-2.05,1.2);
+      [-2.3,2.3].forEach(dx => { g.save(); g.translate(x+dx,y-.2); g.scale(.5,.5); ICON.pagoda(0,0); g.restore(); }); },
+    lake: (x,y) => { g.save(); g.fillStyle = 'rgba(128,178,182,.95)'; g.beginPath(); g.ellipse(x,y-.6,2.6,1.2,0,0,6.283); g.fill();
+      g.strokeStyle = 'rgba(30,50,52,.6)'; g.lineWidth = .18; g.stroke();
+      for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(x-1+k*.6, y-.6+k*.35); g.quadraticCurveTo(x-.5+k*.6, y-.85+k*.35, x+k*.6, y-.6+k*.35); g.stroke(); } g.restore(); },
+    chasm: (x,y) => { const top = [], bot = [];
+      for (let t = 0; t <= 1.001; t += .1) { const j = (Math.round(t*10) % 2 ? .6 : -.45) * Math.sin(t*Math.PI), w = .25 + Math.sin(t*Math.PI), px = x - 3.5 + 7*t, py = y - 1 + t*.8 + j;
+        top.push([px, py - w*.4]); bot.push([px, py + w*.6]); }
+      g.save(); g.fillStyle = 'rgba(10,10,12,.9)'; g.beginPath(); top.forEach(([a,b],i) => i ? g.lineTo(a,b) : g.moveTo(a,b)); [...bot].reverse().forEach(([a,b]) => g.lineTo(a,b)); g.fill();
+      g.strokeStyle = 'rgba(16,16,20,.55)'; g.lineWidth = .15; bot.forEach(([a,b]) => { g.beginPath(); g.moveTo(a,b); g.lineTo(a+.2, b+1.1); g.stroke(); }); g.restore(); },
+  };
+  const tags = [];
+  rivers.forEach((pts, i) => {                                                                                       // waterfall at the source, bridge downstream
+    const [x, y] = pts[1];
+    g.fillStyle = 'rgba(16,16,20,.85)';
+    g.beginPath(); g.moveTo(x-1.9, y+.4); g.lineTo(x-1.3, y-3.2); g.lineTo(x-.45, y-3.5); g.lineTo(x-.5, y+.3); g.fill();
+    g.beginPath(); g.moveTo(x+.5, y+.3); g.lineTo(x+.45, y-3.4); g.lineTo(x+1.4, y-3); g.lineTo(x+1.9, y+.4); g.fill();
+    g.strokeStyle = 'rgba(250,247,238,.95)'; g.lineWidth = .18;
+    for (let q2 = -.3; q2 <= .31; q2 += .3) { g.beginPath(); g.moveTo(x+q2, y-3.4); g.lineTo(x+q2*1.2, y); g.stroke(); }
+    g.save(); g.filter = `blur(${.6*u}px)`; g.fillStyle = 'rgba(250,247,238,.9)'; g.beginPath(); g.ellipse(x, y+.2, 1.6, .6, 0, 0, 6.283); g.fill(); g.restore();
+    tags.push([x + 2.8, y - 2, FALL_NAMES[i % FALL_NAMES.length], 'br']);
+    const j = Math.floor(pts.length*.55), [bx, by] = pts[j], [nx2, ny2] = pts[Math.min(j+1, pts.length-1)], [px2, py2] = pts[j-1];
+    let ax = nx2 - px2, ay = ny2 - py2; const L = Math.hypot(ax, ay) || 1; ax /= L; ay /= L;
+    const qx = -ay*1.9, qy = ax*1.9;
+    g.strokeStyle = 'rgba(16,16,20,.9)'; g.lineWidth = .55; g.beginPath(); g.moveTo(bx-qx, by-qy); g.quadraticCurveTo(bx, by-1.1, bx+qx, by+qy); g.stroke();
+    g.strokeStyle = 'rgba(241,233,214,.85)'; g.lineWidth = .2; g.stroke();
+    tags.push([bx, by + 2, BRIDGE_NAMES[i % BRIDGE_NAMES.length], 'br']);
+  });
+  const sampan = (x,y,k) => { g.save(); g.translate(x,y); g.scale(k,k); g.fillStyle = ink;
+    g.beginPath(); g.moveTo(-1.6,0); g.quadraticCurveTo(0,.9,1.6,0); g.quadraticCurveTo(0,.35,-1.6,0); g.fill();
+    g.fillRect(-.05,-2,.1,2); g.fillStyle = 'rgba(16,16,20,.55)'; g.beginPath(); g.moveTo(.05,-1.9); g.quadraticCurveTo(1.1,-1.1,.05,-.3); g.fill(); g.restore(); };
+  for (const [x, y, dx, dy, nm] of docks) {
+    g.strokeStyle = 'rgba(16,16,20,.85)'; g.lineWidth = .55; g.beginPath(); g.moveTo(x,y); g.lineTo(x + dx*4, y + dy*4); g.stroke();
+    g.lineWidth = .16; for (let t = 1; t <= 4; t++) { const px = x + dx*t, py = y + dy*t; g.beginPath(); g.moveTo(px - dy*.6, py + dx*.6); g.lineTo(px + dy*.6, py - dx*.6); g.stroke(); }
+    sampan(x + dx*3 - dy*1.6, y + dy*3 + dx*1.6 + .4, .75); sampan(x + dx*5.5 + dy*1.2, y + dy*5.5 - dx*1.2 + .4, .65);
+    tags.push([x + dx*7, y + dy*7 + .6, nm, 'dk']);
+  }
+  for (let i = 0, made = 0, st = 0; i < 3000 && (made < 10 || st < 8); i++) {                                      // boats and sea stacks
+    const c0 = seaCells[(rnd()*seaCells.length)|0], x = c0%MW + .5, y = (c0/MW|0) + .5; if (x < 4 || y < 6 || x > MW-4 || y > MH-3) continue;
+    let dmin = 99; for (let j = -6; j <= 6; j++) for (let q2 = -6; q2 <= 6; q2++) if (inb((x|0)+q2, (y|0)+j) && land(((y|0)+j)*MW + (x|0)+q2)) dmin = Math.min(dmin, Math.hypot(q2, j));
+    if (dmin > 6 && made < 10) { sampan(x, y, .55 + rnd()*.3); made++; }
+    else if (dmin > 2.5 && dmin <= 5 && st < 8) { st++; const h = 2 + rnd()*2, w = .5 + rnd()*.4;
+      g.fillStyle = 'rgba(16,16,20,.8)'; g.beginPath(); g.moveTo(x-w-.2, y); g.lineTo(x-w*.6, y-h); g.lineTo(x+w*.5, y-h*.9); g.lineTo(x+w+.2, y); g.fill();
+      g.strokeStyle = 'rgba(30,60,64,.45)'; g.lineWidth = .14; g.beginPath(); g.ellipse(x, y+.1, w+1, .35, 0, 0, 6.283); g.stroke(); }
+  }
+  for (const p of spots) { if (p.type === 'banner') continue; const f = p.lv === 7 ? 1.45 : 1.25;
+    g.save(); g.translate(p.x, p.y + 1.5); g.scale(f, f); g.fillStyle = ink; ICON[p.type](0,0); g.restore(); }
+  g.strokeStyle = 'rgba(40,30,20,.85)'; g.lineWidth = .5; g.strokeRect(1.5, 1.5, MW-3, MH-3); g.lineWidth = .18; g.strokeRect(2.4, 2.4, MW-4.8, MH-4.8);
+  return tags;
+}
+function drawMap() {
+  const c = $('map'), cw = c.clientWidth || 360, sc = cw/MW, dpr = window.devicePixelRatio || 1;
+  c.style.height = (MH*sc) + 'px'; c.width = Math.round(cw*dpr); c.height = Math.round(MH*sc*dpr);
+  const tags = paint(c, sc*dpr);
+  $('labels').innerHTML = spots.map(p => {
+    if (p.type !== 'banner') return `<div class="pl${p.type === 'cult' ? ' cu' : ''}" style="left:${100*p.x/MW}%;top:${100*(p.y + 2)/MH}%">${p.nm}</div>`;
+    const I = isl[p.lv], k = I.ws.filter(w => known.has(w[0])).length;
+    return `<div class="ban" style="left:${100*p.x/MW}%;top:${100*p.y/MH}%"><b>${LV[p.lv]}</b><span>${k}/${I.ws.length}</span></div>`;
+  }).join('') + tags.map(([x, y, nm, cl]) => `<div class="pl ${cl}" style="left:${100*x/MW}%;top:${100*y/MH}%">${nm}</div>`).join('');
+  $('legend').innerHTML = '<span><i style="background:hsl(36 52% 70%)"></i>Đất có màu = thành đã chiếm (từ đã nhớ)</span><span><i style="background:#ece6d6;border:1px solid #bbb"></i>Đất mờ sương = thành chưa chiếm</span><span><i style="background:#ce684e;border-radius:50%;width:6px;height:6px"></i>Biên giới giữa các nước</span>';
+}
+
+// ---- country view: zoom into one nation; every word is a city you tap to conquer ----
+let base = null, baseDirty = true, overlays = [], cam = { x: 0, y: 0, z: 10 }, baseTags = [], raf = 0;
+function ensureBase() {
+  if (base && !baseDirty) return;
+  base = base || document.createElement('canvas'); base.width = MW*14; base.height = MH*14;
+  baseTags = paint(base, 14); baseDirty = false;
+}
+function overlayFor(lv) {                                         // parchment veil over everything outside the nation
+  if (overlays[lv]) return overlays[lv];
+  const v = document.createElement('canvas'); v.width = MW; v.height = MH; const x = v.getContext('2d');
+  x.fillStyle = 'rgba(236,224,196,.72)'; x.fillRect(0,0,MW,MH); x.globalCompositeOperation = 'destination-out';
+  isl[lv].cells.forEach(c => x.fillRect(c%MW, c/MW|0, 1, 1)); return overlays[lv] = v;
+}
+function fitCountry() {
+  const c = $('cmap'), W = c.clientWidth || 360, H = c.clientHeight || 500, I = isl[level];
+  let x0 = MW, x1 = 0, y0 = MH, y1 = 0; I.cells.forEach(c => { const x = c%MW, y = c/MW|0; x0 = Math.min(x0,x); x1 = Math.max(x1,x); y0 = Math.min(y0,y); y1 = Math.max(y1,y); });
+  cam = { x: (x0+x1+1)/2, y: (y0+y1+1)/2, z: Math.min(W/(x1-x0+4), H/(y1-y0+4)) };
+  cam.fit = cam.z;
+}
+const provCache = [];
+function provinces(lv) {                                          // one province per word: Voronoi cell around its city, kept inside the nation
+  if (provCache[lv]) return provCache[lv];
+  const I = isl[lv], has = new Set(I.ws.map(w => w[5]).filter(c => c != null));
+  const jit = c => [c%MW + .5 + (hash(c)/1000 - .5)*.7, (c/MW|0) + .5 + (hash(c*7+3)/1000 - .5)*.7];
+  const clip = (poly, px, py, qx, qy) => { const mx = (px+qx)/2, my = (py+qy)/2, f = ([x,y]) => (x-mx)*(qx-px) + (y-my)*(qy-py), out = [];
+    for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i+1) % poly.length], fa = f(a), fb = f(b);
+      if (fa <= 0) out.push(a); if ((fa <= 0) !== (fb <= 0)) { const t = fa/(fa-fb); out.push([a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t]); } }
+    return out; };
+  const res = [];
+  for (const w of I.ws) {
+    if (w[5] == null) continue; const c = w[5], [px,py] = jit(c), cx = c%MW, cy = c/MW|0;
+    let poly = [[px-1.6,py-1.6],[px+1.6,py-1.6],[px+1.6,py+1.6],[px-1.6,py+1.6]];
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { if (!dx && !dy) continue; const nx = cx+dx, ny = cy+dy, n = ny*MW + nx;
+      const [qx,qy] = inb(nx,ny) && owner[n] === lv && has.has(n) ? jit(n) : [nx+.5, ny+.5];   // other words: jittered city; sea / neighbours: cell centre
+      poly = clip(poly, px, py, qx, qy); }
+    const h = hash(c*13+5), nearSpot = spots.some(s => s.lv === lv && s.type !== 'banner' && ['city','sect','town','temple'].includes(s.type) && Math.hypot(s.x-px, s.y-py) < 4);
+    const nearRiver = rivers.some(r => r.some(([rx,ry]) => Math.abs(rx-px) < 1.2 && Math.abs(ry-py) < 1.2));
+    const type = nearSpot ? 'capital' : nearRiver ? 'ferry' : h % 11 === 0 ? 'market' : h % 5 === 1 ? 'farm' : h % 6 === 3 ? 'forest'
+      : (h % 4 === 2 && lv >= 4) ? 'hill' : 'village';
+    res.push({ w, x: px, y: py, poly, type, stream: h % 7 === 2 && !nearRiver, ang: (h % 360) * Math.PI/180 });
+  }
+  return provCache[lv] = res;
+}
+function drawCountry() {
+  raf = 0; ensureBase();
+  const c = $('cmap'), W = c.clientWidth || 360, H = c.clientHeight || 500, dpr = window.devicePixelRatio || 1;
+  if (c.width !== Math.round(W*dpr) || c.height !== Math.round(H*dpr)) { c.width = Math.round(W*dpr); c.height = Math.round(H*dpr); }
+  const g = c.getContext('2d'), z = cam.z, lv = level, I = isl[lv];
+  g.setTransform(dpr,0,0,dpr,0,0); g.fillStyle = '#93cdc9'; g.fillRect(0,0,W,H);
+  g.save(); g.translate(W/2, H/2); g.scale(z, z); g.translate(-cam.x, -cam.y);
+  g.imageSmoothingEnabled = true; g.drawImage(base, 0, 0, MW, MH); g.drawImage(overlayFor(lv), 0, 0, MW, MH);
+  const vx0 = cam.x - W/2/z - 1, vx1 = cam.x + W/2/z + 1, vy0 = cam.y - H/2/z - 1, vy1 = cam.y + H/2/z + 1;
+  const PV = provinces(lv).filter(p => p.x > vx0 && p.x < vx1 && p.y > vy0 && p.y < vy1);
+  { const own = new Map(); for (const p of provinces(lv)) own.set(p.w[5], known.has(p.w[0]));   // frontier = conquered province touching an unconquered one
+    for (const p of PV) { const c = p.w[5], x = c%MW, y = c/MW|0; p.front = false;
+      if (own.get(c)) for (let dy = -1; dy <= 1 && !p.front; dy++) for (let dx = -1; dx <= 1; dx++) if (own.get((y+dy)*MW + x+dx) === false) { p.front = true; break; } } }
+  if (z >= 7) { for (const p of PV) {                             // provinces: gold when conquered, plain parchment when not
+      g.beginPath(); p.poly.forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); g.closePath();
+      g.fillStyle = known.has(p.w[0]) ? 'rgba(214,158,78,.62)' : 'rgba(244,234,210,.5)'; g.fill(); }
+    g.strokeStyle = 'rgba(120,82,50,.5)'; g.lineWidth = 1/z;
+    for (const p of PV) { g.beginPath(); p.poly.forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); g.closePath(); g.stroke(); } }
+  if (z >= 13) {                                                   // landscape detail inside every province
+    const k = Math.min(1.25, z/26) / z, pth = p => { g.beginPath(); p.poly.forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); g.closePath(); };
+    const house = (hx, hy, w, col) => { g.fillStyle = col; g.fillRect(hx - w*.55*k, hy - w*.6*k, w*1.1*k, w*.6*k);
+      g.beginPath(); g.moveTo(hx - w*.8*k, hy - w*.55*k); g.quadraticCurveTo(hx, hy - w*1.25*k, hx + w*.8*k, hy - w*.55*k); g.fill(); };
+    const tree = (tx, ty, r, a) => { g.fillStyle = `rgba(70,60,45,${a})`; g.fillRect(tx - .6*k, ty - 2*k, 1.2*k, 3*k);
+      g.fillStyle = `rgba(92,118,96,${a})`; g.beginPath(); g.arc(tx, ty - 3*k, r*k, 0, 6.283); g.fill(); };
+    for (const p of PV) {
+      const own = known.has(p.w[0]), a = own ? .9 : .45, ink = `rgba(40,32,24,${a})`, x = p.x, y = p.y;
+      if (p.stream || p.type === 'farm') { g.save(); pth(p); g.clip();
+        if (p.type === 'farm') { g.strokeStyle = `rgba(118,136,70,${a*.7})`; g.lineWidth = 1.1*k; const ca = Math.cos(p.ang), sa = Math.sin(p.ang);
+          for (let t = -2; t <= 2; t += 3.2*k*1.6) { g.beginPath(); g.moveTo(x + t*sa - 2*ca, y - t*ca - 2*sa); g.lineTo(x + t*sa + 2*ca, y - t*ca + 2*sa); g.stroke(); } }
+        if (p.stream) { g.strokeStyle = `rgba(100,170,176,${a + .05})`; g.lineWidth = 2.2*k; const ca = Math.cos(p.ang), sa = Math.sin(p.ang);
+          g.beginPath(); g.moveTo(x - 2*ca, y - 2*sa); g.bezierCurveTo(x - .6*ca + .5*sa, y - .6*sa - .5*ca, x + .6*ca - .5*sa, y + .6*sa + .5*ca, x + 2*ca, y + 2*sa); g.stroke(); }
+        g.restore(); }
+      const ix = x - 3*k, iy = y + 2*k;
+      switch (p.type) {
+        case 'capital': g.strokeStyle = ink; g.lineWidth = 1.2*k; g.strokeRect(ix - 8*k, iy - 9*k, 16*k, 9*k);
+          for (let t = -7; t <= 7; t += 3) { g.fillStyle = ink; g.fillRect(ix + (t-.8)*k, iy - 10.4*k, 1.6*k, 1.6*k); }
+          house(ix, iy - 2*k, 7, ink); house(ix - 4.8*k, iy - 1*k, 3.5, ink); house(ix + 4.8*k, iy - 1*k, 3.5, ink); break;
+        case 'market': [-6, 0, 6].forEach((dx, i) => { g.fillStyle = ink; g.fillRect(ix + (dx-2.4)*k, iy - 4*k, .8*k, 4*k); g.fillRect(ix + (dx+1.6)*k, iy - 4*k, .8*k, 4*k);
+            g.fillStyle = i % 2 ? `rgba(240,228,200,${a})` : `rgba(186,64,44,${a})`; g.beginPath(); g.moveTo(ix + (dx-3.2)*k, iy - 4*k); g.lineTo(ix + (dx+3.2)*k, iy - 4*k);
+            g.lineTo(ix + (dx+2.2)*k, iy - 6.6*k); g.lineTo(ix + (dx-2.2)*k, iy - 6.6*k); g.fill(); g.strokeStyle = ink; g.lineWidth = .6*k; g.stroke(); }); break;
+        case 'ferry': g.strokeStyle = ink; g.lineWidth = 1.4*k; g.beginPath(); g.moveTo(ix - 7*k, iy - 1*k); g.lineTo(ix + 1*k, iy - 1*k); g.stroke();
+          for (let t = -6; t <= 0; t += 2) { g.lineWidth = .7*k; g.beginPath(); g.moveTo(ix + t*k, iy - 1*k); g.lineTo(ix + t*k, iy + 1.5*k); g.stroke(); }
+          g.fillStyle = ink; g.beginPath(); g.moveTo(ix + 1*k, iy + 1*k); g.quadraticCurveTo(ix + 5*k, iy + 3.5*k, ix + 9*k, iy + 1*k); g.quadraticCurveTo(ix + 5*k, iy + 2*k, ix + 1*k, iy + 1*k); g.fill();
+          house(ix - 4*k, iy - 1.6*k, 3.5, ink); break;
+        case 'forest': tree(ix - 4*k, iy, 2.6, a); tree(ix + 1*k, iy - 1.5*k, 3, a); tree(ix + 5*k, iy + .5*k, 2.4, a); break;
+        case 'hill': { const gr = g.createLinearGradient(ix, iy - 9*k, ix, iy); gr.addColorStop(0, `rgba(40,52,46,${a})`); gr.addColorStop(1, 'rgba(90,110,98,0)'); g.fillStyle = gr;
+          g.beginPath(); g.moveTo(ix - 8*k, iy); g.quadraticCurveTo(ix - 4*k, iy - 8*k, ix - 1*k, iy - 9*k); g.quadraticCurveTo(ix + 2*k, iy - 5*k, ix + 4*k, iy - 6*k);
+          g.quadraticCurveTo(ix + 6*k, iy - 3*k, ix + 8*k, iy); g.fill(); break; }
+        case 'farm': house(ix, iy, 4.5, ink); break;
+        default: house(ix - 3*k, iy, 4.5, ink); house(ix + 3*k, iy + .8*k, 3.8, ink); tree(ix + 7*k, iy + 1*k, 2, a);
+      }
+      if (own && p.front) {                                          // a soldier guards every frontier province
+        const sx = x - 9*k, sy = y + 3*k, col = '#7a1f14';
+        if (lv >= 4) { g.fillStyle = 'rgba(60,40,28,.95)'; g.beginPath(); g.ellipse(sx, sy - 3*k, 4*k, 2*k, 0, 0, 6.283); g.fill();   // horse for cavalry levels
+          g.fillRect(sx - 3.4*k, sy - 2*k, 1*k, 3.4*k); g.fillRect(sx + 2.6*k, sy - 2*k, 1*k, 3.4*k); g.fillRect(sx + 3*k, sy - 6.5*k, 1.4*k, 3.5*k); }
+        const by = lv >= 4 ? sy - 5*k : sy;
+        g.fillStyle = 'rgba(30,22,16,.95)'; g.beginPath(); g.arc(sx, by - 8.5*k, 1.6*k, 0, 6.283); g.fill();
+        g.fillRect(sx - .9*k, by - 7*k, 1.8*k, 5*k); if (lv < 4) { g.fillRect(sx - 1.6*k, by - 2*k, 1.1*k, 2.4*k); g.fillRect(sx + .5*k, by - 2*k, 1.1*k, 2.4*k); }
+        g.strokeStyle = 'rgba(30,22,16,.95)'; g.lineWidth = .7*k; g.beginPath(); g.moveTo(sx + 2.4*k, by + 1*k); g.lineTo(sx + 2.4*k, by - 13*k); g.stroke();
+        g.fillStyle = '#d8d0c0'; g.beginPath(); g.moveTo(sx + 2.4*k, by - 15*k); g.lineTo(sx + 3.3*k, by - 12.6*k); g.lineTo(sx + 1.5*k, by - 12.6*k); g.fill();
+        g.fillStyle = col; g.fillRect(sx - 3.4*k, by - 6.5*k, 2.4*k, 3.4*k); }
+      if (own) { g.fillStyle = 'rgba(40,30,20,.9)'; g.fillRect(x + 6*k, y - 13*k, 1.4*k, 14*k);
+        g.fillStyle = '#c8331f'; g.beginPath(); g.moveTo(x + 7.4*k, y - 13*k); g.lineTo(x + 16*k, y - 10.5*k); g.lineTo(x + 7.4*k, y - 8*k); g.fill(); }
+    }
+  } else if (z >= 5) for (const { w, x, y } of PV) {               // zoomed out: just a flag or a stone ring per city
+    const k = Math.min(1, z/22) / z;                                 // marker size in screen px, shrinking a little when zoomed out
+    if (known.has(w[0])) { g.fillStyle = 'rgba(40,30,20,.9)'; g.fillRect(x - 1*k, y - 15*k, 2*k, 16*k);
+      g.fillStyle = '#c8331f'; g.beginPath(); g.moveTo(x + k, y - 15*k); g.lineTo(x + 11*k, y - 12*k); g.lineTo(x + k, y - 9*k); g.fill(); }
+    else { g.fillStyle = 'rgba(239,227,196,.95)'; g.strokeStyle = 'rgba(70,60,45,.8)'; g.lineWidth = 1.6*k;
+      g.beginPath(); g.arc(x, y - 3*k, 4*k, 0, 6.283); g.fill(); g.stroke(); }
+  }
+  const txt = (t, x, y, px, col) => { g.font = `${px/z}px 'Ma Shan Zheng','KaiTi',serif`; g.textAlign = 'center'; g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(244,236,214,.92)'; g.lineWidth = 3/z; g.strokeText(t, x, y); g.fillStyle = col; g.fillText(t, x, y); };
+  if (z >= 22) { const px = Math.min(z*.4, 15);                  // city names once there is room
+    for (const { w, x, y } of PV) {
+      txt(w[0], x, y + (z >= 13 ? 5 : 2)/z + px*.9/z, px, known.has(w[0]) ? '#8a2414' : '#3b3428'); } }
+  for (const p of spots) if (p.type !== 'banner' && p.lv === lv) txt(p.nm, p.x, p.y + 2.6, 13, p.type === 'cult' ? '#4a1650' : '#2a2216');
+  g.restore();
+}
+function drawCountrySoon() { if (!raf) raf = requestAnimationFrame(drawCountry); }
+function countryTap(sx, sy) {
+  const c = $('cmap'), r = c.getBoundingClientRect(), ux = cam.x + (sx - r.left - r.width/2)/cam.z, uy = cam.y + (sy - r.top - r.height/2)/cam.z;
+  let best = null, bd = 1.6;                                        // nearest city within reach of the finger
+  for (const p of provinces(level)) { const d = Math.hypot(p.x - ux, p.y - uy); if (d < bd) { bd = d; best = p.w; } }   // nearest city = the province tapped
+  if (best) { if (quick) { toggle(best); render(); } else openSheet(best); }
+}
+{
+  const c = $('cmap'), ptrs = new Map(); let moved = 0, pinch = null;
+  const zoomAt = (f, sx, sy) => { const r = c.getBoundingClientRect(), ox = sx - r.left - r.width/2, oy = sy - r.top - r.height/2;
+    const ux = cam.x + ox/cam.z, uy = cam.y + oy/cam.z; cam.z = Math.max(cam.fit*.7, Math.min(42, cam.z*f)); cam.x = ux - ox/cam.z; cam.y = uy - oy/cam.z; drawCountrySoon(); };
+  c.addEventListener('pointerdown', e => { c.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); if (ptrs.size === 1) moved = 0;
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0]-b[0], a[1]-b[1]), z: cam.z }; } });
+  c.addEventListener('pointermove', e => { const p = ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 1) { cam.x -= dx/cam.z; cam.y -= dy/cam.z; moved += Math.abs(dx) + Math.abs(dy); drawCountrySoon(); }
+    else if (pinch) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]); moved += 99; zoomAt(pinch.z*d/pinch.d/cam.z, (a[0]+b[0])/2, (a[1]+b[1])/2); } });
+  const up = e => { if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size && moved < 8 && e.type === 'pointerup') countryTap(e.clientX, e.clientY); };
+  c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+  c.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY*.0015), e.clientX, e.clientY); }, { passive: false });
+  $('zin').onclick = () => { const r = c.getBoundingClientRect(); zoomAt(1.6, r.left + r.width/2, r.top + r.height/2); };
+  $('zout').onclick = () => { const r = c.getBoundingClientRect(); zoomAt(1/1.6, r.left + r.width/2, r.top + r.height/2); };
+  $('zfit').onclick = () => { fitCountry(); drawCountrySoon(); };
+  const countryRO = new ResizeObserver(() => { if (view === 'country' && isl.length) drawCountrySoon(); }); countryRO.observe(c);
+}
+
+function render() {
+  const m = view === 'map', cv = view === 'country';
+  $('mapv').hidden = !m; $('cview').hidden = !cv; $('grid').hidden = m || cv; $('army').hidden = !(m || cv); if (m || cv) drawArmy();
+  if (m) { $('more').hidden = $('empty').hidden = true; tabs(); drawMap(); return; }
+  if (cv) { $('more').hidden = $('empty').hidden = true; tabs();
+    const I = isl[level], k = I.ws.filter(w => known.has(w[0])).length;
+    $('ctitle').textContent = `Nước ${LV[level]}`; $('cprog').textContent = `Đã chiếm ${k} / ${I.ws.length} thành`;
+    drawCountrySoon(); return; }
+  const ws = list();
+  // shortcut: renders at most `limit` cards (button loads more); fine for ~11k words on a phone.
+  $('grid').innerHTML = ws.slice(0, limit).map((w,i) =>
+    `<div class="w${known.has(w[0])?' k':''}" data-i="${WORDS.indexOf(w)}"><div class="p">${w[1]}</div><div class="h">${w[0]}</div></div>`).join('');
+  $('more').hidden = ws.length <= limit;
+  $('empty').hidden = ws.length > 0;
+  tabs();
+}
+// ---- army: every conquered city adds troops; higher levels give stronger units ----
+const RANKS = [[0,'小兵','Tiểu binh'],[20,'伍长','Ngũ trưởng'],[60,'什长','Thập trưởng'],[150,'百夫长','Bách phu trưởng'],[400,'千夫长','Thiên phu trưởng'],
+  [1000,'校尉','Hiệu úy'],[2000,'将军','Tướng quân'],[4000,'大将军','Đại tướng quân'],[7000,'元帅','Nguyên soái'],[10969,'天下霸主','Bá chủ thiên hạ']];
+const UNITS = [null,['步兵','Bộ binh',100],['枪兵','Thương binh',150],['弓兵','Cung thủ',200],['骑兵','Kỵ binh',300],['铁骑','Thiết kỵ',400],['水师','Thủy quân',600],['禁军','Cấm quân',1000]];
+function army() {
+  const per = [0,0,0,0,0,0,0,0]; for (const w of WORDS) if (known.has(w[0])) per[w[3]]++;
+  const cities = per.reduce((a,b) => a+b, 0), troops = per.reduce((t,n,lv) => t + (lv ? n*UNITS[lv][2] : 0), 0);
+  let r = 0; while (r+1 < RANKS.length && cities >= RANKS[r+1][0]) r++;
+  return { per, cities, troops, r };
+}
+function drawArmy() {
+  const a = army(), R0 = RANKS[a.r], N = RANKS[a.r+1];
+  $('rkz').textContent = R0[1]; $('rkv').textContent = R0[2]; $('troops').textContent = a.troops.toLocaleString('vi-VN');
+  $('rkbar').style.width = (N ? 100*(a.cities - R0[0])/(N[0] - R0[0]) : 100).toFixed(1) + '%';
+  $('rknext').textContent = N ? `${a.cities} thành đã chiếm · còn ${N[0] - a.cities} thành nữa để lên ${N[1]} (${N[2]})` : `${a.cities} thành – đã thống nhất thiên hạ`;
+  $('units').innerHTML = a.per.map((n, lv) => lv && n ? `<span><b>${UNITS[lv][0]}</b>${UNITS[lv][1]} ${(n*UNITS[lv][2]).toLocaleString('vi-VN')}</span>` : '').join('') || '<span>Chưa có quân – hãy chiếm thành đầu tiên</span>';
+}
+let toastT = 0;
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2400); }
+function toggle(w) {
+  const before = army().r, gain = !known.has(w[0]);
+  gain ? known.add(w[0]) : known.delete(w[0]); save(); baseDirty = true;
+  const a = army();
+  if (gain && a.r > before) toast(`🎖 Thăng quân hàm: ${RANKS[a.r][1]} – ${RANKS[a.r][2]}! Tổng ${a.troops.toLocaleString('vi-VN')} quân`);
+  else if (gain) toast(`⚔ Chiếm thành ${w[0]}: +${UNITS[w[3]][2]} ${UNITS[w[3]][1].toLowerCase()} · tổng ${a.troops.toLocaleString('vi-VN')} quân`);
+  else toast(`Bỏ thành ${w[0]}: −${UNITS[w[3]][2]} quân`);
+}
+function openSheet(w) {
+  cur = w; $('sh').textContent = w[0]; $('sp').textContent = w[1];
+  $('sm').textContent = `${LV[w[3]]} · ${w[2]}`; syncTog(); $('sheet').classList.add('open');
+}
+function syncTog() { const k = known.has(cur[0]); $('tog').textContent = k ? '🏯 Đã chiếm' : '⚔ Chiếm thành'; $('tog').classList.toggle('known', k); }
+
+$('tabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return;
+  if (b.dataset.l === 'map') view = 'map'; else if (b.dataset.l === '0') { view = 'grid'; level = 0; } else openCountry(+b.dataset.l);
+  limit = 600; window.scrollTo(0,0); render(); };
+function openCountry(lv) { view = 'country'; level = lv; render(); fitCountry(); drawCountrySoon(); }
+$('map').onclick = e => {
+  const r = $('map').getBoundingClientRect(), x = (e.clientX-r.left)/r.width*MW, y = (e.clientY-r.top)/r.height*MH;
+  let lv = owner[(y|0)*MW + (x|0)];
+  if (!lv) { let best = 1e9; isl.forEach((I,i) => { if (!I) return; const d = Math.hypot(I.mx-x, I.my-y) / Math.sqrt(I.cells.length); if (d < best) { best = d; lv = i; } }); if (best > .9) return; }
+  window.scrollTo(0,0); openCountry(lv);
+};
+$('cback').onclick = () => { view = 'map'; render(); };
+$('clist').onclick = () => { view = 'grid'; limit = 600; render(); };
+const mapRO = new ResizeObserver(() => { if (view === 'map' && isl.length) drawMap(); }); mapRO.observe($('mapv'));
+document.querySelectorAll('.flt').forEach(b => b.onclick = () => {
+  filter = b.dataset.f; document.querySelectorAll('.flt').forEach(x => x.classList.toggle('on', x === b)); limit = 600; render(); });
+$('q').oninput = () => { if (view === 'map') { view = 'grid'; level = 0; } limit = 600; render(); };
+$('more').onclick = () => { limit += 600; render(); };
+$('quick').onclick = () => { quick = !quick; $('quick').classList.toggle('on', quick); };
+$('grid').onclick = e => {
+  const c = e.target.closest('.w'); if (!c) return; const w = WORDS[+c.dataset.i];
+  if (quick) { toggle(w); c.classList.toggle('k', known.has(w[0])); tabs(); } else openSheet(w);
+};
+$('tog').onclick = () => { toggle(cur); syncTog(); render(); };
+$('close').onclick = () => $('sheet').classList.remove('open');
+$('say').onclick = () => { try { const u = new SpeechSynthesisUtterance(cur[0]); u.lang = 'zh-CN'; u.rate = .8; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
+$('bkb').onclick = () => { $('bk').hidden = !$('bk').hidden; $('bkt').value = JSON.stringify([...known]); $('msg').textContent = ''; };
+$('copy').onclick = async () => {
+  $('bkt').value = JSON.stringify([...known]); $('bkt').select();
+  try { await navigator.clipboard.writeText($('bkt').value); $('msg').textContent = `Đã sao chép ${known.size} từ.`; }
+  catch (e) { $('msg').textContent = 'Không sao chép được – hãy tự bôi đen và copy ô trên.'; }
+};
+function restore(text) {
+  try {
+    const arr = JSON.parse(text);
+    if (!Array.isArray(arr) || !arr.every(s => typeof s === 'string')) throw 0;
+    arr.forEach(s => known.add(s)); save(); render(); $('msg').textContent = `Đã thêm ${arr.length} từ.`;
+  } catch (err) { $('msg').textContent = 'Dữ liệu không hợp lệ.'; }
+}
+$('paste').onclick = () => restore($('bkt').value);
+$('imp').onclick = () => $('file').click();
+$('file').onchange = async e => { if (e.target.files[0]) restore(await e.target.files[0].text()); e.target.value = ''; };
+fetch('words.json').then(r => r.json()).then(d => {
+  WORDS = d; WORDS.forEach(w => w.push(strip(w[1])));
+  WORDS.sort((a,b) => a[3]-b[3] || a[4].localeCompare(b[4]) || a[1].localeCompare(b[1]));
+  buildIslands(); $('load').hidden = true; render();
+}).catch(() => { $('load').textContent = 'Không tải được danh sách từ.'; });
+}
+</script>
+</body>
+</html>
