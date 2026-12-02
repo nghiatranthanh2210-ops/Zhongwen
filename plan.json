@@ -25,8 +25,16 @@
       },
       {
         "t": "Viết ra giấy 5 từ",
-        "s": "衣服 · 觉得 · 怎么样 · 回 · 非常. Mỗi chữ 3 lần, che mẫu viết lại. Ôn thêm 座 = 广 + 坐.",
-        "go": "paper"
+        "s": "衣服 · 觉得 · 怎么样 · 回 · 非常 · 讲座 hiện đầu danh sách, sau đó là từ ngẫu nhiên. Mỗi chữ 3 lần, che mẫu viết lại.",
+        "go": "paper",
+        "words": [
+          "衣服",
+          "觉得",
+          "怎么样",
+          "回",
+          "非常",
+          "讲座"
+        ]
       },
       {
         "t": "Phân biệt âm 1 lượt",
@@ -61,8 +69,16 @@
       },
       {
         "t": "Viết ra giấy 5 từ",
-        "s": "衣服 · 觉得 · 怎么样 · 回 · 非常. Mỗi chữ 3 lần, che mẫu viết lại. Ôn thêm 座 = 广 + 坐.",
-        "go": "paper"
+        "s": "衣服 · 觉得 · 怎么样 · 回 · 非常 · 讲座 hiện đầu danh sách, sau đó là từ ngẫu nhiên. Mỗi chữ 3 lần, che mẫu viết lại.",
+        "go": "paper",
+        "words": [
+          "衣服",
+          "觉得",
+          "怎么样",
+          "回",
+          "非常",
+          "讲座"
+        ]
       },
       {
         "t": "Phân biệt âm 1 lượt",
@@ -112,8 +128,20 @@
       },
       {
         "t": "Viết ra giấy 10 từ mới",
-        "s": "Cả 10 từ, mỗi chữ 3 lần, che mẫu viết lại. Ôn thêm 座 = 广 + 坐 và 自 (2 nét ngang trong).",
-        "go": "paper"
+        "s": "10 từ mới hiện đầu danh sách, sau đó là từ ngẫu nhiên. Mỗi chữ 3 lần, che mẫu viết lại.",
+        "go": "paper",
+        "words": [
+          "衣服",
+          "觉得",
+          "怎么样",
+          "回",
+          "非常",
+          "女儿",
+          "先生",
+          "星期天",
+          "一半",
+          "读书"
+        ]
       },
       {
         "t": "Phân biệt âm 2 lượt",
