@@ -689,10 +689,12 @@ function drawSiege() {
       $('arow').innerHTML = '<button class="big" id="awbad">✗ Sai</button><button class="big known" id="awok">✓ Đúng</button>';
       $('awbad').onclick = () => { if (!alocked) { alocked = true; gatePass(false); } }; $('awok').onclick = () => { if (!alocked) { alocked = true; gatePass(true); } }; }; }
 }
+// Tell the Zhongwen app (same site on GitHub Pages) that today's HSK Map task was done, so its plan ticks it.
+function markZhongwen() { try { const d = new Date(), k = 'qz-log-' + Math.floor((d - d.getTimezoneOffset()*6e4)/864e5), g = JSON.parse(localStorage.getItem(k) || '{"xp":0}'); g.hskmap = true; localStorage.setItem(k, JSON.stringify(g)); } catch (e) {} }
 function gatePass(ok) {
   const h = acur[0], st = learning[h];
   if (!ok) { $('afb').textContent = 'Chưa phá được cửa – cửa này sẽ quay lại sau.'; aq.splice(Math.min(3, aq.length), 0, [acur, agate]); }
-  else { st[agate] = 1; saveLearn(); speak(h);
+  else { st[agate] = 1; saveLearn(); speak(h); markZhongwen();
     if (GATES.every(([g]) => st[g])) { delete learning[h]; saveLearn(); toggle(acur); $('afb').textContent = `🏯 Phá đủ 4 cửa – đã chiếm thành ${h}!`; }
     else $('afb').textContent = `Phá cửa ${GATES.find(g => g[0] === agate)[1]}! Còn ${GATES.filter(([g]) => !st[g]).length} cửa.`; }
   $('arow').innerHTML = '<button class="big" id="anext">Tiếp →</button>'; $('anext').onclick = nextChallenge; tabs();
@@ -722,7 +724,7 @@ function drawReview() {
 }
 function grade(ok) {
   const s = srs[rcur[0]] || { box: 0, due: 0 };
-  if (ok) { s.box = Math.min(5, s.box + 1); s.due = Date.now() + GAPS[s.box]*864e5; rdone++; }
+  if (ok) { s.box = Math.min(5, s.box + 1); s.due = Date.now() + GAPS[s.box]*864e5; rdone++; markZhongwen(); }
   else { s.box = 0; s.due = 0; rq.splice(Math.min(3, rq.length), 0, rcur); }   // forgotten: back into this round, 3 cards later
   srs[rcur[0]] = s; saveSrs(); nextCard(); tabs();
 }

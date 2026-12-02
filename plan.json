@@ -39,7 +39,19 @@
       {
         "t": "Phân biệt âm 1 lượt",
         "s": "Tập trung -an/-ang (见 jiàn / 江 jiāng) và thanh 2 / thanh 3.",
-        "go": "sound"
+        "go": "sound",
+        "words": [
+          "衣服",
+          "觉得",
+          "怎么样",
+          "回",
+          "非常",
+          "女儿",
+          "先生",
+          "星期天",
+          "一半",
+          "读书"
+        ]
       },
       {
         "t": "Công thành: phá 4 cửa 10 từ mới",
@@ -83,12 +95,37 @@
       {
         "t": "Phân biệt âm 1 lượt",
         "s": "Tập trung -an/-ang (见 jiàn / 江 jiāng) và thanh 2 / thanh 3.",
-        "go": "sound"
+        "go": "sound",
+        "words": [
+          "衣服",
+          "觉得",
+          "怎么样",
+          "回",
+          "非常",
+          "女儿",
+          "先生",
+          "星期天",
+          "一半",
+          "读书"
+        ]
       },
       {
         "t": "Kỹ năng Nói: 10 câu",
         "s": "Ghi âm và nghe lại. Thêm 3 câu: 星期天我回家。· 你觉得这件衣服怎么样？· 我非常喜欢读书。",
-        "go": "skills"
+        "go": "skills",
+        "words": [
+          "衣服",
+          "觉得",
+          "怎么样",
+          "回",
+          "非常",
+          "女儿",
+          "先生",
+          "星期天",
+          "一半",
+          "读书"
+        ],
+        "skill": "speak"
       },
       {
         "t": "Luyện nói HSKK phần 3",
@@ -102,8 +139,20 @@
       },
       {
         "t": "Kiểm tra từ gắn sao",
-        "s": "Bật ★ Chỉ từ gắn sao rồi làm một bài Kiểm tra.",
-        "go": "test"
+        "s": "10 từ mới hiện trước, sau đó là từ ngẫu nhiên. Làm xong là tự đánh dấu.",
+        "go": "test",
+        "words": [
+          "衣服",
+          "觉得",
+          "怎么样",
+          "回",
+          "非常",
+          "女儿",
+          "先生",
+          "星期天",
+          "一半",
+          "读书"
+        ]
       }
     ],
     "90": [
@@ -146,12 +195,37 @@
       {
         "t": "Phân biệt âm 2 lượt",
         "s": "-an/-ang · q/ch (去 qù / 出 chū) · h/k (和 hé / 课 kè) · thanh 2 / thanh 3.",
-        "go": "sound"
+        "go": "sound",
+        "words": [
+          "衣服",
+          "觉得",
+          "怎么样",
+          "回",
+          "非常",
+          "女儿",
+          "先生",
+          "星期天",
+          "一半",
+          "读书"
+        ]
       },
       {
         "t": "Kỹ năng Nói: 10 câu",
         "s": "Ghi âm và nghe lại. Thêm 3 câu: 星期天我回家。· 你觉得这件衣服怎么样？· 我非常喜欢读书。",
-        "go": "skills"
+        "go": "skills",
+        "words": [
+          "衣服",
+          "觉得",
+          "怎么样",
+          "回",
+          "非常",
+          "女儿",
+          "先生",
+          "星期天",
+          "一半",
+          "读书"
+        ],
+        "skill": "speak"
       },
       {
         "t": "Luyện nói HSKK phần 3",
