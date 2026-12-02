@@ -47,7 +47,12 @@
   #file { display:none; }
   #bk { margin-top:8px; }
   #bk textarea { width:100%; height:90px; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:8px; font:12px monospace; padding:6px; }
-  #mapv, #cview, #army { max-width:960px; margin:0 auto; }
+  #mapv, #cview, #army, #rview { max-width:960px; margin:0 auto; }
+  .rcard { background:linear-gradient(#f3e8cc,#e6d6b0); color:#2b2216; border:1px solid #7a5a3a; border-top:8px solid #4a3426; border-bottom:8px solid #4a3426; border-radius:6px; padding:22px 16px 18px; text-align:center; box-shadow:0 6px 22px #0009; }
+  .rlv { font-size:13px; color:#7a5a3a; } .rh { font:clamp(56px,16vw,96px)/1.15 'Ma Shan Zheng','KaiTi',serif; margin:6px 0; min-height:1.15em; }
+  .rp { font-size:22px; color:#a03a20; min-height:1.3em; } .rm { font-size:16px; color:#4a3a2a; margin:6px 0 14px; min-height:1.3em; }
+  .rcard .big { background:#4a3426; color:#f6dfa8; border-color:#7a5a3a; padding:10px 18px; font-size:16px; } .rcard .big.known { background:#2e7a4a; border-color:#2e7a4a; color:#fff; }
+  .rcard #rbad { background:#8a2a1a; border-color:#8a2a1a; color:#fff; }
   #army { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:center; margin-bottom:10px; padding:10px 12px; border-radius:8px;
     background:linear-gradient(#3b2618,#2a1b12); border:1px solid #7a5a3a; box-shadow:0 3px 10px #0007; }
   #army .rk { display:flex; align-items:baseline; gap:8px; }
@@ -116,6 +121,15 @@
   <div class="units" id="units"></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
+<section id="rview" hidden>
+  <div class="cbar"><button id="rback" class="tool">← Bản đồ</button><b>Tuần tra thành đã chiếm</b><span id="rprog"></span><button id="rdir" class="tool" aria-pressed="false">⇄ Nghĩa → chữ</button></div>
+  <div class="rcard" id="rcard">
+    <div class="rlv" id="rlv"></div><div class="rh" id="rh"></div><div class="rp" id="rp"></div><div class="rm" id="rm"></div>
+    <div class="row" id="rshow"><button id="rflip" class="big">Lật thẻ</button><button id="rsay" class="big" aria-label="Nghe">🔊</button></div>
+    <div class="row" id="rgrade" hidden><button id="rbad" class="big">✗ Quên</button><button id="rgood" class="big known">✓ Nhớ</button></div>
+  </div>
+  <p class="hint" id="rhint">Mỗi thành đã chiếm là một thẻ. Nhớ thì lần ôn sau cách 1 → 3 → 7 → 14 → 30 ngày; quên thì thẻ quay lại ngay trong lượt này. Mỗi lượt tối đa 20 thẻ.</p>
+</section>
 <section id="cview" hidden>
   <div class="cbar"><button id="cback" class="tool">← Bản đồ</button><b id="ctitle"></b><span id="cprog"></span><button id="clist" class="tool">📜 Danh sách</button></div>
   <div id="cwrap"><canvas id="cmap" aria-label="Bản đồ nước, mỗi thành là một từ"></canvas>
@@ -154,9 +168,10 @@ function list() {
     && (!q || w[0].includes(q) || w[4].includes(qs) || w[2].toLowerCase().includes(q.toLowerCase())));
 }
 function tabs() {
-  $('tabs').innerHTML = `<button class="tab${view==='map'?' on':''}" data-l="map">🗺 Bản đồ<small>${WORDS.filter(w => known.has(w[0])).length}/${WORDS.length}</small></button>` + LV.map((n,i) => {
+  $('tabs').innerHTML = `<button class="tab${view==='map'?' on':''}" data-l="map">🗺 Bản đồ<small>${WORDS.filter(w => known.has(w[0])).length}/${WORDS.length}</small></button>`
+    + `<button class="tab${view==='review'?' on':''}" data-l="review">📜 Tuần tra<small>${dueWords().length} cần ôn</small></button>` + LV.map((n,i) => {
     const ws = i ? WORDS.filter(w => w[3] === i) : WORDS, k = ws.filter(w => known.has(w[0])).length;
-    return `<button class="tab${view!=='map'&&i===level?' on':''}" data-l="${i}">${n}<small>${k}/${ws.length}</small></button>`;
+    return `<button class="tab${(view==='grid'||view==='country')&&i===level?' on':''}" data-l="${i}">${n}<small>${k}/${ws.length}</small></button>`;
   }).join('');
   const ws = view==='grid' && level ? WORDS.filter(w => w[3] === level) : WORDS, k = ws.filter(w => known.has(w[0])).length;
   $('count').textContent = `Đã chiếm ${k} / ${ws.length} thành`;
@@ -560,8 +575,9 @@ function countryTap(sx, sy) {
 }
 
 function render() {
-  const m = view === 'map', cv = view === 'country';
-  $('mapv').hidden = !m; $('cview').hidden = !cv; $('grid').hidden = m || cv; $('army').hidden = !(m || cv); if (m || cv) drawArmy();
+  const m = view === 'map', cv = view === 'country', rv = view === 'review';
+  $('mapv').hidden = !m; $('cview').hidden = !cv; $('rview').hidden = !rv; $('grid').hidden = m || cv || rv; $('army').hidden = !(m || cv); if (m || cv) drawArmy();
+  if (rv) { $('more').hidden = $('empty').hidden = true; tabs(); drawReview(); return; }
   if (m) { $('more').hidden = $('empty').hidden = true; tabs(); drawMap(); return; }
   if (cv) { $('more').hidden = $('empty').hidden = true; tabs();
     const I = isl[level], k = I.ws.filter(w => known.has(w[0])).length;
@@ -592,11 +608,44 @@ function drawArmy() {
   $('rknext').textContent = N ? `${a.cities} thành đã chiếm · còn ${N[0] - a.cities} thành nữa để lên ${N[1]} (${N[2]})` : `${a.cities} thành – đã thống nhất thiên hạ`;
   $('units').innerHTML = a.per.map((n, lv) => lv && n ? `<span><b>${UNITS[lv][0]}</b>${UNITS[lv][1]} ${(n*UNITS[lv][2]).toLocaleString('vi-VN')}</span>` : '').join('') || '<span>Chưa có quân – hãy chiếm thành đầu tiên</span>';
 }
+// ---- review (tuần tra): spaced repetition over conquered words ----
+const SRS_KEY = 'hskmap.srs.v1', GAPS = [0, 1, 3, 7, 14, 30];   // days until the next review, by box
+let srs = {}; try { srs = JSON.parse(localStorage.getItem(SRS_KEY) || '{}') || {}; } catch (e) {}
+const saveSrs = () => { try { localStorage.setItem(SRS_KEY, JSON.stringify(srs)); } catch (e) {} };
+const dueWords = () => { const now = Date.now(); return WORDS.filter(w => known.has(w[0]) && (srs[w[0]]?.due || 0) <= now)
+  .sort((a,b) => (srs[a[0]]?.due || 0) - (srs[b[0]]?.due || 0) || a[3] - b[3]); };
+let rq = [], rcur = null, rflipped = false, rrev = false, rdone = 0;
+function startReview() { rq = dueWords().slice(0, 20); rdone = 0; nextCard(); }
+function nextCard() { rcur = rq.shift() || null; rflipped = false; drawReview(); }
+function drawReview() {
+  const left = dueWords().length;
+  $('rprog').textContent = rcur ? `Còn ${rq.length + 1} thẻ trong lượt · ${left} thành cần tuần tra` : `${left} thành cần tuần tra`;
+  $('rshow').hidden = !rcur || rflipped; $('rgrade').hidden = !rcur || !rflipped;
+  if (!rcur) { $('rlv').textContent = ''; $('rh').textContent = '🏯'; $('rp').textContent = rdone ? `Xong lượt: đã tuần tra ${rdone} thành` : 'Không có thành nào cần tuần tra';
+    $('rm').textContent = left ? 'Bấm tab 📜 Tuần tra để làm lượt tiếp theo.' : 'Chiếm thêm thành hoặc quay lại vào ngày mai.'; return; }
+  const [h, py, m, lv] = rcur, box = srs[h]?.box || 0;
+  $('rlv').textContent = `${LV[lv]} · cấp thẻ ${box}/5`;
+  $('rh').textContent = rrev && !rflipped ? '？' : h;
+  $('rp').textContent = rflipped || !rrev ? (rflipped ? py : '') : '';
+  $('rm').textContent = rflipped || rrev ? m : '';
+}
+function grade(ok) {
+  const s = srs[rcur[0]] || { box: 0, due: 0 };
+  if (ok) { s.box = Math.min(5, s.box + 1); s.due = Date.now() + GAPS[s.box]*864e5; rdone++; }
+  else { s.box = 0; s.due = 0; rq.splice(Math.min(3, rq.length), 0, rcur); }   // forgotten: back into this round, 3 cards later
+  srs[rcur[0]] = s; saveSrs(); nextCard(); tabs();
+}
+$('rflip').onclick = () => { rflipped = true; drawReview(); };
+$('rgood').onclick = () => grade(true); $('rbad').onclick = () => grade(false);
+$('rsay').onclick = () => { if (!rcur) return; try { const u = new SpeechSynthesisUtterance(rcur[0]); u.lang = 'zh-CN'; u.rate = .8; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
+$('rdir').onclick = () => { rrev = !rrev; $('rdir').setAttribute('aria-pressed', rrev); $('rdir').classList.toggle('on', rrev); rflipped = false; drawReview(); };
+$('rback').onclick = () => { view = 'map'; render(); };
 let toastT = 0;
 function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2400); }
 function toggle(w) {
   const before = army().r, gain = !known.has(w[0]);
   gain ? known.add(w[0]) : known.delete(w[0]); save(); baseDirty = true;
+  if (gain) { srs[w[0]] = { box: 0, due: 0 }; saveSrs(); }
   const a = army();
   if (gain && a.r > before) toast(`🎖 Thăng quân hàm: ${RANKS[a.r][1]} – ${RANKS[a.r][2]}! Tổng ${a.troops.toLocaleString('vi-VN')} quân`);
   else if (gain) toast(`⚔ Chiếm thành ${w[0]}: +${UNITS[w[3]][2]} ${UNITS[w[3]][1].toLowerCase()} · tổng ${a.troops.toLocaleString('vi-VN')} quân`);
@@ -609,7 +658,7 @@ function openSheet(w) {
 function syncTog() { const k = known.has(cur[0]); $('tog').textContent = k ? '🏯 Đã chiếm' : '⚔ Chiếm thành'; $('tog').classList.toggle('known', k); }
 
 $('tabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return;
-  if (b.dataset.l === 'map') view = 'map'; else if (b.dataset.l === '0') { view = 'grid'; level = 0; } else openCountry(+b.dataset.l);
+  if (b.dataset.l === 'review') { view = 'review'; startReview(); } else if (b.dataset.l === 'map') view = 'map'; else if (b.dataset.l === '0') { view = 'grid'; level = 0; } else openCountry(+b.dataset.l);
   limit = 600; window.scrollTo(0,0); render(); };
 function openCountry(lv) { view = 'country'; level = lv; render(); fitCountry(); drawCountrySoon(); }
 $('map').onclick = e => {
@@ -633,17 +682,19 @@ $('grid').onclick = e => {
 $('tog').onclick = () => { toggle(cur); syncTog(); render(); };
 $('close').onclick = () => $('sheet').classList.remove('open');
 $('say').onclick = () => { try { const u = new SpeechSynthesisUtterance(cur[0]); u.lang = 'zh-CN'; u.rate = .8; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
-$('bkb').onclick = () => { $('bk').hidden = !$('bk').hidden; $('bkt').value = JSON.stringify([...known]); $('msg').textContent = ''; };
+const dump = () => JSON.stringify({ known: [...known], srs });
+$('bkb').onclick = () => { $('bk').hidden = !$('bk').hidden; $('bkt').value = dump(); $('msg').textContent = ''; };
 $('copy').onclick = async () => {
-  $('bkt').value = JSON.stringify([...known]); $('bkt').select();
+  $('bkt').value = dump(); $('bkt').select();
   try { await navigator.clipboard.writeText($('bkt').value); $('msg').textContent = `Đã sao chép ${known.size} từ.`; }
   catch (e) { $('msg').textContent = 'Không sao chép được – hãy tự bôi đen và copy ô trên.'; }
 };
 function restore(text) {
   try {
-    const arr = JSON.parse(text);
+    const d = JSON.parse(text), arr = Array.isArray(d) ? d : d && d.known;
     if (!Array.isArray(arr) || !arr.every(s => typeof s === 'string')) throw 0;
-    arr.forEach(s => known.add(s)); save(); render(); $('msg').textContent = `Đã thêm ${arr.length} từ.`;
+    if (d.srs && typeof d.srs === 'object') { for (const [k, v] of Object.entries(d.srs)) if (v && typeof v.box === 'number' && typeof v.due === 'number') srs[k] = { box: v.box, due: v.due }; saveSrs(); }
+    arr.forEach(s => known.add(s)); save(); baseDirty = true; render(); $('msg').textContent = `Đã thêm ${arr.length} từ.`;
   } catch (err) { $('msg').textContent = 'Dữ liệu không hợp lệ.'; }
 }
 $('paste').onclick = () => restore($('bkt').value);
