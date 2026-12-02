@@ -330,7 +330,7 @@ function paint(c, u) {                                          // draws the who
     g.fillStyle = `hsl(${40 + (h % 40)/10} 32% ${86 + n*.4}%)`;
     if (dsea[cc] === 0) { g.beginPath(); g.arc(cc%MW + .5, (cc/MW|0) + .5, .8, 0, 6.283); g.fill(); } else g.fillRect(cc%MW - .02, (cc/MW|0) - .02, 1.04, 1.04); }
   { const ex = []; for (let cc = 0; cc < MW*MH; cc++) if (exp[cc]) ex.push(cc);
-    wash(ex, .9, .8, .35, '#d9a961'); wash(ex, 2.2, .25, .6, '#c9944a'); }
+    wash(ex, .9, .95, .4, '#dc9a3e'); wash(ex, 2.2, .35, .7, '#c47f2c'); }
   wash(fog, 1.6, .14, .25, '#f4ecd8');                                                                            // mist over unexplored land
   g.strokeStyle = 'rgba(30,26,20,.4)'; g.lineWidth = .2;                                                            // cliffs on south shores
   for (let cc = 0; cc < MW*MH; cc++) { if (!land(cc) || dsea[cc] || land(cc+MW)) continue; const hs = hash(cc); if (hs % 3 === 0) continue;
@@ -505,9 +505,11 @@ function drawCountry() {
       if (own.get(c)) for (let dy = -1; dy <= 1 && !p.front; dy++) for (let dx = -1; dx <= 1; dx++) if (own.get((y+dy)*MW + x+dx) === false) { p.front = true; break; } } }
   if (z >= 7) { for (const p of PV) {                             // provinces: gold when conquered, plain parchment when not
       g.beginPath(); p.poly.forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); g.closePath();
-      g.fillStyle = known.has(p.w[0]) ? 'rgba(214,158,78,.62)' : 'rgba(244,234,210,.5)'; g.fill(); }
+      g.fillStyle = known.has(p.w[0]) ? 'rgba(226,150,52,.85)' : 'rgba(244,234,210,.55)'; g.fill(); }
     g.strokeStyle = 'rgba(120,82,50,.5)'; g.lineWidth = 1/z;
-    for (const p of PV) { g.beginPath(); p.poly.forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); g.closePath(); g.stroke(); } }
+    for (const p of PV) { g.beginPath(); p.poly.forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); g.closePath(); g.stroke(); }
+    g.strokeStyle = 'rgba(178,40,24,.9)'; g.lineWidth = 2.2/z;                      // conquered provinces get a red border
+    for (const p of PV) if (known.has(p.w[0])) { g.beginPath(); p.poly.forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); g.closePath(); g.stroke(); } }
   if (z >= 13) {                                                   // landscape detail inside every province
     const k = Math.min(1.25, z/26) / z, pth = p => { g.beginPath(); p.poly.forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); g.closePath(); };
     const house = (hx, hy, w, col) => { g.fillStyle = col; g.fillRect(hx - w*.55*k, hy - w*.6*k, w*1.1*k, w*.6*k);
@@ -636,6 +638,15 @@ function drawArmy() {
 // ---- siege (công thành): Claude adds new words first; passing listen/read/speak/write conquers the city ----
 const LEARN_KEY = 'hskmap.learning.v1', GATES = [['l','听','Nghe'],['r','读','Đọc'],['s','说','Nói'],['w','写','Viết']];
 const LEARN_SEEDS = [['2026-12-02', ['衣服','觉得','怎么样','回','非常','女儿','先生','星期天','一半','读书']]];   // added by Claude per study session
+// Words Claude conquers for you after you report learning them in a session (applied once per tag on each browser).
+const CLAUDE_CONQ = [['2026-12-03', ['衣服','怎么样','回']]];
+function seedConquest() { const got = [];
+  for (const [tag, ws] of CLAUDE_CONQ) { let done = false; try { done = !!localStorage.getItem('hskmap.conq.' + tag); } catch (e) {}
+    if (done) continue;
+    ws.forEach(h => { if (!WORDS.some(w => w[0] === h)) return; if (!known.has(h)) { known.add(h); got.push(h); }
+      delete learning[h]; srs[h] = srs[h] && srs[h].box ? srs[h] : { box: 1, due: Date.now() + 864e5 }; });
+    try { localStorage.setItem('hskmap.conq.' + tag, '1'); } catch (e) {} }
+  if (got.length) { save(); saveLearn(); saveSrs(); setTimeout(() => toast(`🏯 Claude đã chiếm giúp bạn: ${got.join(', ')}`), 600); } }
 let learning = {}; try { learning = JSON.parse(localStorage.getItem(LEARN_KEY) || '{}') || {}; } catch (e) {}
 const saveLearn = () => { try { localStorage.setItem(LEARN_KEY, JSON.stringify(learning)); } catch (e) {} };
 function seedLearning() {
@@ -800,7 +811,7 @@ $('file').onchange = async e => { if (e.target.files[0]) restore(await e.target.
 fetch('words.json').then(r => r.json()).then(d => {
   WORDS = d; WORDS.forEach(w => w.push(strip(w[1])));
   WORDS.sort((a,b) => a[3]-b[3] || a[4].localeCompare(b[4]) || a[1].localeCompare(b[1]));
-  seedLearning(); buildIslands(); $('load').hidden = true; render();
+  seedLearning(); seedConquest(); buildIslands(); $('load').hidden = true; render();
 }).catch(() => { $('load').textContent = 'Không tải được danh sách từ.'; });
 }
 </script>
