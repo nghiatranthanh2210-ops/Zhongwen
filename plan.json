@@ -25,7 +25,7 @@
       },
       {
         "t": "Viết ra giấy 5 từ",
-        "s": "衣服 · 觉得 · 怎么样 · 回 · 非常 · 讲座 hiện đầu danh sách, sau đó là từ ngẫu nhiên. Mỗi chữ 3 lần, che mẫu viết lại.",
+        "s": "Chỉ 5 từ mới + 讲座: 衣服 · 觉得 · 怎么样 · 回 · 非常 · 讲座. Mỗi chữ 3 lần, che mẫu viết lại.",
         "go": "paper",
         "words": [
           "衣服",
@@ -81,7 +81,7 @@
       },
       {
         "t": "Viết ra giấy 5 từ",
-        "s": "衣服 · 觉得 · 怎么样 · 回 · 非常 · 讲座 hiện đầu danh sách, sau đó là từ ngẫu nhiên. Mỗi chữ 3 lần, che mẫu viết lại.",
+        "s": "Chỉ 5 từ mới + 讲座: 衣服 · 觉得 · 怎么样 · 回 · 非常 · 讲座. Mỗi chữ 3 lần, che mẫu viết lại.",
         "go": "paper",
         "words": [
           "衣服",
@@ -177,7 +177,7 @@
       },
       {
         "t": "Viết ra giấy 10 từ mới",
-        "s": "10 từ mới hiện đầu danh sách, sau đó là từ ngẫu nhiên. Mỗi chữ 3 lần, che mẫu viết lại.",
+        "s": "Chỉ 10 từ mới. Mỗi chữ 3 lần, che mẫu viết lại.",
         "go": "paper",
         "words": [
           "衣服",

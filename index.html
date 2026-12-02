@@ -273,9 +273,9 @@ function paper(re){const w=words();if(!w.length)return empty();const key=$('set'
     if(sv&&sv.key===key&&sv.ids&&sv.ids.length)P.list=sv.ids.map(i=>ALL[i]).filter(Boolean);
     else{P.list=shuf(w).slice(0,Math.min(P.n,w.length));store.set('paper-list',{key,ids:P.list.map(x=>x.id)})}}
   drawPaper()}
-// Writing list with the given new words first (shuffled), then random words of the current group up to the chosen count.
+// Writing list from the plan: only the given new words (shuffled). No new words → random words of the current group.
 function paperPrio(hs){const w=words(),set=new Set(hs),pr=shuf(ALL.filter(x=>set.has(x.h))),rest=shuf(w.filter(x=>!set.has(x.h)));P.key=$('set').value+'|'+starOnly;
-  P.np=pr.length;P.list=[...pr,...rest].slice(0,Math.max(P.n,pr.length));store.set('paper-list',{key:P.key,ids:P.list.map(x=>x.id)});drawPaper()}
+  P.np=pr.length;P.list=pr.length?pr:rest.slice(0,P.n);store.set('paper-list',{key:P.key,ids:P.list.map(x=>x.id)});drawPaper()}
 function drawPaper(){const H=P.dir==='h';
   st.innerHTML=`<div class="q">Viết ra giấy</div><p class="lbl">${H?'Nhìn nghĩa'+(P.py?' và pinyin':'')+', viết chữ Hán vào giấy.':'Nhìn chữ Hán, viết pinyin và nghĩa vào giấy.'} Viết xong bấm vào ô gạch chéo để xem đáp án, đúng thì tick ✓ (+5 điểm).</p>
   <div class="bar"><select id="pn" aria-label="Số từ">${[5,10,15,20,30,50].map(x=>`<option ${x===P.n?'selected':''}>${x}</option>`).join('')}<option value="9999" ${P.n>=9999?'selected':''}>Tất cả</option></select>
@@ -283,7 +283,7 @@ function drawPaper(){const H=P.dir==='h';
   <button class="btn" id="pa">Hiện tất cả</button><form id="pqf" class="typ" style="flex:1 1 260px"><input id="pq" autocomplete="off" placeholder="Tìm từ để xem nét: nghĩa, pinyin hoặc chữ Hán" aria-label="Tìm từ"><button class="btn">Xem nét</button></form><button class="btn pri" id="pr">🎲 Danh sách mới</button></div>
   <ol class="plist">${P.list.map((w,k)=>`<li><span class="no">${k+1}.</span>${H?`<span class="cue"><b>${esc(w.v)}</b>${P.py?`<span>${esc(w.p)}</span>`:''}</span><span class="ans hid" data-k="${k}" title="Bấm để xem đáp án">${esc(w.h)}</span>`:`<span class="ans" style="cursor:default">${esc(w.h)}</span><span class="cue ans hid v" data-k="${k}" title="Bấm để xem đáp án" style="display:block;font-size:16px"><b>${esc(w.v)}</b><span>${esc(w.p)}</span></span>`}<button class="mk" data-k="${k}" aria-label="Viết đúng">✓</button></li>`).join('')}</ol>
   <p class="small" style="margin-top:12px" id="psum"></p>`;
-  const sum=()=>{const n=st.querySelectorAll('.mk.on').length,need=P.np||P.list.length,first=[...st.querySelectorAll('.mk')].slice(0,need).every(b=>b.classList.contains('on'));if(first)mark('paper');$('psum').textContent=n?`Viết đúng ${n}/${P.list.length} từ.`:''};
+  const sum=()=>{const n=st.querySelectorAll('.mk.on').length,need=P.np||P.list.length,first=[...st.querySelectorAll('.mk')].slice(0,need).every(b=>b.classList.contains('on'));if(first)mark('paper');$('psum').textContent=(n?`Viết đúng ${n}/${P.list.length} từ. `:'')+(P.np?'Danh sách chỉ gồm từ mới; bấm 🎲 Danh sách mới để lấy từ ngẫu nhiên.':'')};
   const pick=k=>{st.querySelectorAll('.plist li').forEach((li,j)=>li.classList.toggle('on',j===k));stroke(P.list[k])};
   st.querySelectorAll('.plist li').forEach((li,k)=>li.addEventListener('click',e=>{if(e.target.closest('.mk'))return;const a=li.querySelector('.ans.hid');if(H&&a)return;pick(k)}));
   st.querySelectorAll('.ans.hid').forEach(a=>a.onclick=()=>{if(a.classList.contains('hid')){a.classList.remove('hid');say(P.list[+a.dataset.k].h)}pick(+a.dataset.k)});
