@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-02",
+  "label": "Thứ Tư 02/12",
+  "title": "Ngày chẵn · từ vựng. Học 10 từ mới, viết chữ ra giấy, luyện cặp âm -an/-ang và thanh 2/thanh 3.",
+  "plans": {
+    "30": [
+      {"t": "Ôn 6 từ buổi trước", "s": "讲座 · 工程师 · 弹吉他 · 健身房 · 自己 · 周末. Đọc to, che pinyin xem còn nhớ không.", "go": "cards"},
+      {"t": "Học 10 từ mới (02/12)", "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书. Xong bấm 💾 Lưu bài.", "go": "neww"},
+      {"t": "Viết ra giấy 5 từ", "s": "衣服 · 觉得 · 怎么样 · 回 · 非常. Mỗi chữ 3 lần, che mẫu viết lại. Ôn thêm 座 = 广 + 坐.", "go": "paper"},
+      {"t": "Phân biệt âm 1 lượt", "s": "Tập trung -an/-ang (见 jiàn / 江 jiāng) và thanh 2 / thanh 3.", "go": "sound"},
+      {"t": "Công thành: phá 4 cửa 10 từ mới", "s": "HSK Map → 🏹 Công thành. Phá đủ Nghe, Đọc, Nói, Viết là thành tự được chiếm.", "go": "hskmap"}
+    ],
+    "60": [
+      {"t": "Ôn 6 từ buổi trước", "s": "讲座 · 工程师 · 弹吉他 · 健身房 · 自己 · 周末. Đọc to, che pinyin xem còn nhớ không.", "go": "cards"},
+      {"t": "Học 10 từ mới (02/12)", "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书. Xong bấm 💾 Lưu bài.", "go": "neww"},
+      {"t": "Viết ra giấy 5 từ", "s": "衣服 · 觉得 · 怎么样 · 回 · 非常. Mỗi chữ 3 lần, che mẫu viết lại. Ôn thêm 座 = 广 + 坐.", "go": "paper"},
+      {"t": "Phân biệt âm 1 lượt", "s": "Tập trung -an/-ang (见 jiàn / 江 jiāng) và thanh 2 / thanh 3.", "go": "sound"},
+      {"t": "Kỹ năng Nói: 10 câu", "s": "Ghi âm và nghe lại. Thêm 3 câu: 星期天我回家。· 你觉得这件衣服怎么样？· 我非常喜欢读书。", "go": "skills"},
+      {"t": "Luyện nói HSKK phần 3", "s": "Bài tự giới thiệu 90 giây. Thêm 1 câu dùng 觉得 hoặc 非常. Nói 看书, không nói 看本书.", "go": "hskk"},
+      {"t": "Công thành: phá 4 cửa 10 từ mới", "s": "HSK Map → 🏹 Công thành.", "go": "hskmap"},
+      {"t": "Kiểm tra từ gắn sao", "s": "Bật ★ Chỉ từ gắn sao rồi làm một bài Kiểm tra.", "go": "test"}
+    ],
+    "90": [
+      {"t": "Ôn 6 từ buổi trước", "s": "讲座 · 工程师 · 弹吉他 · 健身房 · 自己 · 周末. Đọc to, che pinyin xem còn nhớ không.", "go": "cards"},
+      {"t": "Học 10 từ mới (02/12)", "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书. Xong bấm 💾 Lưu bài.", "go": "neww"},
+      {"t": "Viết ra giấy 10 từ mới", "s": "Cả 10 từ, mỗi chữ 3 lần, che mẫu viết lại. Ôn thêm 座 = 广 + 坐 và 自 (2 nét ngang trong).", "go": "paper"},
+      {"t": "Phân biệt âm 2 lượt", "s": "-an/-ang · q/ch (去 qù / 出 chū) · h/k (和 hé / 课 kè) · thanh 2 / thanh 3.", "go": "sound"},
+      {"t": "Kỹ năng Nói: 10 câu", "s": "Ghi âm và nghe lại. Thêm 3 câu: 星期天我回家。· 你觉得这件衣服怎么样？· 我非常喜欢读书。", "go": "skills"},
+      {"t": "Luyện nói HSKK phần 3", "s": "Bài tự giới thiệu 90 giây, cố nói đủ 60 giây trở lên.", "go": "hskk"},
+      {"t": "Công thành: phá 4 cửa 10 từ mới", "s": "HSK Map → 🏹 Công thành.", "go": "hskmap"},
+      {"t": "Tuần tra: ôn 20 thẻ", "s": "HSK Map → 📜 Tuần tra, một lượt 20 thẻ thành đã chiếm.", "go": "hskmap"},
+      {"t": "Thi thử HSK 1", "s": "20 câu, 15 phút. Ghi lại câu sai để báo Claude.", "go": "exam"},
+      {"t": "Hội thoại với Claude", "s": "Nhắn Claude để luyện nói hoặc chấm bài viết tay.", "go": "none"}
+    ]
+  }
+}

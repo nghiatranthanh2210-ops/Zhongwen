@@ -631,6 +631,24 @@ function transQ(x,head,onAns,onNext){
 function dayLog(){return store.get('log-'+dayN(),{xp:0})}
 function mark(key,n){const k='log-'+dayN(),g=store.get(k,{xp:0});if(key==='xp')g.xp=(g.xp||0)+n;else g[key]=true;store.set(k,g)}
 let PL=store.get('plan',null);
+// Claude's plan for the day lives in plan.json (Claude updates it after each "học" message); shown above the app's own plan.
+let CP=null;fetch('plan.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.plans){CP=d;if(mode==='plan')plan()}}).catch(()=>{});
+const CPGO=['cards','paper','sound','skills','hskk','test','exam','learn','write','match','tower'];
+function cpGo(g){if(g==='neww'){const nb=NEWB.findIndex((_,j)=>!LS.done.includes(BASEL+j));go('learn');startLesson(nb>=0?BASEL+nb:BASEL+NEWB.length-1)}
+  else if(g==='hskmap')location.href='hsk-map/';else if(CPGO.includes(g))go(g)}
+function cpHTML(){if(!CP)return'';const mins=['30','60','90'].filter(m=>Array.isArray(CP.plans[m]));if(!mins.length)return'';
+  let m=store.get('cp-min',null);if(!mins.includes(m))m=mins.includes(String(PL&&PL.min))?String(PL.min):mins[0];
+  const ts=CP.plans[m],done=store.get('cp-done-'+CP.date+'-'+m,[]),d=new Date(),td=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  return `<div class="q">Lộ trình Claude soạn</div><p class="lbl">${esc(CP.label||CP.date)}${CP.date!==td?' · lộ trình gần nhất, nhắn Claude "học" để có lộ trình hôm nay':''}${CP.title?' · '+esc(CP.title):''}</p>
+  <div class="bar" role="group" aria-label="Thời gian học">${mins.map(x=>`<button class="btn ${x===m?'pri':''}" data-cpm="${x}" aria-pressed="${x===m}">${x} phút</button>`).join('')}</div>
+  <p class="lbl">${done.length>=ts.length?'🎉 Xong lộ trình hôm nay!':`Đã xong ${done.length}/${ts.length} việc`}</p><div class="prog"><i style="width:${Math.min(100,done.length/ts.length*100)}%"></i></div>
+  <div class="tower">${ts.map((it,j)=>`<div class="floor" data-cpj="${j}" role="button" tabindex="0"><button class="n" data-cpt="${j}" aria-label="Đánh dấu xong việc ${j+1}" style="background:none;border:2px solid var(--line);border-radius:50%;width:40px;height:40px;cursor:pointer;color:${done.includes(j)?'var(--ok)':'var(--red)'}">${done.includes(j)?'✓':j+1}</button><span><span class="t">${esc(it.t)}</span><br><span class="s">${esc(it.s||'')}</span></span><span class="small">${done.includes(j)?'Xong':(it.go&&it.go!=='none'?'Làm ngay →':'')}</span></div>`).join('')}</div>
+  <p class="small">Bấm số ở đầu dòng để đánh dấu xong. Bấm vào dòng để mở đúng phần cần học.</p><div class="q" style="margin-top:22px">Việc tự động của app</div>`}
+function cpBind(){if(!CP)return;const m=st.querySelector('[data-cpm].pri'),mm=m?m.dataset.cpm:null;
+  st.querySelectorAll('[data-cpm]').forEach(b=>b.onclick=()=>{store.set('cp-min',b.dataset.cpm);plan()});
+  st.querySelectorAll('[data-cpt]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k='cp-done-'+CP.date+'-'+mm,j=+b.dataset.cpt,d=store.get(k,[]);
+    store.set(k,d.includes(j)?d.filter(x=>x!==j):[...d,j]);plan()});
+  st.querySelectorAll('[data-cpj]').forEach(f=>{const g=CP.plans[mm][+f.dataset.cpj].go;f.onclick=()=>cpGo(g);f.onkeydown=e=>{if(e.key==='Enter')cpGo(g)}})}
 function plan(){if(!PL)return planSetup();gram(null);const today=dayN(),lg=dayLog(),left=LESS.length-LS.done.length,
   dl=PL.exam!=null?Math.max(0,PL.exam-today):null,wk=dl?Math.ceil(left/Math.max(1,dl/7)):null,
   sk=['listen','speak','read','writeS'][today%4],cur=LESS.findIndex((_,i)=>i<BASEL&&!LS.done.includes(i)),nb=NEWB.findIndex((_,j)=>!LS.done.includes(BASEL+j));
@@ -641,14 +659,14 @@ function plan(){if(!PL)return planSetup();gram(null);const today=dayN(),lg=dayLo
     PL.min>=30&&{k:'hskk',t:'Luyện nói HSKK',s:'Một phần bất kỳ trong tab Luyện nói HSKK',go:()=>go('hskk')},
     PL.min>=45&&{k:'review',t:'Ôn tập: làm một bài Kiểm tra',s:'Bật ★ Chỉ từ gắn sao để ôn từ hay sai',go:()=>go('test')}].filter(Boolean);
   const nd=items.filter(i=>lg[i.k]).length,days=[...Array(7)].map((_,j)=>{const d=today-6+j;return{d,l:store.get('log-'+d,null)}});
-  st.innerHTML=`<div class="q">Lộ trình hôm nay</div>
+  st.innerHTML=cpHTML()+`<div class="q" style="${CP?'display:none':''}">Lộ trình hôm nay</div>
   <p class="lbl">${nd===items.length?'🎉 Xong hết việc hôm nay!':`Đã xong ${nd}/${items.length} việc · khoảng ${PL.min} phút`}${dl!=null?` · còn ${dl} ngày đến ngày thi, ${left} bài chưa học (cần khoảng ${wk} bài/tuần)`:` · còn ${left}/${LESS.length} bài chưa học`}</p>
   <div class="prog"><i style="width:${nd/items.length*100}%"></i></div>
   <div class="tower">${items.map((it,j)=>`<button class="floor" data-j="${j}"><span class="n">${lg[it.k]?'✓':j+1}</span><span><span class="t">${esc(it.t)}</span><br><span class="s">${esc(it.s)}</span></span><span class="small">${lg[it.k]?'Xong':'Làm ngay →'}</span></button>`).join('')}</div>
   <div class="week">${days.map(({d,l})=>`<div class="dd ${l&&l.xp?'on':''} ${d===today?'td':''}"><b>${['CN','T2','T3','T4','T5','T6','T7'][new Date(d*864e5).getUTCDay()]}</b><span>${l&&l.xp?l.xp:'·'}</span></div>`).join('')}</div>
   <p class="small">7 ngày gần nhất, số là điểm kiếm được trong ngày.</p>
   <div class="bar"><button class="btn" id="pe">Sửa lộ trình</button></div>`;
-  keyH=null;st.querySelectorAll('.floor').forEach(b=>b.onclick=()=>items[+b.dataset.j].go());$('pe').onclick=planSetup}
+  keyH=null;st.querySelectorAll('.floor[data-j]').forEach(b=>b.onclick=()=>items[+b.dataset.j].go());$('pe').onclick=planSetup;cpBind()}
 function planSetup(){gram(null);const p=PL||{min:30,exam:null},ex=p.exam!=null?new Date(p.exam*864e5).toISOString().slice(0,10):'';
   st.innerHTML=`<div class="q">Tạo lộ trình học</div><p class="lbl">Chọn thời gian học mỗi ngày và ngày thi dự kiến. App chia việc mỗi ngày và tự đánh dấu việc bạn đã làm.</p>
   <div class="form"><label class="lbl" for="pm">Mỗi ngày học</label><select id="pm">${[15,30,45,60].map(m=>`<option value="${m}" ${m===p.min?'selected':''}>${m} phút</option>`).join('')}</select>
