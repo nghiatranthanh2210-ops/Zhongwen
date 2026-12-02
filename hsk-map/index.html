@@ -52,6 +52,14 @@
   .rlv { font-size:13px; color:#7a5a3a; } .rh { font:clamp(56px,16vw,96px)/1.15 'Ma Shan Zheng','KaiTi',serif; margin:6px 0; min-height:1.15em; }
   .rp { font-size:22px; color:#a03a20; min-height:1.3em; } .rm { font-size:16px; color:#4a3a2a; margin:6px 0 14px; min-height:1.3em; }
   .rcard .big { background:#4a3426; color:#f6dfa8; border-color:#7a5a3a; padding:10px 18px; font-size:16px; } .rcard .big.known { background:#2e7a4a; border-color:#2e7a4a; color:#fff; }
+  .gates { display:flex; justify-content:center; gap:6px; margin:6px 0 2px; }
+  .gates span { font:16px/1 'Ma Shan Zheng','KaiTi',serif; padding:5px 7px; border-radius:4px; border:1px solid #7a5a3a; color:#7a5a3a; }
+  .gates span.ok { background:#2e7a4a; border-color:#2e7a4a; color:#fff; } .gates span.now { background:#4a3426; color:#f6dfa8; }
+  .opts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:6px 0 10px; }
+  .opts button { min-height:52px; font-size:16px; background:#f8f0dc; color:#2b2216; border:1px solid #7a5a3a; border-radius:8px; }
+  .opts button.hz { font:26px/1.2 'Ma Shan Zheng','KaiTi',serif; }
+  .opts button.right { background:#2e7a4a; color:#fff; border-color:#2e7a4a; } .opts button.wrong { background:#8a2a1a; color:#fff; border-color:#8a2a1a; }
+  .afb { min-height:1.4em; margin-top:8px; font-size:15px; color:#4a3a2a; }
   .rcard #rbad { background:#8a2a1a; border-color:#8a2a1a; color:#fff; }
   #army { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:center; margin-bottom:10px; padding:10px 12px; border-radius:8px;
     background:linear-gradient(#3b2618,#2a1b12); border:1px solid #7a5a3a; box-shadow:0 3px 10px #0007; }
@@ -121,6 +129,17 @@
   <div class="units" id="units"></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
+<section id="aview" hidden>
+  <div class="cbar"><button id="aback" class="tool">← Bản đồ</button><b>Công thành</b><span id="aprog"></span></div>
+  <div class="rcard" id="acard">
+    <div class="rlv" id="alv"></div><div class="gates" id="agates"></div>
+    <div class="rh" id="ah"></div><div class="rp" id="ap"></div><div class="rm" id="am"></div>
+    <div class="opts" id="aopts"></div>
+    <div class="row" id="arow"></div>
+    <div class="afb" id="afb" role="status" aria-live="polite"></div>
+  </div>
+  <p class="hint">Mỗi thành đang bị vây có 4 cửa: 听 Nghe (nghe rồi chọn chữ) · 读 Đọc (nhìn chữ, chọn nghĩa) · 说 Nói (đọc to cho máy nghe) · 写 Viết (viết chữ ra giấy rồi tự so). Phá đủ 4 cửa là thành tự được chiếm và vào lịch Tuần tra.</p>
+</section>
 <section id="rview" hidden>
   <div class="cbar"><button id="rback" class="tool">← Bản đồ</button><b>Tuần tra thành đã chiếm</b><span id="rprog"></span><button id="rdir" class="tool" aria-pressed="false">⇄ Nghĩa → chữ</button></div>
   <div class="rcard" id="rcard">
@@ -140,7 +159,7 @@
 <p class="hint">Mỗi nước là một cấp HSK, mỗi từ là một thành. Nhớ được từ nào là chiếm được thành đó: sương tan, đất đổi sang màu của nước, lan dần từ kinh đô đầu tiên ra ngoài. Chạm vào một nước để xem các thành.</p><div class="lv" id="legend"></div></section><div class="grid" id="grid"></div><button class="more" id="more" hidden>Xem thêm</button><div class="empty" id="empty" hidden>Không có từ nào.</div></main>
 <div id="sheet" role="dialog" aria-label="Chi tiết từ">
   <div class="h" id="sh"></div><div class="p" id="sp"></div><div class="m" id="sm"></div>
-  <div class="row"><button class="big" id="say">🔊 Nghe</button><button class="big" id="tog"></button><button class="big" id="close">Đóng</button></div>
+  <div class="row"><button class="big" id="say">🔊 Nghe</button><button class="big" id="tog"></button><button class="big" id="siegeb">🏹 Vây thành</button><button class="big" id="close">Đóng</button></div>
 </div>
 <script>
 {
@@ -169,6 +188,7 @@ function list() {
 }
 function tabs() {
   $('tabs').innerHTML = `<button class="tab${view==='map'?' on':''}" data-l="map">🗺 Bản đồ<small>${WORDS.filter(w => known.has(w[0])).length}/${WORDS.length}</small></button>`
+    + `<button class="tab${view==='siege'?' on':''}" data-l="siege">🏹 Công thành<small>${besieged().length} thành đang vây</small></button>`
     + `<button class="tab${view==='review'?' on':''}" data-l="review">📜 Tuần tra<small>${dueWords().length} cần ôn</small></button>` + LV.map((n,i) => {
     const ws = i ? WORDS.filter(w => w[3] === i) : WORDS, k = ws.filter(w => known.has(w[0])).length;
     return `<button class="tab${(view==='grid'||view==='country')&&i===level?' on':''}" data-l="${i}">${n}<small>${k}/${ws.length}</small></button>`;
@@ -534,6 +554,10 @@ function drawCountry() {
       if (own) { g.fillStyle = 'rgba(40,30,20,.9)'; g.fillRect(x + 6*k, y - 13*k, 1.4*k, 14*k);
         g.fillStyle = '#c8331f'; g.beginPath(); g.moveTo(x + 7.4*k, y - 13*k); g.lineTo(x + 16*k, y - 10.5*k); g.lineTo(x + 7.4*k, y - 8*k); g.fill(); }
     }
+    for (const p of PV) if (learning[p.w[0]] && !known.has(p.w[0])) {   // besieged city: a siege tent with a dark banner
+      const x = p.x + 8*k, y = p.y + 4*k; g.fillStyle = 'rgba(40,52,70,.9)';
+      g.beginPath(); g.moveTo(x - 5*k, y); g.lineTo(x, y - 6*k); g.lineTo(x + 5*k, y); g.fill(); g.fillRect(x - .5*k, y - 11*k, 1*k, 6*k);
+      g.fillStyle = '#2f4a7a'; g.beginPath(); g.moveTo(x + .5*k, y - 11*k); g.lineTo(x + 7*k, y - 9.5*k); g.lineTo(x + .5*k, y - 8*k); g.fill(); }
   } else if (z >= 5) for (const { w, x, y } of PV) {               // zoomed out: just a flag or a stone ring per city
     const k = Math.min(1, z/22) / z;                                 // marker size in screen px, shrinking a little when zoomed out
     if (known.has(w[0])) { g.fillStyle = 'rgba(40,30,20,.9)'; g.fillRect(x - 1*k, y - 15*k, 2*k, 16*k);
@@ -575,8 +599,9 @@ function countryTap(sx, sy) {
 }
 
 function render() {
-  const m = view === 'map', cv = view === 'country', rv = view === 'review';
-  $('mapv').hidden = !m; $('cview').hidden = !cv; $('rview').hidden = !rv; $('grid').hidden = m || cv || rv; $('army').hidden = !(m || cv); if (m || cv) drawArmy();
+  const m = view === 'map', cv = view === 'country', rv = view === 'review', av = view === 'siege';
+  $('mapv').hidden = !m; $('cview').hidden = !cv; $('rview').hidden = !rv; $('aview').hidden = !av; $('grid').hidden = m || cv || rv || av;
+  if (av) { $('more').hidden = $('empty').hidden = true; tabs(); drawSiege(); return; } $('army').hidden = !(m || cv); if (m || cv) drawArmy();
   if (rv) { $('more').hidden = $('empty').hidden = true; tabs(); drawReview(); return; }
   if (m) { $('more').hidden = $('empty').hidden = true; tabs(); drawMap(); return; }
   if (cv) { $('more').hidden = $('empty').hidden = true; tabs();
@@ -608,6 +633,72 @@ function drawArmy() {
   $('rknext').textContent = N ? `${a.cities} thành đã chiếm · còn ${N[0] - a.cities} thành nữa để lên ${N[1]} (${N[2]})` : `${a.cities} thành – đã thống nhất thiên hạ`;
   $('units').innerHTML = a.per.map((n, lv) => lv && n ? `<span><b>${UNITS[lv][0]}</b>${UNITS[lv][1]} ${(n*UNITS[lv][2]).toLocaleString('vi-VN')}</span>` : '').join('') || '<span>Chưa có quân – hãy chiếm thành đầu tiên</span>';
 }
+// ---- siege (công thành): Claude adds new words first; passing listen/read/speak/write conquers the city ----
+const LEARN_KEY = 'hskmap.learning.v1', GATES = [['l','听','Nghe'],['r','读','Đọc'],['s','说','Nói'],['w','写','Viết']];
+const LEARN_SEEDS = [['2026-12-02', ['衣服','觉得','怎么样','回','非常','女儿','先生','星期天','一半','读书']]];   // added by Claude per study session
+let learning = {}; try { learning = JSON.parse(localStorage.getItem(LEARN_KEY) || '{}') || {}; } catch (e) {}
+const saveLearn = () => { try { localStorage.setItem(LEARN_KEY, JSON.stringify(learning)); } catch (e) {} };
+function seedLearning() {
+  for (const [tag, ws] of LEARN_SEEDS) { let done = false; try { done = !!localStorage.getItem('hskmap.learnseed.' + tag); } catch (e) {}
+    if (done) continue; ws.forEach(h => { if (!known.has(h) && !learning[h]) learning[h] = {}; }); saveLearn(); try { localStorage.setItem('hskmap.learnseed.' + tag, '1'); } catch (e) {} }
+}
+const besieged = () => WORDS.filter(w => learning[w[0]] && !known.has(w[0]));
+let aq = [], acur = null, agate = null, alocked = false;
+function startSiege() { aq = []; for (const w of besieged()) for (const [g] of GATES) if (!learning[w[0]][g]) aq.push([w, g]);
+  for (let i = aq.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [aq[i], aq[j]] = [aq[j], aq[i]]; }   // mix words and skills
+  nextChallenge(); }
+function nextChallenge() { const n = aq.shift(); acur = n ? n[0] : null; agate = n ? n[1] : null; alocked = false; drawSiege(); }
+const speak = h => { try { const u = new SpeechSynthesisUtterance(h); u.lang = 'zh-CN'; u.rate = .8; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
+const short = m => { const parts = m.split(';').map(s => s.replace(/\([^)]*\)/g, '').trim()).filter(Boolean);   // first two senses, no notes in brackets
+  const s = parts.slice(0, 2).join('; '); return (s.length > 38 ? s.slice(0, 36) + '…' : s) || m.slice(0, 36); };
+function distract(w, n) { const pool = WORDS.filter(x => x[3] === w[3] && x[0] !== w[0]), out = [];
+  while (out.length < n && pool.length) { const x = pool.splice(Math.floor(Math.random()*pool.length), 1)[0]; if (!out.some(o => o[0] === x[0] || short(o[2]) === short(x[2]))) out.push(x); }
+  return out; }
+function drawSiege() {
+  const left = besieged().length;
+  $('aprog').textContent = acur ? `Còn ${aq.length + 1} cửa · ${left} thành đang vây` : `${left} thành đang vây`;
+  $('aopts').innerHTML = ''; $('arow').innerHTML = ''; $('afb').textContent = '';
+  if (!acur) { $('alv').textContent = ''; $('agates').innerHTML = ''; $('ah').textContent = '🏯';
+    $('ap').textContent = left ? 'Đã đánh xong lượt này' : 'Chưa có thành nào đang bị vây';
+    $('am').textContent = left ? 'Bấm tab 🏹 Công thành để đánh tiếp các cửa còn lại.' : 'Nhờ Claude thêm từ mới, hoặc bấm "🏹 Vây thành" trong chi tiết một từ.'; return; }
+  const [h, py, m, lv] = acur, st = learning[h];
+  $('alv').textContent = `${LV[lv]} · cửa ${GATES.find(g => g[0] === agate)[1]} ${GATES.find(g => g[0] === agate)[2]}`;
+  $('agates').innerHTML = GATES.map(([g, c, v]) => `<span class="${st[g] ? 'ok' : g === agate ? 'now' : ''}" title="${v}">${c}</span>`).join('');
+  const opts = (items, cls, right) => { $('aopts').innerHTML = items.map((x, i) => `<button class="${cls}" data-i="${i}">${x[1]}</button>`).join('');
+    [...$('aopts').children].forEach((b, i) => b.onclick = () => { if (alocked) return; alocked = true; const ok = items[i][0] === right;
+      b.classList.add(ok ? 'right' : 'wrong'); if (!ok) [...$('aopts').children][items.findIndex(x => x[0] === right)].classList.add('right'); gatePass(ok); }); };
+  const shuffle = a => a.sort(() => Math.random() - .5);
+  if (agate === 'l') { $('ah').textContent = '🔊'; $('ap').textContent = ''; $('am').textContent = 'Nghe rồi chọn đúng chữ';
+    opts(shuffle([acur, ...distract(acur, 3)]).map(x => [x[0], x[0]]), 'hz', h);
+    $('arow').innerHTML = '<button class="big" id="aplay">🔊 Nghe lại</button>'; $('aplay').onclick = () => speak(h); speak(h); }
+  else if (agate === 'r') { $('ah').textContent = h; $('ap').textContent = ''; $('am').textContent = 'Chữ này nghĩa là gì?';
+    opts(shuffle([acur, ...distract(acur, 3)]).map(x => [x[0], short(x[2])]), '', h); }
+  else if (agate === 's') { $('ah').textContent = h; $('ap').textContent = py; $('am').textContent = 'Bấm 🎙 rồi đọc to từ này';
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    $('arow').innerHTML = (SR ? '<button class="big" id="amic">🎙 Nói</button>' : '') + '<button class="big" id="aplay">🔊 Nghe mẫu</button>' + '<button class="big" id="aself">Tự chấm: đọc đúng</button>';
+    $('aplay').onclick = () => speak(h); $('aself').onclick = () => { if (!alocked) { alocked = true; gatePass(true); } };
+    if (SR) $('amic').onclick = () => { try { const r = new SR(); r.lang = 'zh-CN'; r.interimResults = false; r.maxAlternatives = 5;
+      $('afb').textContent = 'Đang nghe…';
+      r.onresult = e => { const alts = [...e.results[0]].map(a => a.transcript.replace(/[\s，。！？,.!?]/g, ''));
+        if (alts.some(a => a.includes(h))) { alocked = true; gatePass(true); } else $('afb').textContent = `Máy nghe thành “${alts[0] || '…'}”. Nghe mẫu rồi thử lại.`; };
+      r.onerror = () => { $('afb').textContent = 'Không dùng được micro – nghe mẫu, đọc to rồi bấm Tự chấm.'; };
+      r.start(); } catch (e) { $('afb').textContent = 'Trình duyệt này không nhận giọng nói – dùng Tự chấm.'; } }; }
+  else { $('ah').textContent = '✍'; $('ap').textContent = py; $('am').textContent = `${short(m)} – viết chữ Hán ra giấy rồi bấm Lật để so`;
+    $('arow').innerHTML = '<button class="big" id="aflip">Lật xem chữ</button>';
+    $('aflip').onclick = () => { $('ah').textContent = h; $('am').textContent = 'Viết đúng từng nét không?';
+      $('arow').innerHTML = '<button class="big" id="awbad">✗ Sai</button><button class="big known" id="awok">✓ Đúng</button>';
+      $('awbad').onclick = () => { if (!alocked) { alocked = true; gatePass(false); } }; $('awok').onclick = () => { if (!alocked) { alocked = true; gatePass(true); } }; }; }
+}
+function gatePass(ok) {
+  const h = acur[0], st = learning[h];
+  if (!ok) { $('afb').textContent = 'Chưa phá được cửa – cửa này sẽ quay lại sau.'; aq.splice(Math.min(3, aq.length), 0, [acur, agate]); }
+  else { st[agate] = 1; saveLearn(); speak(h);
+    if (GATES.every(([g]) => st[g])) { delete learning[h]; saveLearn(); toggle(acur); $('afb').textContent = `🏯 Phá đủ 4 cửa – đã chiếm thành ${h}!`; }
+    else $('afb').textContent = `Phá cửa ${GATES.find(g => g[0] === agate)[1]}! Còn ${GATES.filter(([g]) => !st[g]).length} cửa.`; }
+  $('arow').innerHTML = '<button class="big" id="anext">Tiếp →</button>'; $('anext').onclick = nextChallenge; tabs();
+}
+$('aback').onclick = () => { view = 'map'; render(); };
+
 // ---- review (tuần tra): spaced repetition over conquered words ----
 const SRS_KEY = 'hskmap.srs.v1', GAPS = [0, 1, 3, 7, 14, 30];   // days until the next review, by box
 let srs = {}; try { srs = JSON.parse(localStorage.getItem(SRS_KEY) || '{}') || {}; } catch (e) {}
@@ -655,10 +746,13 @@ function openSheet(w) {
   cur = w; $('sh').textContent = w[0]; $('sp').textContent = w[1];
   $('sm').textContent = `${LV[w[3]]} · ${w[2]}`; syncTog(); $('sheet').classList.add('open');
 }
-function syncTog() { const k = known.has(cur[0]); $('tog').textContent = k ? '🏯 Đã chiếm' : '⚔ Chiếm thành'; $('tog').classList.toggle('known', k); }
+function syncTog() { const k = known.has(cur[0]); $('tog').textContent = k ? '🏯 Đã chiếm' : '⚔ Chiếm thành'; $('tog').classList.toggle('known', k);
+  $('siegeb').hidden = k; $('siegeb').textContent = learning[cur[0]] ? '🏹 Đang vây' : '🏹 Vây thành'; }
+$('siegeb').onclick = () => { if (!learning[cur[0]]) { learning[cur[0]] = {}; saveLearn(); toast(`🏹 Đã vây thành ${cur[0]} – vào tab Công thành để phá 4 cửa`); }
+  else { delete learning[cur[0]]; saveLearn(); toast(`Rút quân khỏi thành ${cur[0]}`); } syncTog(); tabs(); if (view === 'country') drawCountrySoon(); };
 
 $('tabs').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return;
-  if (b.dataset.l === 'review') { view = 'review'; startReview(); } else if (b.dataset.l === 'map') view = 'map'; else if (b.dataset.l === '0') { view = 'grid'; level = 0; } else openCountry(+b.dataset.l);
+  if (b.dataset.l === 'siege') { view = 'siege'; startSiege(); } else if (b.dataset.l === 'review') { view = 'review'; startReview(); } else if (b.dataset.l === 'map') view = 'map'; else if (b.dataset.l === '0') { view = 'grid'; level = 0; } else openCountry(+b.dataset.l);
   limit = 600; window.scrollTo(0,0); render(); };
 function openCountry(lv) { view = 'country'; level = lv; render(); fitCountry(); drawCountrySoon(); }
 $('map').onclick = e => {
@@ -682,7 +776,7 @@ $('grid').onclick = e => {
 $('tog').onclick = () => { toggle(cur); syncTog(); render(); };
 $('close').onclick = () => $('sheet').classList.remove('open');
 $('say').onclick = () => { try { const u = new SpeechSynthesisUtterance(cur[0]); u.lang = 'zh-CN'; u.rate = .8; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
-const dump = () => JSON.stringify({ known: [...known], srs });
+const dump = () => JSON.stringify({ known: [...known], srs, learning });
 $('bkb').onclick = () => { $('bk').hidden = !$('bk').hidden; $('bkt').value = dump(); $('msg').textContent = ''; };
 $('copy').onclick = async () => {
   $('bkt').value = dump(); $('bkt').select();
@@ -694,6 +788,7 @@ function restore(text) {
     const d = JSON.parse(text), arr = Array.isArray(d) ? d : d && d.known;
     if (!Array.isArray(arr) || !arr.every(s => typeof s === 'string')) throw 0;
     if (d.srs && typeof d.srs === 'object') { for (const [k, v] of Object.entries(d.srs)) if (v && typeof v.box === 'number' && typeof v.due === 'number') srs[k] = { box: v.box, due: v.due }; saveSrs(); }
+    if (d.learning && typeof d.learning === 'object') { for (const [k, v] of Object.entries(d.learning)) if (v && typeof v === 'object' && !known.has(k)) learning[k] = { l: v.l ? 1 : 0, r: v.r ? 1 : 0, s: v.s ? 1 : 0, w: v.w ? 1 : 0 }; saveLearn(); }
     arr.forEach(s => known.add(s)); save(); baseDirty = true; render(); $('msg').textContent = `Đã thêm ${arr.length} từ.`;
   } catch (err) { $('msg').textContent = 'Dữ liệu không hợp lệ.'; }
 }
@@ -703,7 +798,7 @@ $('file').onchange = async e => { if (e.target.files[0]) restore(await e.target.
 fetch('words.json').then(r => r.json()).then(d => {
   WORDS = d; WORDS.forEach(w => w.push(strip(w[1])));
   WORDS.sort((a,b) => a[3]-b[3] || a[4].localeCompare(b[4]) || a[1].localeCompare(b[1]));
-  buildIslands(); $('load').hidden = true; render();
+  seedLearning(); buildIslands(); $('load').hidden = true; render();
 }).catch(() => { $('load').textContent = 'Không tải được danh sách từ.'; });
 }
 </script>
