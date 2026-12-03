@@ -156,6 +156,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem('qz-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('qz-'+k,JSON.stringify(v))}catch(e){}}};
 let stars=new Set(store.get('stars',[]));
+// ★ Cities lost on HSK Map patrol (same origin): star them here and put them first everywhere until reconquered.
+const LOST=(()=>{try{return JSON.parse(localStorage.getItem('hskmap.lost.v1')||'[]').filter(h=>typeof h==='string')}catch(e){return[]}})();
+if(ALL.some(x=>LOST.includes(x.h)&&!stars.has(x.id))){ALL.forEach(x=>{if(LOST.includes(x.h))stars.add(x.id)});store.set('stars',[...stars])}
 const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 const nPy=s=>s.toLowerCase().replace(/[\s'’…·-]/g,'');
 const nVi=s=>s.toLowerCase().replace(/\(.*?\)/g,' ').replace(/[.,;:!?"]/g,' ').replace(/\s+/g,' ').trim();
@@ -651,9 +654,9 @@ let PL=store.get('plan',null);
 // Claude's plan for the day lives in plan.json (Claude updates it after each "học" message); shown above the app's own plan.
 let CP=null;
 // PRIO: words the current plan task wants first (new / review words); the rest follow shuffled. Cleared when a tab is opened by hand.
-let PRIO=null;const prioFirst=list=>{if(!PRIO)return shuf(list);const s=new Set(PRIO);return[...shuf(list.filter(x=>s.has(x.h))),...shuf(list.filter(x=>!s.has(x.h)))]};fetch('plan.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.plans){CP=d;if(mode==='plan')plan()}}).catch(()=>{});
+let PRIO=LOST.length?LOST:null;const prioFirst=list=>{if(!PRIO)return shuf(list);const s=new Set(PRIO);return[...shuf(list.filter(x=>s.has(x.h))),...shuf(list.filter(x=>!s.has(x.h)))]};fetch('plan.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.plans){CP=d;if(mode==='plan')plan()}}).catch(()=>{});
 const CPGO=['cards','paper','sound','skills','hskk','test','exam','learn','write','match','tower'];
-function cpGo(g,it){PRIO=it&&Array.isArray(it.words)?it.words:null;if(g==='cards'&&PRIO){go('cards');cardsPrio(PRIO)}else if(g==='paper'&&PRIO){go('paper');paperPrio(PRIO)}else if(g==='skills'&&it&&SKILLS[it.skill]){go('skills');skillRun(it.skill)}else if(g==='neww'){const nb=NEWB.findIndex((_,j)=>!LS.done.includes(BASEL+j));go('learn');startLesson(nb>=0?BASEL+nb:BASEL+NEWB.length-1)}
+function cpGo(g,it){if(g==='lost'){PRIO=LOST;go('cards');cardsPrio(LOST);return}PRIO=it&&Array.isArray(it.words)?[...it.words,...LOST]:(LOST.length?LOST:null);if(g==='cards'&&PRIO){go('cards');cardsPrio(PRIO)}else if(g==='paper'&&PRIO){go('paper');paperPrio(PRIO)}else if(g==='skills'&&it&&SKILLS[it.skill]){go('skills');skillRun(it.skill)}else if(g==='neww'){const nb=NEWB.findIndex((_,j)=>!LS.done.includes(BASEL+j));go('learn');startLesson(nb>=0?BASEL+nb:BASEL+NEWB.length-1)}
   else if(g==='hskmap')location.href='hsk-map/';else if(CPGO.includes(g))go(g)}
 // Which day-log key each plan task fills when it is done in the app (HSK Map writes 'hskmap' into the same log).
 const CPKEY={neww:'neww',cards:'cards',paper:'paper',sound:'sound',skills:'skills',hskk:'hskk',test:'review',exam:'exam',hskmap:'hskmap',learn:'lesson',write:'review',match:'match',tower:'tower'};
@@ -664,12 +667,14 @@ function cpHTML(){if(!CP)return'';const{mins,m,ts,done,td}=cpState();if(!mins.le
   return `<div class="q">Lộ trình hôm nay</div><p class="lbl">${esc(CP.label||CP.date)}${CP.date!==td?' · lộ trình gần nhất, nhắn Claude "học" để có lộ trình hôm nay':''}${CP.title?' · '+esc(CP.title):''}</p>
   <div class="bar" role="group" aria-label="Thời gian học">${mins.map(x=>`<button class="btn ${x===m?'pri':''}" data-cpm="${x}" aria-pressed="${x===m}">${x} phút</button>`).join('')}</div>
   <p class="lbl">${nd>=ts.length?'🎉 Xong lộ trình hôm nay!':`Đã xong ${nd}/${ts.length} việc`}</p><div class="prog"><i style="width:${Math.min(100,nd/ts.length*100)}%"></i></div>
+  ${LOST.length?`<div class="tower"><div class="floor" data-cplost role="button" tabindex="0"><span class="n" style="color:#d9a520">★</span><span><span class="t">Học lại ${LOST.length} thành bị mất</span><br><span class="s">${esc(LOST.slice(0,8).join(' · '))}${LOST.length>8?' …':''} – thẻ trước, rồi sang HSK Map 🏹 Công thành để chiếm lại</span></span><span class="small">Làm ngay →</span></div></div>`:''}
   <div class="tower">${ts.map((it,j)=>`<div class="floor" data-cpj="${j}" role="button" tabindex="0"><button class="n" data-cpt="${j}" aria-label="Đánh dấu xong việc ${j+1}" style="background:none;border:2px solid var(--line);border-radius:50%;width:40px;height:40px;cursor:pointer;color:${done[j]?'var(--ok)':'var(--red)'}">${done[j]?'✓':j+1}</button><span><span class="t">${esc(it.t)}</span><br><span class="s">${esc(it.s||'')}</span></span><span class="small">${done[j]?'Xong':(it.go&&it.go!=='none'?'Làm ngay →':'')}</span></div>`).join('')}</div>
   <p class="small">Làm xong trong app (hoặc trong HSK Map) là việc tự đánh dấu ✓. Việc không đo được thì bấm số ở đầu dòng.</p>`}
 function cpBind(){if(!CP)return;const{m:mm}=cpState();
   st.querySelectorAll('[data-cpm]').forEach(b=>b.onclick=()=>{store.set('cp-min',b.dataset.cpm);if(PL){PL.min=+b.dataset.cpm;store.set('plan',PL)}plan()});
   st.querySelectorAll('[data-cpt]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k='cp-done-'+CP.date+'-'+mm,j=+b.dataset.cpt,d=store.get(k,[]);
     store.set(k,d.includes(j)?d.filter(x=>x!==j):[...d,j]);plan()});
+  st.querySelectorAll('[data-cplost]').forEach(f=>{f.onclick=()=>cpGo('lost');f.onkeydown=e=>{if(e.key==='Enter')cpGo('lost')}});
   st.querySelectorAll('[data-cpj]').forEach(f=>{const it=CP.plans[mm][+f.dataset.cpj],g=it.go;f.onclick=()=>cpGo(g,it);f.onkeydown=e=>{if(e.key==='Enter')cpGo(g,it)}})}
 function plan(){if(!PL)return planSetup();gram(null);const today=dayN(),lg=dayLog(),left=LESS.length-LS.done.length,
   dl=PL.exam!=null?Math.max(0,PL.exam-today):null,wk=dl?Math.ceil(left/Math.max(1,dl/7)):null,
@@ -865,7 +870,7 @@ const MODES={plan,tower,skills,hskk,sound,paper,cards,learn,write,test,match,exa
 const NOTES={sound:'Nghe rồi chọn pinyin đúng trong các âm dễ nhầm (zh/z/j, ch/c/q, sh/s/x, thanh điệu, vần). Sau mỗi câu có giải thích chỗ khác nhau và nút đọc lại để luyện nói.',cards:'Bấm thẻ hoặc phím Space để lật; khung bên cạnh hiện cách đọc từng âm và biến âm. ☆ để gắn sao từ khó.',plan:'Việc trong ngày tự đánh dấu ✓ khi bạn làm. Ngày nào có điểm sẽ được tô xanh.',hskk:'Máy chấm phần nói cần micro: mở app bằng link GitHub trên Chrome hoặc Edge. Trong Claude micro bị chặn, hãy dùng Tự chấm.',skills:'Nói: dùng Chrome hoặc Edge và cho phép micro để máy chấm; nếu micro bị chặn thì nghe mẫu rồi tự chấm. Viết: bấm các ô theo thứ tự để ghép câu; phần dịch gõ chữ Hán (cần bộ gõ tiếng Trung) hoặc pinyin.',paper:'Danh sách lấy ngẫu nhiên từ nhóm đang chọn. Bật "★ Chỉ từ gắn sao" để luyện viết riêng từ khó.',tower:'Chơi từ màn 1. Mỗi câu đúng cộng điểm; qua màn lần đầu +100 điểm. Đủ điểm thì lên level.',exam:'Phần Nghe: bấm 🔊 hoặc phím Space để nghe lại. Giọng đọc là giọng tiếng Trung có sẵn trên máy.',learn:'Học theo bài 20 từ. Trả lời sai thì từ đó quay lại bước 1. Bấm 💾 Lưu bài để chốt ngày học và quay về danh sách bài.',write:'Gõ pinyin có hoặc không dấu thanh. Gõ nghĩa: chỉ cần khớp một trong các nghĩa. Máy chấm sai mà bạn thấy đúng thì bấm "Tôi đã trả lời đúng".',test:'Phím 1–4 để chọn đáp án, Enter để sang câu tiếp.',match:'Kỷ lục lưu riêng cho từng nhóm.'};
 function go(m,re){mode=m;gram(null);topRun=false;clearInterval(topT);try{topR&&topR.stop()}catch(e){}clearInterval(timer);clearInterval(examT);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
   $('note').textContent=NOTES[m]+' Sao và kỷ lục lưu trên trình duyệt của máy này.';try{location.hash=m}catch(e){}MODES[m](re)}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{PRIO=null;go(b.dataset.m,true)});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{PRIO=LOST.length?LOST:null;go(b.dataset.m,true)});
 $('set').onchange=()=>{store.set('set',$('set').value);go(mode,true)};
 const sb=()=>{$('starOnly').classList.toggle('on',starOnly);$('starOnly').setAttribute('aria-pressed',starOnly)};
 $('starOnly').onclick=()=>{starOnly=!starOnly;store.set('staronly',starOnly);sb();go(mode,true)};sb();

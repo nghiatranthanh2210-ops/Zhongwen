@@ -562,7 +562,8 @@ function drawCountry() {
     for (const p of PV) if (learning[p.w[0]] && !known.has(p.w[0])) {   // besieged city: a siege tent with a dark banner
       const x = p.x + 8*k, y = p.y + 4*k; g.fillStyle = 'rgba(40,52,70,.9)';
       g.beginPath(); g.moveTo(x - 5*k, y); g.lineTo(x, y - 6*k); g.lineTo(x + 5*k, y); g.fill(); g.fillRect(x - .5*k, y - 11*k, 1*k, 6*k);
-      g.fillStyle = '#2f4a7a'; g.beginPath(); g.moveTo(x + .5*k, y - 11*k); g.lineTo(x + 7*k, y - 9.5*k); g.lineTo(x + .5*k, y - 8*k); g.fill(); }
+      g.fillStyle = '#2f4a7a'; g.beginPath(); g.moveTo(x + .5*k, y - 11*k); g.lineTo(x + 7*k, y - 9.5*k); g.lineTo(x + .5*k, y - 8*k); g.fill();
+      if (lost.has(p.w[0])) { g.fillStyle = '#d9a520'; g.font = `${12*k}px serif`; g.textAlign = 'center'; g.fillText('★', x, y - 13*k); } }
   } else if (z >= 5) for (const { w, x, y } of PV) {               // zoomed out: just a flag or a stone ring per city
     const k = Math.min(1, z/22) / z;                                 // marker size in screen px, shrinking a little when zoomed out
     if (known.has(w[0])) { g.fillStyle = 'rgba(40,30,20,.9)'; g.fillRect(x - 1*k, y - 15*k, 2*k, 16*k);
@@ -651,15 +652,18 @@ function seedConquest() { const got = [];
     try { localStorage.setItem('hskmap.conq.' + tag, '1'); } catch (e) {} }
   if (got.length) { save(); saveLearn(); saveSrs(); setTimeout(() => toast(`🏯 Claude đã chiếm giúp bạn: ${got.join(', ')}`), 600); } }
 let learning = {}; try { learning = JSON.parse(localStorage.getItem(LEARN_KEY) || '{}') || {}; } catch (e) {}
+let lost = new Set(); try { lost = new Set(JSON.parse(localStorage.getItem('hskmap.lost.v1') || '[]')); } catch (e) {}   // ★ cities lost on patrol (Zhongwen stars + reviews them first)
+const saveLost = () => { try { localStorage.setItem('hskmap.lost.v1', JSON.stringify([...lost])); } catch (e) {} };
 const saveLearn = () => { try { localStorage.setItem(LEARN_KEY, JSON.stringify(learning)); } catch (e) {} };
 function seedLearning() {
   for (const [tag, ws] of LEARN_SEEDS) { let done = false; try { done = !!localStorage.getItem('hskmap.learnseed.' + tag); } catch (e) {}
     if (done) continue; ws.forEach(h => { if (!known.has(h) && !learning[h]) learning[h] = {}; }); saveLearn(); try { localStorage.setItem('hskmap.learnseed.' + tag, '1'); } catch (e) {} }
 }
-const besieged = () => WORDS.filter(w => learning[w[0]] && !known.has(w[0]));
+const besieged = () => WORDS.filter(w => learning[w[0]] && !known.has(w[0])).sort((a, b) => lost.has(b[0]) - lost.has(a[0]));   // ★ lost cities first
 let aq = [], acur = null, agate = null, alocked = false, amode = 'siege';
 function startSiege() { amode = 'siege'; aq = []; for (const w of besieged()) for (const [g] of GATES) if (!learning[w[0]][g]) aq.push([w, g]);
-  for (let i = aq.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [aq[i], aq[j]] = [aq[j], aq[i]]; }   // mix words and skills
+  const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };   // mix words and skills
+  aq = [...mix(aq.filter(x => lost.has(x[0][0]))), ...mix(aq.filter(x => !lost.has(x[0][0])))];   // ★ lost cities are retaken first
   nextChallenge(); }
 function nextChallenge() { const n = aq.shift(); acur = n ? n[0] : null; agate = n ? n[1] : null; alocked = false; drawSiege(); }
 let hwP = null;
@@ -684,7 +688,7 @@ function drawSiege() {
     $('ap').textContent = left ? 'Đã đánh xong lượt này' : 'Chưa có thành nào đang bị vây';
     $('am').textContent = left ? 'Bấm tab 🏹 Công thành để đánh tiếp các cửa còn lại.' : 'Nhờ Claude thêm từ mới, hoặc bấm "🏹 Vây thành" trong chi tiết một từ.'; return; }
   const [h, py, m, lv] = acur, st = learning[h] || {}, G = GATES.find(g => g[0] === agate);
-  $('alv').textContent = rv ? `${LV[lv]} · tuần tra ${G[1]} ${G[2]} · sai là mất thành` : `${LV[lv]} · cửa ${G[1]} ${G[2]}`;
+  $('alv').textContent = (lost.has(h) ? '★ ' : '') + (rv ? `${LV[lv]} · tuần tra ${G[1]} ${G[2]} · sai là mất thành` : `${LV[lv]} · cửa ${G[1]} ${G[2]}`);
   $('agates').innerHTML = rv ? `<span class="now" title="${G[2]}">${G[1]}</span>`
     : GATES.map(([g, c, v]) => `<span class="${st[g] ? 'ok' : g === agate ? 'now' : ''}" title="${v}">${c}</span>`).join('');
   const opts = (items, cls, right) => { $('aopts').innerHTML = items.map((x, i) => `<button class="${cls}" data-i="${i}">${x[1]}</button>`).join('');
@@ -733,8 +737,8 @@ function gatePass(ok) {
   const h = acur[0], st = learning[h];
   if (amode === 'review') { localStorage.setItem(patrolKey(), patrolToday() + 1); // patrol: right keeps the city, wrong loses it back to the siege list
     if (ok) { const s = srs[h] || { box: 0, due: 0 }; s.box = Math.min(5, s.box + 1); s.due = Date.now() + GAPS[s.box]*864e5; srs[h] = s; saveSrs();
-      rdone++; speak(h); markZhongwen(); $('afb').textContent = `🛡 Giữ vững thành ${h} · lần tuần tra sau: ${GAPS[s.box]} ngày nữa`; }
-    else { known.delete(h); save(); baseDirty = true; learning[h] = {}; saveLearn(); delete srs[h]; saveSrs();
+      rdone++; if (lost.delete(h)) saveLost(); speak(h); markZhongwen(); $('afb').textContent = `🛡 Giữ vững thành ${h} · lần tuần tra sau: ${GAPS[s.box]} ngày nữa`; }
+    else { known.delete(h); save(); baseDirty = true; learning[h] = {}; lost.add(h); saveLost(); saveLearn(); delete srs[h]; saveSrs();
       $('afb').textContent = `⚠ Thành ${h} bị chiếm lại! Vào 🏹 Công thành phá lại đủ 4 cửa.`; toast(`⚠ Mất thành ${h} – phải công lại 4 cửa`); }
     $('arow').innerHTML = '<button class="big" id="anext">Tiếp →</button>'; $('anext').onclick = nextChallenge; tabs(); return;
   }
@@ -829,7 +833,7 @@ $('grid').onclick = e => {
 $('tog').onclick = () => { toggle(cur); syncTog(); render(); };
 $('close').onclick = () => $('sheet').classList.remove('open');
 $('say').onclick = () => { try { const u = new SpeechSynthesisUtterance(cur[0]); u.lang = 'zh-CN'; u.rate = .8; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
-const dump = () => JSON.stringify({ known: [...known], srs, learning });
+const dump = () => JSON.stringify({ known: [...known], srs, learning, lost: [...lost] });
 $('bkb').onclick = () => { $('bk').hidden = !$('bk').hidden; $('bkt').value = dump(); $('msg').textContent = ''; };
 $('copy').onclick = async () => {
   $('bkt').value = dump(); $('bkt').select();
@@ -842,6 +846,7 @@ function restore(text) {
     if (!Array.isArray(arr) || !arr.every(s => typeof s === 'string')) throw 0;
     if (d.srs && typeof d.srs === 'object') { for (const [k, v] of Object.entries(d.srs)) if (v && typeof v.box === 'number' && typeof v.due === 'number') srs[k] = { box: v.box, due: v.due }; saveSrs(); }
     if (d.learning && typeof d.learning === 'object') { for (const [k, v] of Object.entries(d.learning)) if (v && typeof v === 'object' && !known.has(k)) learning[k] = { l: v.l ? 1 : 0, r: v.r ? 1 : 0, s: v.s ? 1 : 0, w: v.w ? 1 : 0 }; saveLearn(); }
+    if (Array.isArray(d.lost)) { d.lost.forEach(s => typeof s === 'string' && lost.add(s)); saveLost(); }
     arr.forEach(s => known.add(s)); save(); baseDirty = true; render(); $('msg').textContent = `Đã thêm ${arr.length} từ.`;
   } catch (err) { $('msg').textContent = 'Dữ liệu không hợp lệ.'; }
 }
