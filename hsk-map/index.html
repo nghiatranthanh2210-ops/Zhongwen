@@ -130,7 +130,7 @@
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <section id="aview" hidden>
-  <div class="cbar"><button id="aback" class="tool">← Bản đồ</button><b>Công thành</b><span id="aprog"></span></div>
+  <div class="cbar"><button id="aback" class="tool">← Bản đồ</button><b id="atitle">Công thành</b><span id="aprog"></span></div>
   <div class="rcard" id="acard">
     <div class="rlv" id="alv"></div><div class="gates" id="agates"></div>
     <div class="rh" id="ah"></div><div class="rp" id="ap"></div><div class="rm" id="am"></div>
@@ -138,7 +138,7 @@
     <div class="row" id="arow"></div>
     <div class="afb" id="afb" role="status" aria-live="polite"></div>
   </div>
-  <p class="hint">Mỗi thành đang bị vây có 4 cửa: 听 Nghe (nghe rồi chọn chữ) · 读 Đọc (nhìn chữ, chọn nghĩa) · 说 Nói (đọc to cho máy nghe) · 写 Viết (viết chữ ra giấy rồi tự so). Phá đủ 4 cửa là thành tự được chiếm và vào lịch Tuần tra.</p>
+  <p class="hint">Công thành: mỗi thành đang bị vây có 4 cửa. Tuần tra: mỗi thành đã chiếm ra một bài trong 4 dạng, sai là mất thành và phải công lại. Các cửa: 听 Nghe (nghe rồi chọn chữ) · 读 Đọc (nhìn chữ, chọn nghĩa) · 说 Nói (đọc to cho máy nghe) · 写 Viết (viết chữ ra giấy rồi tự so). Phá đủ 4 cửa là thành tự được chiếm và vào lịch Tuần tra.</p>
 </section>
 <section id="rview" hidden>
   <div class="cbar"><button id="rback" class="tool">← Bản đồ</button><b>Tuần tra thành đã chiếm</b><span id="rprog"></span><button id="rdir" class="tool" aria-pressed="false">⇄ Nghĩa → chữ</button></div>
@@ -601,7 +601,7 @@ function countryTap(sx, sy) {
 }
 
 function render() {
-  const m = view === 'map', cv = view === 'country', rv = view === 'review', av = view === 'siege';
+  const m = view === 'map', cv = view === 'country', rv = false, av = view === 'siege' || view === 'review';   // patrol reuses the siege screen
   $('mapv').hidden = !m; $('cview').hidden = !cv; $('rview').hidden = !rv; $('aview').hidden = !av; $('grid').hidden = m || cv || rv || av;
   if (av) { $('more').hidden = $('empty').hidden = true; tabs(); drawSiege(); return; } $('army').hidden = !(m || cv); if (m || cv) drawArmy();
   if (rv) { $('more').hidden = $('empty').hidden = true; tabs(); drawReview(); return; }
@@ -654,8 +654,8 @@ function seedLearning() {
     if (done) continue; ws.forEach(h => { if (!known.has(h) && !learning[h]) learning[h] = {}; }); saveLearn(); try { localStorage.setItem('hskmap.learnseed.' + tag, '1'); } catch (e) {} }
 }
 const besieged = () => WORDS.filter(w => learning[w[0]] && !known.has(w[0]));
-let aq = [], acur = null, agate = null, alocked = false;
-function startSiege() { aq = []; for (const w of besieged()) for (const [g] of GATES) if (!learning[w[0]][g]) aq.push([w, g]);
+let aq = [], acur = null, agate = null, alocked = false, amode = 'siege';
+function startSiege() { amode = 'siege'; aq = []; for (const w of besieged()) for (const [g] of GATES) if (!learning[w[0]][g]) aq.push([w, g]);
   for (let i = aq.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [aq[i], aq[j]] = [aq[j], aq[i]]; }   // mix words and skills
   nextChallenge(); }
 function nextChallenge() { const n = aq.shift(); acur = n ? n[0] : null; agate = n ? n[1] : null; alocked = false; drawSiege(); }
@@ -666,15 +666,21 @@ function distract(w, n) { const pool = WORDS.filter(x => x[3] === w[3] && x[0] !
   while (out.length < n && pool.length) { const x = pool.splice(Math.floor(Math.random()*pool.length), 1)[0]; if (!out.some(o => o[0] === x[0] || short(o[2]) === short(x[2]))) out.push(x); }
   return out; }
 function drawSiege() {
-  const left = besieged().length;
-  $('aprog').textContent = acur ? `Còn ${aq.length + 1} cửa · ${left} thành đang vây` : `${left} thành đang vây`;
+  const rv = amode === 'review', left = rv ? dueWords().length : besieged().length;
+  $('atitle').textContent = rv ? 'Tuần tra' : 'Công thành';
+  $('aprog').textContent = rv ? (acur ? `Còn ${aq.length + 1} thẻ · ${left} thành cần tuần tra` : `${left} thành cần tuần tra`)
+    : (acur ? `Còn ${aq.length + 1} cửa · ${left} thành đang vây` : `${left} thành đang vây`);
   $('aopts').innerHTML = ''; $('arow').innerHTML = ''; $('afb').textContent = '';
+  if (!acur && rv) { $('alv').textContent = ''; $('agates').innerHTML = ''; $('ah').textContent = '🏯';
+    $('ap').textContent = rdone ? `Xong lượt: giữ vững ${rdone} thành` : 'Không có thành nào cần tuần tra';
+    $('am').textContent = left ? 'Bấm tab 📜 Tuần tra để làm lượt tiếp theo.' : 'Chiếm thêm thành hoặc quay lại vào ngày mai.'; return; }
   if (!acur) { $('alv').textContent = ''; $('agates').innerHTML = ''; $('ah').textContent = '🏯';
     $('ap').textContent = left ? 'Đã đánh xong lượt này' : 'Chưa có thành nào đang bị vây';
     $('am').textContent = left ? 'Bấm tab 🏹 Công thành để đánh tiếp các cửa còn lại.' : 'Nhờ Claude thêm từ mới, hoặc bấm "🏹 Vây thành" trong chi tiết một từ.'; return; }
-  const [h, py, m, lv] = acur, st = learning[h];
-  $('alv').textContent = `${LV[lv]} · cửa ${GATES.find(g => g[0] === agate)[1]} ${GATES.find(g => g[0] === agate)[2]}`;
-  $('agates').innerHTML = GATES.map(([g, c, v]) => `<span class="${st[g] ? 'ok' : g === agate ? 'now' : ''}" title="${v}">${c}</span>`).join('');
+  const [h, py, m, lv] = acur, st = learning[h] || {}, G = GATES.find(g => g[0] === agate);
+  $('alv').textContent = rv ? `${LV[lv]} · tuần tra ${G[1]} ${G[2]} · sai là mất thành` : `${LV[lv]} · cửa ${G[1]} ${G[2]}`;
+  $('agates').innerHTML = rv ? `<span class="now" title="${G[2]}">${G[1]}</span>`
+    : GATES.map(([g, c, v]) => `<span class="${st[g] ? 'ok' : g === agate ? 'now' : ''}" title="${v}">${c}</span>`).join('');
   const opts = (items, cls, right) => { $('aopts').innerHTML = items.map((x, i) => `<button class="${cls}" data-i="${i}">${x[1]}</button>`).join('');
     [...$('aopts').children].forEach((b, i) => b.onclick = () => { if (alocked) return; alocked = true; const ok = items[i][0] === right;
       b.classList.add(ok ? 'right' : 'wrong'); if (!ok) [...$('aopts').children][items.findIndex(x => x[0] === right)].classList.add('right'); gatePass(ok); }); };
@@ -704,6 +710,13 @@ function drawSiege() {
 function markZhongwen() { try { const d = new Date(), k = 'qz-log-' + Math.floor((d - d.getTimezoneOffset()*6e4)/864e5), g = JSON.parse(localStorage.getItem(k) || '{"xp":0}'); g.hskmap = true; localStorage.setItem(k, JSON.stringify(g)); } catch (e) {} }
 function gatePass(ok) {
   const h = acur[0], st = learning[h];
+  if (amode === 'review') {                                     // patrol: right keeps the city, wrong loses it back to the siege list
+    if (ok) { const s = srs[h] || { box: 0, due: 0 }; s.box = Math.min(5, s.box + 1); s.due = Date.now() + GAPS[s.box]*864e5; srs[h] = s; saveSrs();
+      rdone++; speak(h); markZhongwen(); $('afb').textContent = `🛡 Giữ vững thành ${h} · lần tuần tra sau: ${GAPS[s.box]} ngày nữa`; }
+    else { known.delete(h); save(); baseDirty = true; learning[h] = {}; saveLearn(); delete srs[h]; saveSrs();
+      $('afb').textContent = `⚠ Thành ${h} bị chiếm lại! Vào 🏹 Công thành phá lại đủ 4 cửa.`; toast(`⚠ Mất thành ${h} – phải công lại 4 cửa`); }
+    $('arow').innerHTML = '<button class="big" id="anext">Tiếp →</button>'; $('anext').onclick = nextChallenge; tabs(); return;
+  }
   if (!ok) { $('afb').textContent = 'Chưa phá được cửa – cửa này sẽ quay lại sau.'; aq.splice(Math.min(3, aq.length), 0, [acur, agate]); }
   else { st[agate] = 1; saveLearn(); speak(h); markZhongwen();
     if (GATES.every(([g]) => st[g])) { delete learning[h]; saveLearn(); toggle(acur); $('afb').textContent = `🏯 Phá đủ 4 cửa – đã chiếm thành ${h}!`; }
@@ -719,7 +732,11 @@ const saveSrs = () => { try { localStorage.setItem(SRS_KEY, JSON.stringify(srs))
 const dueWords = () => { const now = Date.now(); return WORDS.filter(w => known.has(w[0]) && (srs[w[0]]?.due || 0) <= now)
   .sort((a,b) => (srs[a[0]]?.due || 0) - (srs[b[0]]?.due || 0) || a[3] - b[3]); };
 let rq = [], rcur = null, rflipped = false, rrev = false, rdone = 0;
-function startReview() { rq = dueWords().slice(0, 20); rdone = 0; nextCard(); }
+function startReview() { amode = 'review'; rdone = 0;
+  const due = dueWords().slice(0, 20), off = Math.floor(Math.random()*4);             // one exercise per city, all 4 skills spread over the round
+  aq = due.map((w, i) => [w, GATES[(i + off) % 4][0]]);
+  for (let i = aq.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [aq[i], aq[j]] = [aq[j], aq[i]]; }
+  nextChallenge(); }
 function nextCard() { rcur = rq.shift() || null; rflipped = false; drawReview(); }
 function drawReview() {
   const left = dueWords().length;
