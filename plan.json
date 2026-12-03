@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
   "label": "Thứ Năm 03/12",
-  "title": "Ngày lẻ · sách HSK + hội thoại. Ôn 10 từ hôm qua, phá vây 7 thành còn lại.",
+  "title": "Ngày lẻ · sách HSK + hội thoại. 10 từ hôm qua đã chiếm hết, hôm nay ôn lại bằng Tuần tra.",
   "plans": {
     "30": [
       {
@@ -27,8 +27,8 @@
         "go": "none"
       },
       {
-        "t": "Công thành: 7 thành còn vây",
-        "s": "HSK Map → 🏹 Công thành: 觉得 · 非常 · 女儿 · 先生 · 星期天 · 一半 · 读书.",
+        "t": "Tuần tra: ôn 20 thẻ",
+        "s": "HSK Map → 📜 Tuần tra, một lượt 20 thẻ. 10 từ hôm qua đã chiếm hết nên hôm nay không có thành cần vây.",
         "go": "hskmap"
       },
       {
@@ -101,13 +101,8 @@
         "go": "hskk"
       },
       {
-        "t": "Công thành: 7 thành còn vây",
-        "s": "HSK Map → 🏹 Công thành: 觉得 · 非常 · 女儿 · 先生 · 星期天 · 一半 · 读书.",
-        "go": "hskmap"
-      },
-      {
         "t": "Tuần tra: ôn 20 thẻ",
-        "s": "HSK Map → 📜 Tuần tra, một lượt 20 thẻ.",
+        "s": "HSK Map → 📜 Tuần tra, một lượt 20 thẻ. 10 từ hôm qua đã chiếm hết nên hôm nay không có thành cần vây.",
         "go": "hskmap"
       },
       {
@@ -180,11 +175,14 @@
         "go": "hskk"
       },
       {
-        "t": "Viết ra giấy 7 từ còn vây",
-        "s": "Chỉ 7 từ: 觉得 · 非常 · 女儿 · 先生 · 星期天 · 一半 · 读书. Mỗi chữ 3 lần, che mẫu viết lại.",
+        "t": "Viết ra giấy 10 từ hôm qua",
+        "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书. Mỗi chữ 3 lần, che mẫu viết lại.",
         "go": "paper",
         "words": [
+          "衣服",
           "觉得",
+          "怎么样",
+          "回",
           "非常",
           "女儿",
           "先生",
@@ -194,13 +192,8 @@
         ]
       },
       {
-        "t": "Công thành: 7 thành còn vây",
-        "s": "HSK Map → 🏹 Công thành: 觉得 · 非常 · 女儿 · 先生 · 星期天 · 一半 · 读书.",
-        "go": "hskmap"
-      },
-      {
         "t": "Tuần tra: ôn 20 thẻ",
-        "s": "HSK Map → 📜 Tuần tra, một lượt 20 thẻ.",
+        "s": "HSK Map → 📜 Tuần tra, một lượt 20 thẻ. 10 từ hôm qua đã chiếm hết nên hôm nay không có thành cần vây.",
         "go": "hskmap"
       },
       {
