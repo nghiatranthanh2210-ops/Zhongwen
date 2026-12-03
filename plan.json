@@ -1,45 +1,13 @@
 {
-  "date": "2026-12-02",
-  "label": "Thứ Tư 02/12",
-  "title": "Ngày chẵn · từ vựng. Học 10 từ mới, viết chữ ra giấy, luyện cặp âm -an/-ang và thanh 2/thanh 3.",
+  "date": "2026-12-03",
+  "label": "Thứ Năm 03/12",
+  "title": "Ngày lẻ · sách HSK + hội thoại. Ôn 10 từ hôm qua, phá vây 7 thành còn lại.",
   "plans": {
     "30": [
       {
-        "t": "Ôn 6 từ buổi trước",
-        "s": "讲座 · 工程师 · 弹吉他 · 健身房 · 自己 · 周末 hiện trước trong Thẻ ghi nhớ, sau đó là các từ khác xáo ngẫu nhiên. Đọc to trước khi lật thẻ.",
+        "t": "Ôn 10 từ hôm qua",
+        "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书 hiện trước trong Thẻ ghi nhớ, sau đó là từ ngẫu nhiên. Đọc to trước khi lật thẻ.",
         "go": "cards",
-        "words": [
-          "讲座",
-          "工程师",
-          "弹",
-          "吉他",
-          "健身房",
-          "自己",
-          "周末"
-        ]
-      },
-      {
-        "t": "Học 10 từ mới (02/12)",
-        "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书. Xong bấm 💾 Lưu bài.",
-        "go": "neww"
-      },
-      {
-        "t": "Viết ra giấy 5 từ",
-        "s": "Chỉ 5 từ mới + 讲座: 衣服 · 觉得 · 怎么样 · 回 · 非常 · 讲座. Mỗi chữ 3 lần, che mẫu viết lại.",
-        "go": "paper",
-        "words": [
-          "衣服",
-          "觉得",
-          "怎么样",
-          "回",
-          "非常",
-          "讲座"
-        ]
-      },
-      {
-        "t": "Phân biệt âm 1 lượt",
-        "s": "Tập trung -an/-ang (见 jiàn / 江 jiāng) và thanh 2 / thanh 3.",
-        "go": "sound",
         "words": [
           "衣服",
           "觉得",
@@ -54,47 +22,65 @@
         ]
       },
       {
-        "t": "Công thành: phá 4 cửa 10 từ mới",
-        "s": "HSK Map → 🏹 Công thành. Phá đủ Nghe, Đọc, Nói, Viết là thành tự được chiếm.",
+        "t": "Sách HSK 1: bài tiếp theo",
+        "s": "Học bài mới trong sách, nghe audio 2 lần, đọc theo hội thoại. Gửi Claude ảnh trang từ mới để thêm vào app.",
+        "go": "none"
+      },
+      {
+        "t": "Công thành: 7 thành còn vây",
+        "s": "HSK Map → 🏹 Công thành: 觉得 · 非常 · 女儿 · 先生 · 星期天 · 一半 · 读书.",
         "go": "hskmap"
+      },
+      {
+        "t": "Hội thoại với Claude",
+        "s": "Trả lời câu hỏi của Claude bằng tiếng Trung, dùng 觉得 / 怎么样 / 非常. Gõ chữ Hán hoặc pinyin đều được.",
+        "go": "none"
       }
     ],
     "60": [
       {
-        "t": "Ôn 6 từ buổi trước",
-        "s": "讲座 · 工程师 · 弹吉他 · 健身房 · 自己 · 周末 hiện trước trong Thẻ ghi nhớ, sau đó là các từ khác xáo ngẫu nhiên. Đọc to trước khi lật thẻ.",
+        "t": "Ôn 10 từ hôm qua",
+        "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书 hiện trước trong Thẻ ghi nhớ, sau đó là từ ngẫu nhiên. Đọc to trước khi lật thẻ.",
         "go": "cards",
-        "words": [
-          "讲座",
-          "工程师",
-          "弹",
-          "吉他",
-          "健身房",
-          "自己",
-          "周末"
-        ]
-      },
-      {
-        "t": "Học 10 từ mới (02/12)",
-        "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书. Xong bấm 💾 Lưu bài.",
-        "go": "neww"
-      },
-      {
-        "t": "Viết ra giấy 5 từ",
-        "s": "Chỉ 5 từ mới + 讲座: 衣服 · 觉得 · 怎么样 · 回 · 非常 · 讲座. Mỗi chữ 3 lần, che mẫu viết lại.",
-        "go": "paper",
         "words": [
           "衣服",
           "觉得",
           "怎么样",
           "回",
           "非常",
-          "讲座"
+          "女儿",
+          "先生",
+          "星期天",
+          "一半",
+          "读书"
+        ]
+      },
+      {
+        "t": "Sách HSK 1: bài tiếp theo",
+        "s": "Học bài mới trong sách, nghe audio 2 lần, đọc theo hội thoại. Gửi Claude ảnh trang từ mới để thêm vào app.",
+        "go": "none"
+      },
+      {
+        "t": "Nghe: 10 câu",
+        "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Từ hôm qua ra trước.",
+        "go": "skills",
+        "skill": "listen",
+        "words": [
+          "衣服",
+          "觉得",
+          "怎么样",
+          "回",
+          "非常",
+          "女儿",
+          "先生",
+          "星期天",
+          "一半",
+          "读书"
         ]
       },
       {
         "t": "Phân biệt âm 1 lượt",
-        "s": "Tập trung -an/-ang (见 jiàn / 江 jiāng) và thanh 2 / thanh 3.",
+        "s": "-an/-ang · q/ch · h/k · thanh 2 / thanh 3.",
         "go": "sound",
         "words": [
           "衣服",
@@ -110,9 +96,31 @@
         ]
       },
       {
-        "t": "Kỹ năng Nói: 10 câu",
-        "s": "Ghi âm và nghe lại. Thêm 3 câu: 星期天我回家。· 你觉得这件衣服怎么样？· 我非常喜欢读书。",
-        "go": "skills",
+        "t": "Luyện nói HSKK phần 1",
+        "s": "Nghe rồi nhắc lại câu. Chú ý 在 đọc đủ zài, 去 đọc qù.",
+        "go": "hskk"
+      },
+      {
+        "t": "Công thành: 7 thành còn vây",
+        "s": "HSK Map → 🏹 Công thành: 觉得 · 非常 · 女儿 · 先生 · 星期天 · 一半 · 读书.",
+        "go": "hskmap"
+      },
+      {
+        "t": "Tuần tra: ôn 20 thẻ",
+        "s": "HSK Map → 📜 Tuần tra, một lượt 20 thẻ.",
+        "go": "hskmap"
+      },
+      {
+        "t": "Hội thoại với Claude",
+        "s": "Trả lời câu hỏi của Claude bằng tiếng Trung, dùng 觉得 / 怎么样 / 非常. Gõ chữ Hán hoặc pinyin đều được.",
+        "go": "none"
+      }
+    ],
+    "90": [
+      {
+        "t": "Ôn 10 từ hôm qua",
+        "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书 hiện trước trong Thẻ ghi nhớ, sau đó là từ ngẫu nhiên. Đọc to trước khi lật thẻ.",
+        "go": "cards",
         "words": [
           "衣服",
           "觉得",
@@ -124,22 +132,80 @@
           "星期天",
           "一半",
           "读书"
-        ],
-        "skill": "speak"
+        ]
       },
       {
-        "t": "Luyện nói HSKK phần 3",
-        "s": "Bài tự giới thiệu 90 giây. Thêm 1 câu dùng 觉得 hoặc 非常. Nói 看书, không nói 看本书.",
+        "t": "Sách HSK 1: bài tiếp theo",
+        "s": "Học bài mới trong sách, nghe audio 2 lần, đọc theo hội thoại. Gửi Claude ảnh trang từ mới để thêm vào app.",
+        "go": "none"
+      },
+      {
+        "t": "Nghe: 10 câu",
+        "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Từ hôm qua ra trước.",
+        "go": "skills",
+        "skill": "listen",
+        "words": [
+          "衣服",
+          "觉得",
+          "怎么样",
+          "回",
+          "非常",
+          "女儿",
+          "先生",
+          "星期天",
+          "一半",
+          "读书"
+        ]
+      },
+      {
+        "t": "Phân biệt âm 1 lượt",
+        "s": "-an/-ang · q/ch · h/k · thanh 2 / thanh 3.",
+        "go": "sound",
+        "words": [
+          "衣服",
+          "觉得",
+          "怎么样",
+          "回",
+          "非常",
+          "女儿",
+          "先生",
+          "星期天",
+          "一半",
+          "读书"
+        ]
+      },
+      {
+        "t": "Luyện nói HSKK phần 1",
+        "s": "Nghe rồi nhắc lại câu. Chú ý 在 đọc đủ zài, 去 đọc qù.",
         "go": "hskk"
       },
       {
-        "t": "Công thành: phá 4 cửa 10 từ mới",
-        "s": "HSK Map → 🏹 Công thành.",
+        "t": "Viết ra giấy 7 từ còn vây",
+        "s": "Chỉ 7 từ: 觉得 · 非常 · 女儿 · 先生 · 星期天 · 一半 · 读书. Mỗi chữ 3 lần, che mẫu viết lại.",
+        "go": "paper",
+        "words": [
+          "觉得",
+          "非常",
+          "女儿",
+          "先生",
+          "星期天",
+          "一半",
+          "读书"
+        ]
+      },
+      {
+        "t": "Công thành: 7 thành còn vây",
+        "s": "HSK Map → 🏹 Công thành: 觉得 · 非常 · 女儿 · 先生 · 星期天 · 一半 · 读书.",
         "go": "hskmap"
       },
       {
-        "t": "Kiểm tra từ gắn sao",
-        "s": "10 từ mới hiện trước, sau đó là từ ngẫu nhiên. Làm xong là tự đánh dấu.",
+        "t": "Tuần tra: ôn 20 thẻ",
+        "s": "HSK Map → 📜 Tuần tra, một lượt 20 thẻ.",
+        "go": "hskmap"
+      },
+      {
+        "t": "Kiểm tra 10 từ hôm qua",
+        "s": "10 từ hôm qua ra trước rồi đến từ ngẫu nhiên.",
         "go": "test",
         "words": [
           "衣服",
@@ -153,94 +219,6 @@
           "一半",
           "读书"
         ]
-      }
-    ],
-    "90": [
-      {
-        "t": "Ôn 6 từ buổi trước",
-        "s": "讲座 · 工程师 · 弹吉他 · 健身房 · 自己 · 周末 hiện trước trong Thẻ ghi nhớ, sau đó là các từ khác xáo ngẫu nhiên. Đọc to trước khi lật thẻ.",
-        "go": "cards",
-        "words": [
-          "讲座",
-          "工程师",
-          "弹",
-          "吉他",
-          "健身房",
-          "自己",
-          "周末"
-        ]
-      },
-      {
-        "t": "Học 10 từ mới (02/12)",
-        "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书. Xong bấm 💾 Lưu bài.",
-        "go": "neww"
-      },
-      {
-        "t": "Viết ra giấy 10 từ mới",
-        "s": "Chỉ 10 từ mới. Mỗi chữ 3 lần, che mẫu viết lại.",
-        "go": "paper",
-        "words": [
-          "衣服",
-          "觉得",
-          "怎么样",
-          "回",
-          "非常",
-          "女儿",
-          "先生",
-          "星期天",
-          "一半",
-          "读书"
-        ]
-      },
-      {
-        "t": "Phân biệt âm 2 lượt",
-        "s": "-an/-ang · q/ch (去 qù / 出 chū) · h/k (和 hé / 课 kè) · thanh 2 / thanh 3.",
-        "go": "sound",
-        "words": [
-          "衣服",
-          "觉得",
-          "怎么样",
-          "回",
-          "非常",
-          "女儿",
-          "先生",
-          "星期天",
-          "一半",
-          "读书"
-        ]
-      },
-      {
-        "t": "Kỹ năng Nói: 10 câu",
-        "s": "Ghi âm và nghe lại. Thêm 3 câu: 星期天我回家。· 你觉得这件衣服怎么样？· 我非常喜欢读书。",
-        "go": "skills",
-        "words": [
-          "衣服",
-          "觉得",
-          "怎么样",
-          "回",
-          "非常",
-          "女儿",
-          "先生",
-          "星期天",
-          "一半",
-          "读书"
-        ],
-        "skill": "speak"
-      },
-      {
-        "t": "Luyện nói HSKK phần 3",
-        "s": "Bài tự giới thiệu 90 giây, cố nói đủ 60 giây trở lên.",
-        "go": "hskk"
-      },
-      {
-        "t": "Công thành: phá 4 cửa 10 từ mới",
-        "s": "HSK Map → 🏹 Công thành.",
-        "go": "hskmap"
-      },
-      {
-        "t": "Tuần tra: ôn 20 thẻ",
-        "s": "HSK Map → 📜 Tuần tra, một lượt 20 thẻ thành đã chiếm.",
-        "go": "hskmap"
       },
       {
         "t": "Thi thử HSK 1",
@@ -249,7 +227,7 @@
       },
       {
         "t": "Hội thoại với Claude",
-        "s": "Nhắn Claude để luyện nói hoặc chấm bài viết tay.",
+        "s": "Trả lời câu hỏi của Claude bằng tiếng Trung, dùng 觉得 / 怎么样 / 非常. Gõ chữ Hán hoặc pinyin đều được.",
         "go": "none"
       }
     ]
