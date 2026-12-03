@@ -311,5 +311,4 @@ window.CH = {
 "非":["非 phi","非","Hai cánh trái ngược nhau → không phải; 非常 = vô cùng."],
 "女":["女 nữ","女","Người phụ nữ khoanh tay quỳ → nữ."],
 "先":["儿 nhân đi","⺧ + 儿","Chân (儿) bước lên trước → trước."],
-"盾":["目 mục","𠂆 + 十 + 目","Tấm khiên che trước mắt (目) → cái khiên; 越南盾 = đồng Việt Nam."]
-};
+"盾":["目 mục","𠂆 + 十 + 目","Tấm khiên che trước mắt (目) → cái khiên; 越南盾 = đồng Việt Nam."],"次":["欠 khiếm","冫 + 欠","Hai chấm (冫) như hai lần thở ra khi ngáp (欠) → lần lượt, thứ tự, số lần."],"新":["斤 cân","亲 + 斤","Cầm rìu (斤) chặt cây (木 trong 亲) làm đồ mới → mới."]};
