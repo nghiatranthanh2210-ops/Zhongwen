@@ -30,6 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam P
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
 #menu{display:none}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;inset:0 auto 0 0;width:270px;z-index:20;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.2)}.side.open{transform:none}#menu{display:inline-flex;align-items:center}}
+.cols:has(>.gram.hide){grid-template-columns:minmax(0,1fr)!important}.cols:has(>.gram.hide)>.main{margin:0 auto}
 .stage.plain{background:none;border:0;box-shadow:none;padding:0}.app.wide .cols{grid-template-columns:minmax(0,1fr)!important}.app.wide .cols>.main{max-width:1200px;margin:0 auto}
 .dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:6px}
 .dc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 10px 30px -24px rgba(20,60,40,.45);display:flex;flex-direction:column;gap:10px}
@@ -44,7 +45,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam P
 .gram h2{font-size:18px;margin:0 0 8px}.gs{font-size:28px;margin:0;line-height:1.3}
 .gt{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:14px}.gt td{border-top:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top}.gt td.hz{font-size:20px;white-space:nowrap}.gt td.py{color:var(--red);white-space:nowrap}
 .gp{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.gp b{color:var(--red)}.gp p{margin:4px 0 0;font-size:14.5px}
-@media(min-width:1180px){.cols{grid-template-columns:minmax(0,820px) minmax(300px,390px);gap:24px;justify-content:center}.cols>.main{margin:0}.gram{margin:0;position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}}
+@media(min-width:1430px){.cols{grid-template-columns:minmax(0,820px) minmax(300px,390px);gap:24px;justify-content:center}.cols>.main{margin:0}.gram{margin:0;position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}}
 header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 h1{font-size:clamp(24px,4vw,32px);line-height:1.05;margin:0}
 
@@ -718,7 +719,7 @@ function cpBind(){if(!CP)return;const{m:mm}=cpState();
     store.set(k,d.includes(j)?d.filter(x=>x!==j):[...d,j]);plan()});
   st.querySelectorAll('[data-cplost]').forEach(f=>{f.onclick=()=>cpGo('lost');f.onkeydown=e=>{if(e.key==='Enter')cpGo('lost')}});
   st.querySelectorAll('[data-cpj]').forEach(f=>{const it=CP.plans[mm][+f.dataset.cpj],g=it.go;f.onclick=()=>cpGo(g,it);f.onkeydown=e=>{if(e.key==='Enter')cpGo(g,it)}})}
-function plan(){if(!PL)return planSetup();gram(null);const today=dayN(),lg=dayLog(),left=LESS.length-LS.done.length,
+function plan(){if(!PL){PL={min:30,exam:null};store.set('plan',PL)}gram(null);const today=dayN(),lg=dayLog(),left=LESS.length-LS.done.length,
   dl=PL.exam!=null?Math.max(0,PL.exam-today):null,wk=dl?Math.ceil(left/Math.max(1,dl/7)):null,
   sk=['listen','speak','read','writeS'][today%4],cur=LESS.findIndex((_,i)=>i<BASEL&&!LS.done.includes(i)),nb=NEWB.findIndex((_,j)=>!LS.done.includes(BASEL+j));
   const items=[
@@ -738,11 +739,12 @@ function plan(){if(!PL)return planSetup();gram(null);const today=dayN(),lg=dayLo
   keyH=null;st.querySelectorAll('.floor[data-j]').forEach(b=>b.onclick=()=>items[+b.dataset.j].go());$('pe').onclick=planSetup;cpBind()}
 function planSetup(){gram(null);const p=PL||{min:30,exam:null},ex=p.exam!=null?new Date(p.exam*864e5).toISOString().slice(0,10):'';
   st.innerHTML=`<div class="q">Tạo lộ trình học</div><p class="lbl">Chọn thời gian học mỗi ngày và ngày thi dự kiến. App chia việc mỗi ngày và tự đánh dấu việc bạn đã làm.</p>
-  <div class="form"><label class="lbl" for="pm">Mỗi ngày học</label><select id="pm">${[15,30,45,60].map(m=>`<option value="${m}" ${m===p.min?'selected':''}>${m} phút</option>`).join('')}</select>
+  <div class="form"><span class="lbl">Mỗi ngày học</span><div class="bar" role="group" aria-label="Thời gian học">${[30,60,90].map(m=>`<button type="button" class="btn ${m===(+p.min>=90?90:+p.min>=60?60:30)?'pri':''}" data-pm="${m}" aria-pressed="${m===p.min}">${m} phút</button>`).join('')}</div>
   <label class="lbl" for="px">Ngày thi HSK 1 dự kiến (không bắt buộc)</label><input type="date" id="px" value="${ex}"></div>
-  <p class="small">15 phút: từ mới + 1 kỹ năng · 30 phút: thêm luyện nói HSKK · 45–60 phút: thêm bài ôn tập.</p>
+  <p class="small">30 phút: từ mới + 1 kỹ năng + luyện nói · 60–90 phút: thêm bài ôn tập.</p>
   <div class="bar" style="margin-top:10px"><button class="btn pri" id="ps">Lưu lộ trình</button>${PL?'<button class="btn" id="pc">Hủy</button>':''}</div>`;
-  keyH=null;$('ps').onclick=()=>{const v=$('px').value;PL={min:+$('pm').value,exam:v?Math.floor(Date.parse(v)/864e5):null};store.set('plan',PL);plan()};if($('pc'))$('pc').onclick=plan}
+  let pm=+p.min>=90?90:+p.min>=60?60:30;st.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{pm=+b.dataset.pm;st.querySelectorAll('[data-pm]').forEach(x=>{x.classList.toggle('pri',x===b);x.setAttribute('aria-pressed',x===b)})});
+  keyH=null;$('ps').onclick=()=>{const v=$('px').value;store.set('cp-min',String(pm));PL={min:pm,exam:v?Math.floor(Date.parse(v)/864e5):null};store.set('plan',PL);plan()};if($('pc'))$('pc').onclick=plan}
 
 /* ---------- LUYỆN NÓI HSKK SƠ CẤP ---------- */
 const QA=[["你叫什么名字？","nǐ jiào shénme míngzi?","Bạn tên là gì?","我叫陈清义。","wǒ jiào Chén Qīngyì.","我叫|名字"],
