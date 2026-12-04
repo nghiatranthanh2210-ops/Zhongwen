@@ -1,228 +1,261 @@
 {
-  "date": "2026-12-03",
-  "label": "Thứ Năm 03/12",
-  "title": "Ngày lẻ · sách HSK + hội thoại. 10 từ hôm qua đã chiếm hết, hôm nay ôn lại bằng Tuần tra.",
-  "plans": {
-    "30": [
-      {
-        "t": "Ôn 10 từ hôm qua",
-        "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书 hiện trước trong Thẻ ghi nhớ, sau đó là từ ngẫu nhiên. Đọc to trước khi lật thẻ.",
-        "go": "cards",
-        "words": [
-          "衣服",
-          "觉得",
-          "怎么样",
-          "回",
-          "非常",
-          "女儿",
-          "先生",
-          "星期天",
-          "一半",
-          "读书"
-        ]
-      },
-      {
-        "t": "Sách HSK 1: bài tiếp theo",
-        "s": "Học bài mới trong sách, nghe audio 2 lần, đọc theo hội thoại. Gửi Claude ảnh trang từ mới để thêm vào app.",
-        "go": "none"
-      },
-      {
-        "t": "Tuần tra: ôn 20 thẻ",
-        "s": "HSK Map → 📜 Tuần tra: mỗi thành ra 1 bài Nghe/Nói/Đọc/Viết. Sai là mất thành, phải công lại 4 cửa.",
-        "go": "hskmap"
-      },
-      {
-        "t": "Hội thoại với Claude",
-        "s": "Trả lời câu hỏi của Claude bằng tiếng Trung, dùng 觉得 / 怎么样 / 非常. Gõ chữ Hán hoặc pinyin đều được.",
-        "go": "none"
-      }
-    ],
-    "60": [
-      {
-        "t": "Ôn 10 từ hôm qua",
-        "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书 hiện trước trong Thẻ ghi nhớ, sau đó là từ ngẫu nhiên. Đọc to trước khi lật thẻ.",
-        "go": "cards",
-        "words": [
-          "衣服",
-          "觉得",
-          "怎么样",
-          "回",
-          "非常",
-          "女儿",
-          "先生",
-          "星期天",
-          "一半",
-          "读书"
-        ]
-      },
-      {
-        "t": "Sách HSK 1: bài tiếp theo",
-        "s": "Học bài mới trong sách, nghe audio 2 lần, đọc theo hội thoại. Gửi Claude ảnh trang từ mới để thêm vào app.",
-        "go": "none"
-      },
-      {
-        "t": "Nghe: 10 câu",
-        "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Từ hôm qua ra trước.",
-        "go": "skills",
-        "skill": "listen",
-        "words": [
-          "衣服",
-          "觉得",
-          "怎么样",
-          "回",
-          "非常",
-          "女儿",
-          "先生",
-          "星期天",
-          "一半",
-          "读书"
-        ]
-      },
-      {
-        "t": "Phân biệt âm 1 lượt",
-        "s": "-an/-ang · q/ch · h/k · thanh 2 / thanh 3.",
-        "go": "sound",
-        "words": [
-          "衣服",
-          "觉得",
-          "怎么样",
-          "回",
-          "非常",
-          "女儿",
-          "先生",
-          "星期天",
-          "一半",
-          "读书"
-        ]
-      },
-      {
-        "t": "Luyện nói HSKK phần 1",
-        "s": "Nghe rồi nhắc lại câu. Chú ý 在 đọc đủ zài, 去 đọc qù.",
-        "go": "hskk"
-      },
-      {
-        "t": "Tuần tra: ôn 20 thẻ",
-        "s": "HSK Map → 📜 Tuần tra: mỗi thành ra 1 bài Nghe/Nói/Đọc/Viết. Sai là mất thành, phải công lại 4 cửa.",
-        "go": "hskmap"
-      },
-      {
-        "t": "Hội thoại với Claude",
-        "s": "Trả lời câu hỏi của Claude bằng tiếng Trung, dùng 觉得 / 怎么样 / 非常. Gõ chữ Hán hoặc pinyin đều được.",
-        "go": "none"
-      }
-    ],
-    "90": [
-      {
-        "t": "Ôn 10 từ hôm qua",
-        "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书 hiện trước trong Thẻ ghi nhớ, sau đó là từ ngẫu nhiên. Đọc to trước khi lật thẻ.",
-        "go": "cards",
-        "words": [
-          "衣服",
-          "觉得",
-          "怎么样",
-          "回",
-          "非常",
-          "女儿",
-          "先生",
-          "星期天",
-          "一半",
-          "读书"
-        ]
-      },
-      {
-        "t": "Sách HSK 1: bài tiếp theo",
-        "s": "Học bài mới trong sách, nghe audio 2 lần, đọc theo hội thoại. Gửi Claude ảnh trang từ mới để thêm vào app.",
-        "go": "none"
-      },
-      {
-        "t": "Nghe: 10 câu",
-        "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Từ hôm qua ra trước.",
-        "go": "skills",
-        "skill": "listen",
-        "words": [
-          "衣服",
-          "觉得",
-          "怎么样",
-          "回",
-          "非常",
-          "女儿",
-          "先生",
-          "星期天",
-          "一半",
-          "读书"
-        ]
-      },
-      {
-        "t": "Phân biệt âm 1 lượt",
-        "s": "-an/-ang · q/ch · h/k · thanh 2 / thanh 3.",
-        "go": "sound",
-        "words": [
-          "衣服",
-          "觉得",
-          "怎么样",
-          "回",
-          "非常",
-          "女儿",
-          "先生",
-          "星期天",
-          "一半",
-          "读书"
-        ]
-      },
-      {
-        "t": "Luyện nói HSKK phần 1",
-        "s": "Nghe rồi nhắc lại câu. Chú ý 在 đọc đủ zài, 去 đọc qù.",
-        "go": "hskk"
-      },
-      {
-        "t": "Viết ra giấy 10 từ hôm qua",
-        "s": "衣服 觉得 怎么样 回 非常 女儿 先生 星期天 一半 读书. Mỗi chữ 3 lần, che mẫu viết lại.",
-        "go": "paper",
-        "words": [
-          "衣服",
-          "觉得",
-          "怎么样",
-          "回",
-          "非常",
-          "女儿",
-          "先生",
-          "星期天",
-          "一半",
-          "读书"
-        ]
-      },
-      {
-        "t": "Tuần tra: ôn 20 thẻ",
-        "s": "HSK Map → 📜 Tuần tra: mỗi thành ra 1 bài Nghe/Nói/Đọc/Viết. Sai là mất thành, phải công lại 4 cửa.",
-        "go": "hskmap"
-      },
-      {
-        "t": "Kiểm tra 10 từ hôm qua",
-        "s": "10 từ hôm qua ra trước rồi đến từ ngẫu nhiên.",
-        "go": "test",
-        "words": [
-          "衣服",
-          "觉得",
-          "怎么样",
-          "回",
-          "非常",
-          "女儿",
-          "先生",
-          "星期天",
-          "一半",
-          "读书"
-        ]
-      },
-      {
-        "t": "Thi thử HSK 1",
-        "s": "20 câu, 15 phút. Ghi lại câu sai để báo Claude.",
-        "go": "exam"
-      },
-      {
-        "t": "Hội thoại với Claude",
-        "s": "Trả lời câu hỏi của Claude bằng tiếng Trung, dùng 觉得 / 怎么样 / 非常. Gõ chữ Hán hoặc pinyin đều được.",
-        "go": "none"
-      }
+ "date": "2026-12-04",
+ "label": "Thứ Sáu 04/12",
+ "title": "Ngày chẵn · từ vựng. 10 từ mới chủ đề điện thoại & thời tiết, kèm ngữ pháp 能 · 喂 · 在…呢.",
+ "plans": {
+  "30": [
+   {
+    "t": "Học 10 từ mới",
+    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 · bài 04/12 trong Học từ mới: nghe, đọc to, xem câu ví dụ và câu chuyện bộ thủ.",
+    "go": "learn",
+    "words": [
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
     ]
-  }
+   },
+   {
+    "t": "Ngữ pháp mới: 能 · 喂 · 在…呢",
+    "s": "Tab Ngữ pháp → HSK 1: đọc 3 điểm 能 (có thể), 喂 (a lô), (正)在…呢 (đang làm). Học xong bấm ✓ Đã học để bài luyện dùng tới.",
+    "go": "grammar"
+   },
+   {
+    "t": "Ôn từ hôm qua",
+    "s": "次 好看 新 儿 法国 电视 张 (bài 4 + từ hội thoại) trong Thẻ ghi nhớ.",
+    "go": "cards",
+    "words": [
+     "次",
+     "好看",
+     "新",
+     "儿",
+     "法国",
+     "电视",
+     "张"
+    ]
+   },
+   {
+    "t": "Công thành 10 từ mới",
+    "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe/Đọc/Nói/Viết cho từng từ mới. Từ đã chiếm từ trước sẽ không bị vây lại.",
+    "go": "hskmap"
+   }
+  ],
+  "60": [
+   {
+    "t": "Học 10 từ mới",
+    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 · bài 04/12 trong Học từ mới: nghe, đọc to, xem câu ví dụ và câu chuyện bộ thủ.",
+    "go": "learn",
+    "words": [
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
+    ]
+   },
+   {
+    "t": "Ngữ pháp mới: 能 · 喂 · 在…呢",
+    "s": "Tab Ngữ pháp → HSK 1: đọc 3 điểm 能 (có thể), 喂 (a lô), (正)在…呢 (đang làm). Học xong bấm ✓ Đã học để bài luyện dùng tới.",
+    "go": "grammar"
+   },
+   {
+    "t": "Thẻ 10 từ mới",
+    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 hiện trước trong Thẻ ghi nhớ. Đọc to trước khi lật.",
+    "go": "cards",
+    "words": [
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
+    ]
+   },
+   {
+    "t": "Ôn từ hôm qua",
+    "s": "次 好看 新 儿 法国 电视 张 (bài 4 + từ hội thoại) trong Thẻ ghi nhớ.",
+    "go": "cards",
+    "words": [
+     "次",
+     "好看",
+     "新",
+     "儿",
+     "法国",
+     "电视",
+     "张"
+    ]
+   },
+   {
+    "t": "Nghe: 10 câu",
+    "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Từ mới hôm nay ra trước.",
+    "go": "skills",
+    "skill": "listen",
+    "words": [
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
+    ]
+   },
+   {
+    "t": "Phân biệt âm: Biến điệu 一/不 + Vần -n/-ng",
+    "s": "Phân biệt âm → bài 4 và bài 6 (mỗi bài 1 lượt). Chú ý 冷 lěng, 能 néng, 天 tiān.",
+    "go": "sound"
+   },
+   {
+    "t": "Công thành 10 từ mới",
+    "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe/Đọc/Nói/Viết cho từng từ mới. Từ đã chiếm từ trước sẽ không bị vây lại.",
+    "go": "hskmap"
+   }
+  ],
+  "90": [
+   {
+    "t": "Học 10 từ mới",
+    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 · bài 04/12 trong Học từ mới: nghe, đọc to, xem câu ví dụ và câu chuyện bộ thủ.",
+    "go": "learn",
+    "words": [
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
+    ]
+   },
+   {
+    "t": "Ngữ pháp mới: 能 · 喂 · 在…呢",
+    "s": "Tab Ngữ pháp → HSK 1: đọc 3 điểm 能 (có thể), 喂 (a lô), (正)在…呢 (đang làm). Học xong bấm ✓ Đã học để bài luyện dùng tới.",
+    "go": "grammar"
+   },
+   {
+    "t": "Thẻ 10 từ mới",
+    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 hiện trước trong Thẻ ghi nhớ. Đọc to trước khi lật.",
+    "go": "cards",
+    "words": [
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
+    ]
+   },
+   {
+    "t": "Ôn từ hôm qua",
+    "s": "次 好看 新 儿 法国 电视 张 (bài 4 + từ hội thoại) trong Thẻ ghi nhớ.",
+    "go": "cards",
+    "words": [
+     "次",
+     "好看",
+     "新",
+     "儿",
+     "法国",
+     "电视",
+     "张"
+    ]
+   },
+   {
+    "t": "Nghe: 10 câu",
+    "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Từ mới hôm nay ra trước.",
+    "go": "skills",
+    "skill": "listen",
+    "words": [
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
+    ]
+   },
+   {
+    "t": "Đọc: 10 câu",
+    "s": "Đọc câu chữ Hán chọn nghĩa. Có câu mới với 能 / 在…呢 / 天气.",
+    "go": "skills",
+    "skill": "read",
+    "words": [
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
+    ]
+   },
+   {
+    "t": "Phân biệt âm: Biến điệu 一/不 + Vần -n/-ng",
+    "s": "Phân biệt âm → bài 4 và bài 6 (mỗi bài 1 lượt). Chú ý 冷 lěng, 能 néng, 天 tiān.",
+    "go": "sound"
+   },
+   {
+    "t": "Viết ra giấy 10 từ mới",
+    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại từ trí nhớ. Khó: 喂 · 能 · 热 · 医.",
+    "go": "paper",
+    "words": [
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
+    ]
+   },
+   {
+    "t": "Luyện nói HSKK phần 1",
+    "s": "Nghe rồi nhắc lại câu. Chú ý 冷 lěng (-eng), 热 rè (r rung dây thanh).",
+    "go": "hskk"
+   },
+   {
+    "t": "Công thành 10 từ mới",
+    "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe/Đọc/Nói/Viết cho từng từ mới. Từ đã chiếm từ trước sẽ không bị vây lại.",
+    "go": "hskmap"
+   },
+   {
+    "t": "Tuần tra: ôn 20 thẻ",
+    "s": "HSK Map → 📜 Tuần tra. Sai là mất thành, thành ★ phải công lại.",
+    "go": "hskmap"
+   }
+  ]
+ }
 }
