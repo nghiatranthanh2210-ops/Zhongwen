@@ -31,7 +31,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam P
 #menu{display:none}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;inset:0 auto 0 0;width:270px;z-index:20;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.2)}.side.open{transform:none}#menu{display:inline-flex;align-items:center}}
 .cols:has(>.gram.hide){grid-template-columns:minmax(0,1fr)!important}.cols:has(>.gram.hide)>.main{margin:0 auto}
-.rdbox{margin-top:12px;max-width:520px;text-align:left;font-size:14px;line-height:1.45;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px}.rdl{margin:4px 0}.rdc{font-family:"Noto Serif SC",serif;font-size:20px;color:var(--ink)}.rdb{color:var(--acc2);font-weight:600}.rds{font-size:13px}
+.rdbox{margin:14px auto 0;max-width:640px;text-align:left;background:var(--bg);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.45;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px}.rdl{margin:4px 0}.rdc{font-family:"Noto Serif SC",serif;font-size:20px;color:var(--ink)}.rdb{color:var(--acc2);font-weight:600}.rds{font-size:13px}
 .stage.plain{background:none;border:0;box-shadow:none;padding:0}.app.wide .cols{grid-template-columns:minmax(0,1fr)!important}.app.wide .cols>.main{max-width:1200px;margin:0 auto}
 .dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:6px}
 .dc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 10px 30px -24px rgba(20,60,40,.45);display:flex;flex-direction:column;gap:10px}
@@ -366,11 +366,11 @@ function cards(re){const w=words();if(!w.length)return empty();if(re||!C.list.le
 function cardsPrio(hs){const all=words(),set=new Set(hs),pr=shuf(ALL.filter(x=>set.has(x.h))),rest=shuf(all.filter(x=>!set.has(x.h)));C={list:[...pr,...rest],i:0,front:C.front||'h',src:all,np:pr.length};drawCard()}
 function drawCard(){const w=C.list[C.i],fh=C.front==='h';if(C.np?C.i>=C.np-1:C.i>=Math.min(19,C.list.length-1))mark('cards');
   const RD=[...w.h].map(c=>{const d=(window.CH||{})[c];return d?`<div class="rdl"><b class="rdc">${esc(c)}</b> <span class="rdb">bộ ${esc(d[0])}</span> · ${esc(d[1])}<br><span class="rds">${esc(d[2])}</span></div>`:''}).join(''),RB=RD?`<div class="rdbox">${RD}</div>`:'';
-  const A=`<div class="hz">${esc(w.h)}</div>`,B=`<div class="py">${esc(w.p)}</div><div class="vi">${esc(w.v)}</div>${RB}`;
+  const A=`<div class="hz">${esc(w.h)}</div>`,B=`<div class="py">${esc(w.p)}</div><div class="vi">${esc(w.v)}</div>`;
   st.innerHTML=`<div class="meta"><span>${C.np&&C.i<C.np?`Ôn trước ${C.i+1}/${C.np} · `:''}${C.i+1} / ${C.list.length}</span><span>Space: lật · ← →: chuyển</span></div>
-  <div class="flip" id="fc"><div class="in"><div class="face"><button class="star ${stars.has(w.id)?'on':''}" id="stb" aria-label="Gắn sao">${stars.has(w.id)?'★':'☆'}</button>${fh?A:`<div class="vi">${esc(w.v)}</div>`}</div><div class="face b">${fh?B:A+`<div class="py">${esc(w.p)}</div>`+RB}</div></div></div>
+  <div class="flip" id="fc"><div class="in"><div class="face"><button class="star ${stars.has(w.id)?'on':''}" id="stb" aria-label="Gắn sao">${stars.has(w.id)?'★':'☆'}</button>${fh?A:`<div class="vi">${esc(w.v)}</div>`}</div><div class="face b">${fh?B:A+`<div class="py">${esc(w.p)}</div>`}</div></div></div>${RB?`<div id="rdx" hidden>${RB}</div>`:''}
   <div class="bar" style="justify-content:center;margin-top:14px"><button class="btn" id="pv">← Trước</button><button class="btn" id="sy">🔊 Nghe</button><button class="btn" id="sh">Trộn thẻ</button><button class="btn" id="fr">Mặt trước: ${fh?'Hán tự':'Nghĩa'}</button><button class="btn pri" id="nx">Sau →</button></div>`;
-  const flip=()=>{$('fc').classList.toggle('back');const bk=$('fc').classList.contains('back');if(bk)say(w.h);pron(w,bk)};pron(w,false);
+  const flip=()=>{$('fc').classList.toggle('back');const bk=$('fc').classList.contains('back');if($('rdx'))$('rdx').hidden=!bk;if(bk)say(w.h);pron(w,bk)};pron(w,false);
   $('fc').onclick=e=>{if(e.target.id!=='stb')flip()};
   $('stb').onclick=()=>{stars.has(w.id)?stars.delete(w.id):stars.add(w.id);store.set('stars',[...stars]);drawCard()};
   const mv=d=>{C.i=(C.i+d+C.list.length)%C.list.length;drawCard()};
