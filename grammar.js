@@ -1,7 +1,7 @@
 // Grammar points HSK 1–6 (HSK 2.0 syllabus, condensed). Fields: id, lv, t = structure, d = note (vi), e = "zh|pinyin|vi", r = regex used to spot the point in practice sentences.
 // GRAM_DONE: points the learner has met in the book / sessions (Claude updates it after each lesson). The app adds manual ticks on top.
 window.GRAM_DONE = ['1-01','1-02','1-03','1-04','1-05','1-06','1-07','1-08','1-09','1-10','1-11','1-12','1-13','1-14','1-15','1-16','1-17','1-18','1-19','1-20','1-21','1-22','1-24','1-25','1-26','1-27','1-29','1-31','1-32','1-33','1-34','1-35',
-  '2-10','2-15','2-18','2-24','2-25','2-27','3-15'];
+  '2-10','2-15','2-20','2-18','2-24','2-25','2-27','3-15'];
 window.GRAM = [
 // ---------- HSK 1 ----------
 {id:'1-01',lv:1,t:'A 是 B',d:'"A là B", nối hai danh từ. Phủ định: A 不是 B. Không dùng 是 trước tính từ (她很忙, không nói 她是忙).',e:'她是我的汉语老师。|tā shì wǒ de Hànyǔ lǎoshī.|Cô ấy là cô giáo dạy tiếng Trung của tôi.',r:'是'},
@@ -59,7 +59,7 @@ window.GRAM = [
 {id:'2-17',lv:2,t:'还 (vẫn, còn, thêm)',d:'还没 = vẫn chưa; 还要 = còn muốn nữa; 还 + adj = cũng tạm.',e:'他还没来。|tā hái méi lái.|Anh ấy vẫn chưa đến.',r:'还(?!是)'},
 {id:'2-18',lv:2,t:'就 (sớm, ngay)',d:'Việc xảy ra sớm/nhanh hơn dự kiến: 十点就睡觉了 = 10 giờ đã ngủ rồi.',e:'他六点就起床了。|tā liù diǎn jiù qǐchuáng le.|Anh ấy 6 giờ đã dậy rồi.',r:'就'},
 {id:'2-19',lv:2,t:'再 + động từ',d:'"Lại, nữa" cho việc CHƯA làm: 再说一遍; 明天再来.',e:'请再说一遍。|qǐng zài shuō yí biàn.|Xin nói lại một lần.',r:'再'},
-{id:'2-20',lv:2,t:'给 + người + động từ',d:'Làm gì cho ai: 给妈妈打电话.',e:'我给你打电话。|wǒ gěi nǐ dǎ diànhuà.|Tôi gọi điện cho bạn.',r:'给.+(打|买|写|做|说)'},
+{id:'2-20',lv:2,t:'Chủ ngữ + 给 + người + động từ (+ tân ngữ)',d:'给 = "cho": chỉ người nhận việc, đứng TRƯỚC động từ (khác tiếng Việt). Bắt buộc với động từ đã có tân ngữ như 打电话 (打 + 电话): ✗ 我打电话朋友 → ✓ 我给朋友打电话. Cùng khung: 给妈妈写信, 给我买咖啡. Văn nói có người nói 打电话给朋友, nhưng thi HSK dùng 给 + người + 打电话.',e:'我常常给朋友打电话。|wǒ chángcháng gěi péngyou dǎ diànhuà.|Tôi hay gọi điện cho bạn.',r:'给.+(打|买|写|做|说)'},
 {id:'2-21',lv:2,t:'A 离 B + 远/近',d:'Khoảng cách: 公司离我家很远.',e:'学校离这儿很近。|xuéxiào lí zhèr hěn jìn.|Trường cách đây rất gần.',r:'离'},
 {id:'2-22',lv:2,t:'从……到……',d:'"Từ … đến …" (nơi chốn, thời gian).',e:'我从八点到五点工作。|wǒ cóng bā diǎn dào wǔ diǎn gōngzuò.|Tôi làm từ 8 giờ đến 5 giờ.',r:'从.+到'},
 {id:'2-23',lv:2,t:'对 + người/việc',d:'"Đối với": 对我很好; 对……感兴趣 (HSK3).',e:'老师对我们很好。|lǎoshī duì wǒmen hěn hǎo.|Thầy cô rất tốt với chúng tôi.',r:'对(?!不起|面)'},
