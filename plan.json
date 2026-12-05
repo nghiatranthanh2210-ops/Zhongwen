@@ -1,7 +1,7 @@
 {
  "date": "2026-12-05",
  "label": "Thứ Bảy 05/12",
- "title": "Ngày lẻ · sách + hội thoại. Học lại từ và ngữ pháp hôm qua trước, rồi sang bài 5.",
+ "title": "Ngày lẻ · hội thoại (không có sách). Học lại từ và ngữ pháp hôm qua, luyện nói thay cho bài sách.",
  "plans": {
   "30": [
    {
@@ -27,8 +27,22 @@
     "go": "grammar"
    },
    {
-    "t": "Sách HSK 1: bài 5",
-    "s": "Học bài mới trong sách, nghe audio 2 lần, đọc theo hội thoại. Gửi Claude ảnh trang từ mới và bài tập để chấm và thêm vào app."
+    "t": "Ôn bài 4 không cần sách: Nói 10 câu",
+    "s": "Thay cho sách (đang ở quê). Nghe Nói Đọc Viết → Nói: nghe câu rồi nói lại, có câu bài 4 (她是我的汉语老师…) và từ hôm qua. Sách bài 5 dời sang ngày lẻ tới.",
+    "go": "skills",
+    "skill": "speak",
+    "words": [
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
+    ]
    },
    {
     "t": "Hội thoại với Claude",
@@ -59,8 +73,22 @@
     "go": "grammar"
    },
    {
-    "t": "Sách HSK 1: bài 5",
-    "s": "Học bài mới trong sách, nghe audio 2 lần, đọc theo hội thoại. Gửi Claude ảnh trang từ mới và bài tập để chấm và thêm vào app."
+    "t": "Ôn bài 4 không cần sách: Nói 10 câu",
+    "s": "Thay cho sách (đang ở quê). Nghe Nói Đọc Viết → Nói: nghe câu rồi nói lại, có câu bài 4 (她是我的汉语老师…) và từ hôm qua. Sách bài 5 dời sang ngày lẻ tới.",
+    "go": "skills",
+    "skill": "speak",
+    "words": [
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
+    ]
    },
    {
     "t": "Hội thoại với Claude",
@@ -119,8 +147,22 @@
     "go": "grammar"
    },
    {
-    "t": "Sách HSK 1: bài 5",
-    "s": "Học bài mới trong sách, nghe audio 2 lần, đọc theo hội thoại. Gửi Claude ảnh trang từ mới và bài tập để chấm và thêm vào app."
+    "t": "Ôn bài 4 không cần sách: Nói 10 câu",
+    "s": "Thay cho sách (đang ở quê). Nghe Nói Đọc Viết → Nói: nghe câu rồi nói lại, có câu bài 4 (她是我的汉语老师…) và từ hôm qua. Sách bài 5 dời sang ngày lẻ tới.",
+    "go": "skills",
+    "skill": "speak",
+    "words": [
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
+    ]
    },
    {
     "t": "Hội thoại với Claude",
