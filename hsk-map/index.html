@@ -219,7 +219,11 @@ try {
   known = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
   if (!localStorage.getItem(SEEDED)) { SEED.forEach(s => known.add(s)); localStorage.setItem(SEEDED, '1'); save(); }
 } catch (e) { SEED.forEach(s => known.add(s)); }
-function save() { try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch (e) {} saveInfo(); }
+// Pinyin + meaning of every city on the map (conquered, in siege or lost) so Zhongwen adds the missing ones as words to learn.
+function saveInfo() { try { if (!WORDS.length) return; const m = new Map(WORDS.map(w => [w[0], w])), o = {};
+  for (const h of new Set([...known, ...Object.keys(learning), ...lost])) { const w = m.get(h); if (w) o[h] = [w[1].replace(/ /g, ''), (window.VI && VI[h]) || w[2].split(';')[0]]; }
+  localStorage.setItem('hskmap.info.v1', JSON.stringify(o)); } catch (e) {} }   // WORDS/learning not ready yet → next save fills it
 
 let view = 'map', level = 1, filter = 'all', quick = false, limit = 600, cur = null;
 const $ = id => document.getElementById(id);
@@ -695,7 +699,7 @@ function seedConquest() { const got = [];
 let learning = {}; try { learning = JSON.parse(localStorage.getItem(LEARN_KEY) || '{}') || {}; } catch (e) {}
 let lost = new Set(); try { lost = new Set(JSON.parse(localStorage.getItem('hskmap.lost.v1') || '[]')); } catch (e) {}   // ★ cities lost on patrol (Zhongwen stars + reviews them first)
 const saveLost = () => { try { localStorage.setItem('hskmap.lost.v1', JSON.stringify([...lost])); } catch (e) {} };
-const saveLearn = () => { try { localStorage.setItem(LEARN_KEY, JSON.stringify(learning)); } catch (e) {} };
+const saveLearn = () => { try { localStorage.setItem(LEARN_KEY, JSON.stringify(learning)); } catch (e) {} saveInfo(); };
 function seedLearning() {
   for (const [tag, ws] of LEARN_SEEDS) { let done = false; try { done = !!localStorage.getItem('hskmap.learnseed.' + tag); } catch (e) {}
     if (done) continue; ws.forEach(h => { if (!known.has(h) && !learning[h]) learning[h] = {}; }); saveLearn(); try { localStorage.setItem('hskmap.learnseed.' + tag, '1'); } catch (e) {} }
@@ -902,7 +906,7 @@ $('file').onchange = async e => { if (e.target.files[0]) restore(await e.target.
 fetch('words.json').then(r => r.json()).then(d => {
   WORDS = d; WORDS.forEach(w => w.push(strip(w[1])));
   WORDS.sort((a,b) => a[3]-b[3] || a[4].localeCompare(b[4]) || a[1].localeCompare(b[1]));
-  seedLearning(); seedConquest(); buildIslands(); $('load').hidden = true; render();
+  seedLearning(); seedConquest(); saveInfo(); buildIslands(); $('load').hidden = true; render();
 }).catch(() => { $('load').textContent = 'Không tải được danh sách từ.'; });
 }
 </script>
