@@ -1,12 +1,32 @@
 {
- "date": "2026-12-05",
- "label": "Thứ Bảy 05/12",
- "title": "Ngày lẻ · hội thoại (không có sách). Học lại từ và ngữ pháp hôm qua, luyện nói thay cho bài sách.",
+ "date": "2026-12-06",
+ "label": "Chủ Nhật 06/12",
+ "title": "Ngày chẵn · từ vựng. 10 từ mới chủ đề Gia đình + ôn từ 04/12, ngữ pháp 有 · 几 · 口.",
  "plans": {
   "30": [
    {
-    "t": "Học lại 10 từ hôm qua",
-    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 hiện trước trong Thẻ ghi nhớ. Hôm qua mệt làm chưa tốt → đọc to từng từ, nói 1 câu với từ đó rồi mới lật.",
+    "t": "Học 10 từ mới: Gia đình",
+    "s": "爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 孩子 家人 口 男. Mở bài \"06/12 · Gia đình\", đọc to từng từ + câu mẫu, Lưu bài. Chú ý: âm thứ hai đọc nhẹ (bàba, gēge, jiějie).",
+    "go": "neww"
+   },
+   {
+    "t": "Ngữ pháp: 有 · 几 · 口/个 + bài Nghe Nói Đọc Viết",
+    "s": "Khung chính: 你家有几口人？→ 我家有四口人。口 chỉ đếm người trong nhà; người khác dùng 个 (我有一个哥哥). Trả lời ĐỦ CÂU. Đạt 80% là xong.",
+    "go": "gramdrill",
+    "gram": [
+     "1-12",
+     "1-07",
+     "1-19"
+    ]
+   },
+   {
+    "t": "Ôn ngữ pháp từ đầu",
+    "s": "",
+    "go": "gramcycle"
+   },
+   {
+    "t": "Ôn 10 từ 04/12",
+    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 hiện trước trong Thẻ ghi nhớ. Nói 1 câu với mỗi từ rồi mới lật.",
     "go": "cards",
     "words": [
      "喂",
@@ -22,47 +42,47 @@
     ]
    },
    {
-    "t": "Ôn ngữ pháp: 能 · 喂 · 在…呢 + bài Nghe Nói Đọc Viết",
-    "s": "Làm 12 câu theo 3 điểm: nghe, đọc, nói, điền chỗ trống, sắp xếp câu, dịch. Mỗi câu có nhắc lại cấu trúc. Đạt 80% thì bấm ✓ Đã học trong tab Ngữ pháp.",
-    "go": "gramdrill",
-    "gram": [
-     "1-23",
-     "1-30",
-     "1-28"
-    ]
-   },
-   {
-    "t": "Ôn ngữ pháp từ đầu",
-    "s": "",
-    "go": "gramcycle"
-   },
-   {
-    "t": "Ôn bài 4 không cần sách: Nói 10 câu",
-    "s": "Thay cho sách (đang ở quê). Nghe Nói Đọc Viết → Nói: nghe câu rồi nói lại, có câu bài 4 (她是我的汉语老师…) và từ hôm qua. Sách bài 5 dời sang ngày lẻ tới.",
-    "go": "skills",
-    "skill": "speak",
+    "t": "Viết ra giấy 10 từ mới",
+    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chữ mới: 爸 妈 哥 姐 弟 妹 孩 口 男. Dễ sai: 弟 (thứ tự nét), 哥 (hai 可 chồng lên).",
+    "go": "paper",
     "words": [
-     "喂",
-     "打电话",
-     "能",
-     "天气",
-     "下雨",
-     "冷",
-     "热",
-     "儿子",
-     "医生",
-     "苹果"
+     "爸爸",
+     "妈妈",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "家人",
+     "口",
+     "男"
     ]
-   },
-   {
-    "t": "Hội thoại với Claude",
-    "s": "Trả lời 6 câu Claude gửi trong chat (bài 2 trang 36 + 能 / 在…呢 / 天气). Nhớ trả lời ĐỦ CÂU, không trả lời cụt."
    }
   ],
   "60": [
    {
-    "t": "Học lại 10 từ hôm qua",
-    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 hiện trước trong Thẻ ghi nhớ. Hôm qua mệt làm chưa tốt → đọc to từng từ, nói 1 câu với từ đó rồi mới lật.",
+    "t": "Học 10 từ mới: Gia đình",
+    "s": "爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 孩子 家人 口 男. Mở bài \"06/12 · Gia đình\", đọc to từng từ + câu mẫu, Lưu bài. Chú ý: âm thứ hai đọc nhẹ (bàba, gēge, jiějie).",
+    "go": "neww"
+   },
+   {
+    "t": "Ngữ pháp: 有 · 几 · 口/个 + bài Nghe Nói Đọc Viết",
+    "s": "Khung chính: 你家有几口人？→ 我家有四口人。口 chỉ đếm người trong nhà; người khác dùng 个 (我有一个哥哥). Trả lời ĐỦ CÂU. Đạt 80% là xong.",
+    "go": "gramdrill",
+    "gram": [
+     "1-12",
+     "1-07",
+     "1-19"
+    ]
+   },
+   {
+    "t": "Ôn ngữ pháp từ đầu",
+    "s": "",
+    "go": "gramcycle"
+   },
+   {
+    "t": "Ôn 10 từ 04/12",
+    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 hiện trước trong Thẻ ghi nhớ. Nói 1 câu với mỗi từ rồi mới lật.",
     "go": "cards",
     "words": [
      "喂",
@@ -78,53 +98,43 @@
     ]
    },
    {
-    "t": "Ôn ngữ pháp: 能 · 喂 · 在…呢 + bài Nghe Nói Đọc Viết",
-    "s": "Làm 12 câu theo 3 điểm: nghe, đọc, nói, điền chỗ trống, sắp xếp câu, dịch. Mỗi câu có nhắc lại cấu trúc. Đạt 80% thì bấm ✓ Đã học trong tab Ngữ pháp.",
-    "go": "gramdrill",
-    "gram": [
-     "1-23",
-     "1-30",
-     "1-28"
-    ]
-   },
-   {
-    "t": "Ôn ngữ pháp từ đầu",
-    "s": "",
-    "go": "gramcycle"
-   },
-   {
-    "t": "Ôn bài 4 không cần sách: Nói 10 câu",
-    "s": "Thay cho sách (đang ở quê). Nghe Nói Đọc Viết → Nói: nghe câu rồi nói lại, có câu bài 4 (她是我的汉语老师…) và từ hôm qua. Sách bài 5 dời sang ngày lẻ tới.",
-    "go": "skills",
-    "skill": "speak",
+    "t": "Viết ra giấy 10 từ mới",
+    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chữ mới: 爸 妈 哥 姐 弟 妹 孩 口 男. Dễ sai: 弟 (thứ tự nét), 哥 (hai 可 chồng lên).",
+    "go": "paper",
     "words": [
-     "喂",
-     "打电话",
-     "能",
-     "天气",
-     "下雨",
-     "冷",
-     "热",
-     "儿子",
-     "医生",
-     "苹果"
+     "爸爸",
+     "妈妈",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "家人",
+     "口",
+     "男"
     ]
    },
    {
-    "t": "Hội thoại với Claude",
-    "s": "Trả lời 6 câu Claude gửi trong chat (bài 2 trang 36 + 能 / 在…呢 / 天气). Nhớ trả lời ĐỦ CÂU, không trả lời cụt."
-   },
-   {
-    "t": "Công thành 10 từ hôm qua",
-    "s": "HSK Map → 🏹 Công thành: phá 4 cửa. Trả lời xong sẽ hiện chữ + pinyin + nghĩa để nhớ.",
+    "t": "Công thành 10 từ mới",
+    "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe/Đọc/Nói/Viết.",
     "go": "hskmap"
    },
    {
-    "t": "Nghe: 10 câu",
-    "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Từ hôm qua ra trước.",
+    "t": "Nói: giới thiệu gia đình",
+    "s": "Nghe Nói Đọc Viết → Nói. Rồi tự nói 4 câu: 我家有…口人。我有…，没有…。我爸爸/妈妈是…。我常常给家人打电话。",
     "go": "skills",
-    "skill": "listen",
+    "skill": "speak",
     "words": [
+     "爸爸",
+     "妈妈",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "家人",
+     "口",
+     "男",
      "喂",
      "打电话",
      "能",
@@ -138,15 +148,58 @@
     ]
    },
    {
-    "t": "Phân biệt âm: Vần -n / -ng",
-    "s": "Phân biệt âm → bài 6, 1 lượt. Chú ý 冷 lěng, 能 néng, 天 tiān.",
-    "go": "sound"
+    "t": "Nghe: 10 câu",
+    "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Từ mới ra trước, rồi từ 04/12.",
+    "go": "skills",
+    "skill": "listen",
+    "words": [
+     "爸爸",
+     "妈妈",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "家人",
+     "口",
+     "男",
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
+    ]
    }
   ],
   "90": [
    {
-    "t": "Học lại 10 từ hôm qua",
-    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 hiện trước trong Thẻ ghi nhớ. Hôm qua mệt làm chưa tốt → đọc to từng từ, nói 1 câu với từ đó rồi mới lật.",
+    "t": "Học 10 từ mới: Gia đình",
+    "s": "爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 孩子 家人 口 男. Mở bài \"06/12 · Gia đình\", đọc to từng từ + câu mẫu, Lưu bài. Chú ý: âm thứ hai đọc nhẹ (bàba, gēge, jiějie).",
+    "go": "neww"
+   },
+   {
+    "t": "Ngữ pháp: 有 · 几 · 口/个 + bài Nghe Nói Đọc Viết",
+    "s": "Khung chính: 你家有几口人？→ 我家有四口人。口 chỉ đếm người trong nhà; người khác dùng 个 (我有一个哥哥). Trả lời ĐỦ CÂU. Đạt 80% là xong.",
+    "go": "gramdrill",
+    "gram": [
+     "1-12",
+     "1-07",
+     "1-19"
+    ]
+   },
+   {
+    "t": "Ôn ngữ pháp từ đầu",
+    "s": "",
+    "go": "gramcycle"
+   },
+   {
+    "t": "Ôn 10 từ 04/12",
+    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 hiện trước trong Thẻ ghi nhớ. Nói 1 câu với mỗi từ rồi mới lật.",
     "go": "cards",
     "words": [
      "喂",
@@ -162,53 +215,71 @@
     ]
    },
    {
-    "t": "Ôn ngữ pháp: 能 · 喂 · 在…呢 + bài Nghe Nói Đọc Viết",
-    "s": "Làm 12 câu theo 3 điểm: nghe, đọc, nói, điền chỗ trống, sắp xếp câu, dịch. Mỗi câu có nhắc lại cấu trúc. Đạt 80% thì bấm ✓ Đã học trong tab Ngữ pháp.",
-    "go": "gramdrill",
-    "gram": [
-     "1-23",
-     "1-30",
-     "1-28"
-    ]
-   },
-   {
-    "t": "Ôn ngữ pháp từ đầu",
-    "s": "",
-    "go": "gramcycle"
-   },
-   {
-    "t": "Ôn bài 4 không cần sách: Nói 10 câu",
-    "s": "Thay cho sách (đang ở quê). Nghe Nói Đọc Viết → Nói: nghe câu rồi nói lại, có câu bài 4 (她是我的汉语老师…) và từ hôm qua. Sách bài 5 dời sang ngày lẻ tới.",
-    "go": "skills",
-    "skill": "speak",
+    "t": "Viết ra giấy 10 từ mới",
+    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chữ mới: 爸 妈 哥 姐 弟 妹 孩 口 男. Dễ sai: 弟 (thứ tự nét), 哥 (hai 可 chồng lên).",
+    "go": "paper",
     "words": [
-     "喂",
-     "打电话",
-     "能",
-     "天气",
-     "下雨",
-     "冷",
-     "热",
-     "儿子",
-     "医生",
-     "苹果"
+     "爸爸",
+     "妈妈",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "家人",
+     "口",
+     "男"
     ]
    },
    {
-    "t": "Hội thoại với Claude",
-    "s": "Trả lời 6 câu Claude gửi trong chat (bài 2 trang 36 + 能 / 在…呢 / 天气). Nhớ trả lời ĐỦ CÂU, không trả lời cụt."
-   },
-   {
-    "t": "Công thành 10 từ hôm qua",
-    "s": "HSK Map → 🏹 Công thành: phá 4 cửa. Trả lời xong sẽ hiện chữ + pinyin + nghĩa để nhớ.",
+    "t": "Công thành 10 từ mới",
+    "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe/Đọc/Nói/Viết.",
     "go": "hskmap"
    },
    {
+    "t": "Nói: giới thiệu gia đình",
+    "s": "Nghe Nói Đọc Viết → Nói. Rồi tự nói 4 câu: 我家有…口人。我有…，没有…。我爸爸/妈妈是…。我常常给家人打电话。",
+    "go": "skills",
+    "skill": "speak",
+    "words": [
+     "爸爸",
+     "妈妈",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "家人",
+     "口",
+     "男",
+     "喂",
+     "打电话",
+     "能",
+     "天气",
+     "下雨",
+     "冷",
+     "热",
+     "儿子",
+     "医生",
+     "苹果"
+    ]
+   },
+   {
     "t": "Nghe: 10 câu",
-    "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Từ hôm qua ra trước.",
+    "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Từ mới ra trước, rồi từ 04/12.",
     "go": "skills",
     "skill": "listen",
     "words": [
+     "爸爸",
+     "妈妈",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "家人",
+     "口",
+     "男",
      "喂",
      "打电话",
      "能",
@@ -222,48 +293,13 @@
     ]
    },
    {
-    "t": "Đọc: 10 câu",
-    "s": "Đọc câu chữ Hán chọn nghĩa.",
-    "go": "skills",
-    "skill": "read",
-    "words": [
-     "喂",
-     "打电话",
-     "能",
-     "天气",
-     "下雨",
-     "冷",
-     "热",
-     "儿子",
-     "医生",
-     "苹果"
-    ]
-   },
-   {
-    "t": "Phân biệt âm: Vần -n / -ng",
-    "s": "Phân biệt âm → bài 6, 1 lượt. Chú ý 冷 lěng, 能 néng, 天 tiān.",
+    "t": "Phân biệt âm: thanh nhẹ",
+    "s": "Phân biệt âm, 1 lượt. Chú ý 姐 jiě (thanh 3) / 谢 xiè · 弟 dì / 的 de · 妹 mèi / 没 méi.",
     "go": "sound"
    },
    {
-    "t": "Viết ra giấy 10 từ hôm qua",
-    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Khó: 喂 · 能 · 热 · 医.",
-    "go": "paper",
-    "words": [
-     "喂",
-     "打电话",
-     "能",
-     "天气",
-     "下雨",
-     "冷",
-     "热",
-     "儿子",
-     "医生",
-     "苹果"
-    ]
-   },
-   {
     "t": "Luyện nói HSKK phần 1",
-    "s": "Nghe rồi nhắc lại câu. Chú ý -eng (冷 能) và r (热).",
+    "s": "Nghe rồi nhắc lại câu. Giữ thanh nhẹ ở âm thứ hai của từ lặp (妈妈, 哥哥).",
     "go": "hskk"
    },
    {
