@@ -1,6 +1,7 @@
 // Giải thích + câu ví dụ cho từng từ (Claude soạn). Dạng: "từ": ["giải thích", "câu|pinyin|nghĩa", ...]
 // App ghép thêm các câu trong ngân hàng câu có chứa từ đó, tối đa 3 câu.
 window.EX = {
+"年纪":["Tuổi tác; 多大年纪 = bao nhiêu tuổi, hỏi lịch sự với người lớn tuổi (ông bà, bố mẹ). Trả lời vẫn dùng số + 岁.","你爸爸今年多大年纪？|nǐ bàba jīnnián duō dà niánjì?|Bố bạn năm nay bao nhiêu tuổi?","您今年多大年纪？|nín jīnnián duō dà niánjì?|Năm nay bác bao nhiêu tuổi ạ?","我爸爸今年五十二岁。|wǒ bàba jīnnián wǔshí'èr suì.|Năm nay bố tôi 52 tuổi."],
 "今年":["Năm nay; đứng trước động từ hoặc đầu câu như mọi từ chỉ thời gian.","她女儿今年二十岁。|tā nǚ'ér jīnnián èrshí suì.|Con gái cô ấy năm nay hai mươi tuổi.","我今年二十六岁。|wǒ jīnnián èrshíliù suì.|Năm nay tôi hai mươi sáu tuổi.","今年我想去中国。|jīnnián wǒ xiǎng qù Zhōngguó.|Năm nay tôi muốn đi Trung Quốc."],
 "多":["Nhiều; trong câu hỏi 多 + tính từ = bao (多大 = bao nhiêu tuổi, dùng cho người lớn; trẻ nhỏ hỏi 几岁).","你今年多大？|nǐ jīnnián duō dà?|Năm nay bạn bao nhiêu tuổi?","你妈妈今年多大年纪？|nǐ māma jīnnián duō dà niánjì?|Mẹ bạn năm nay bao nhiêu tuổi?","这儿人很多。|zhèr rén hěn duō.|Ở đây đông người."],
 "了":["Trợ từ 'rồi': cuối câu báo tình huống đã thay đổi hoặc việc đã xảy ra (她二十岁了 = cô ấy 20 tuổi rồi).","她女儿今年二十岁了。|tā nǚ'ér jīnnián èrshí suì le.|Con gái cô ấy năm nay hai mươi tuổi rồi.","下雨了。|xià yǔ le.|Trời mưa rồi.","我吃饭了。|wǒ chī fàn le.|Tôi ăn cơm rồi."],
