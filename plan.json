@@ -1,22 +1,27 @@
 {
- "date": "2026-12-06",
- "label": "Chủ Nhật 06/12",
- "title": "Ngày chẵn · từ vựng. 10 từ mới chủ đề Gia đình + ôn từ 04/12, ngữ pháp 有 · 几 · 口.",
+ "date": "2026-12-07",
+ "label": "Thứ Hai 07/12",
+ "title": "Ngày lẻ · sách + hội thoại. Bài 5 她女儿今年二十岁 (hỏi tuổi), ôn 14 từ chưa thuộc 06/12.",
  "plans": {
   "30": [
    {
-    "t": "Học 10 từ mới: Gia đình",
-    "s": "爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 孩子 家人 口 男. Mở bài \"06/12 · Gia đình\", đọc to từng từ + câu mẫu, Lưu bài. Chú ý: âm thứ hai đọc nhẹ (bàba, gēge, jiějie).",
+    "t": "Sách HSK 1 – Bài 5 她女儿今年二十岁",
+    "s": "Nghe audio bài khóa 2 lần, đọc to theo, làm bài tập trong sách + sách bài tập. Chụp kết quả gửi Claude để chấm. Tự tick khi xong.",
+    "go": "none"
+   },
+   {
+    "t": "Học từ: 14 từ chưa thuộc 06/12 + 3 từ Bài 5",
+    "s": "Mở bài \"06/12 · Chưa thuộc\" trước, Lưu bài, rồi bài \"07/12 · Bài 5\": 今年 jīnnián · 多 duō · 了 le. 岁 đã có, ôn lại.",
     "go": "neww"
    },
    {
-    "t": "Ngữ pháp: 有 · 几 · 口/个 + bài Nghe Nói Đọc Viết",
-    "s": "Khung chính: 你家有几口人？→ 我家有四口人。口 chỉ đếm người trong nhà; người khác dùng 个 (我有一个哥哥). Trả lời ĐỦ CÂU. Đạt 80% là xong.",
+    "t": "Ngữ pháp: hỏi tuổi 几岁 · 多大 + 了 + bài Nghe Nói Đọc Viết",
+    "s": "你今年多大？→ 我今年二十六岁。Trẻ nhỏ hỏi 几岁, người lớn tuổi 多大年纪. 了 cuối câu = 'rồi'. Trả lời ĐỦ CÂU. Đạt 80% là xong.",
     "go": "gramdrill",
     "gram": [
-     "1-12",
-     "1-07",
-     "1-19"
+     "1-36",
+     "1-26",
+     "1-07"
     ]
    },
    {
@@ -25,54 +30,30 @@
     "go": "gramcycle"
    },
    {
-    "t": "Ôn 10 từ 04/12",
-    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 hiện trước trong Thẻ ghi nhớ. Nói 1 câu với mỗi từ rồi mới lật.",
-    "go": "cards",
-    "words": [
-     "喂",
-     "打电话",
-     "能",
-     "天气",
-     "下雨",
-     "冷",
-     "热",
-     "儿子",
-     "医生",
-     "苹果"
-    ]
-   },
-   {
-    "t": "Viết ra giấy 10 từ mới",
-    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chữ mới: 爸 妈 哥 姐 弟 妹 孩 口 男. Dễ sai: 弟 (thứ tự nét), 哥 (hai 可 chồng lên).",
-    "go": "paper",
-    "words": [
-     "爸爸",
-     "妈妈",
-     "哥哥",
-     "姐姐",
-     "弟弟",
-     "妹妹",
-     "孩子",
-     "家人",
-     "口",
-     "男"
-    ]
+    "t": "Hội thoại với Claude: tuổi + gia đình",
+    "s": "Nhắn Claude \"hội thoại\". 6 câu hỏi về tuổi và gia đình, trả lời đủ câu, chép khung câu hỏi rồi thay thông tin. Tự tick khi xong.",
+    "go": "none"
    }
   ],
   "60": [
    {
-    "t": "Học 10 từ mới: Gia đình",
-    "s": "爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 孩子 家人 口 男. Mở bài \"06/12 · Gia đình\", đọc to từng từ + câu mẫu, Lưu bài. Chú ý: âm thứ hai đọc nhẹ (bàba, gēge, jiějie).",
+    "t": "Sách HSK 1 – Bài 5 她女儿今年二十岁",
+    "s": "Nghe audio bài khóa 2 lần, đọc to theo, làm bài tập trong sách + sách bài tập. Chụp kết quả gửi Claude để chấm. Tự tick khi xong.",
+    "go": "none"
+   },
+   {
+    "t": "Học từ: 14 từ chưa thuộc 06/12 + 3 từ Bài 5",
+    "s": "Mở bài \"06/12 · Chưa thuộc\" trước, Lưu bài, rồi bài \"07/12 · Bài 5\": 今年 jīnnián · 多 duō · 了 le. 岁 đã có, ôn lại.",
     "go": "neww"
    },
    {
-    "t": "Ngữ pháp: 有 · 几 · 口/个 + bài Nghe Nói Đọc Viết",
-    "s": "Khung chính: 你家有几口人？→ 我家有四口人。口 chỉ đếm người trong nhà; người khác dùng 个 (我有一个哥哥). Trả lời ĐỦ CÂU. Đạt 80% là xong.",
+    "t": "Ngữ pháp: hỏi tuổi 几岁 · 多大 + 了 + bài Nghe Nói Đọc Viết",
+    "s": "你今年多大？→ 我今年二十六岁。Trẻ nhỏ hỏi 几岁, người lớn tuổi 多大年纪. 了 cuối câu = 'rồi'. Trả lời ĐỦ CÂU. Đạt 80% là xong.",
     "go": "gramdrill",
     "gram": [
-     "1-12",
-     "1-07",
-     "1-19"
+     "1-36",
+     "1-26",
+     "1-07"
     ]
    },
    {
@@ -81,115 +62,66 @@
     "go": "gramcycle"
    },
    {
-    "t": "Ôn 10 từ 04/12",
-    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 hiện trước trong Thẻ ghi nhớ. Nói 1 câu với mỗi từ rồi mới lật.",
+    "t": "Hội thoại với Claude: tuổi + gia đình",
+    "s": "Nhắn Claude \"hội thoại\". 6 câu hỏi về tuổi và gia đình, trả lời đủ câu, chép khung câu hỏi rồi thay thông tin. Tự tick khi xong.",
+    "go": "none"
+   },
+   {
+    "t": "Thẻ ghi nhớ: 14 từ chưa thuộc 06/12",
+    "s": "Từ chưa thuộc ra trước, rồi từ ngẫu nhiên. Nói 1 câu với mỗi từ rồi mới lật.",
     "go": "cards",
     "words": [
-     "喂",
-     "打电话",
-     "能",
-     "天气",
-     "下雨",
-     "冷",
-     "热",
-     "儿子",
-     "医生",
-     "苹果"
+     "爸爸",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "男",
+     "读",
+     "工程师",
+     "健身房",
+     "弹吉他",
+     "吉他",
+     "大家",
+     "自己"
     ]
    },
    {
-    "t": "Viết ra giấy 10 từ mới",
-    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chữ mới: 爸 妈 哥 姐 弟 妹 孩 口 男. Dễ sai: 弟 (thứ tự nét), 哥 (hai 可 chồng lên).",
+    "t": "Viết ra giấy 3 từ mới",
+    "s": "今年 多 了 – mỗi chữ 3–5 lần, che mẫu viết lại. Dễ sai: 年 (6 nét, nét ngang dài thứ 4), 多 (hai 夕 chồng lên).",
     "go": "paper",
     "words": [
-     "爸爸",
-     "妈妈",
-     "哥哥",
-     "姐姐",
-     "弟弟",
-     "妹妹",
-     "孩子",
-     "家人",
-     "口",
-     "男"
+     "今年",
+     "多",
+     "了"
     ]
    },
    {
-    "t": "Công thành 10 từ mới",
+    "t": "Công thành: 3 từ mới + thành đang vây",
     "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe/Đọc/Nói/Viết.",
     "go": "hskmap"
-   },
-   {
-    "t": "Nói: giới thiệu gia đình",
-    "s": "Nghe Nói Đọc Viết → Nói. Rồi tự nói 4 câu: 我家有…口人。我有…，没有…。我爸爸/妈妈是…。我常常给家人打电话。",
-    "go": "skills",
-    "skill": "speak",
-    "words": [
-     "爸爸",
-     "妈妈",
-     "哥哥",
-     "姐姐",
-     "弟弟",
-     "妹妹",
-     "孩子",
-     "家人",
-     "口",
-     "男",
-     "喂",
-     "打电话",
-     "能",
-     "天气",
-     "下雨",
-     "冷",
-     "热",
-     "儿子",
-     "医生",
-     "苹果"
-    ]
-   },
-   {
-    "t": "Nghe: 10 câu",
-    "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Từ mới ra trước, rồi từ 04/12.",
-    "go": "skills",
-    "skill": "listen",
-    "words": [
-     "爸爸",
-     "妈妈",
-     "哥哥",
-     "姐姐",
-     "弟弟",
-     "妹妹",
-     "孩子",
-     "家人",
-     "口",
-     "男",
-     "喂",
-     "打电话",
-     "能",
-     "天气",
-     "下雨",
-     "冷",
-     "热",
-     "儿子",
-     "医生",
-     "苹果"
-    ]
    }
   ],
   "90": [
    {
-    "t": "Học 10 từ mới: Gia đình",
-    "s": "爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 孩子 家人 口 男. Mở bài \"06/12 · Gia đình\", đọc to từng từ + câu mẫu, Lưu bài. Chú ý: âm thứ hai đọc nhẹ (bàba, gēge, jiějie).",
+    "t": "Sách HSK 1 – Bài 5 她女儿今年二十岁",
+    "s": "Nghe audio bài khóa 2 lần, đọc to theo, làm bài tập trong sách + sách bài tập. Chụp kết quả gửi Claude để chấm. Tự tick khi xong.",
+    "go": "none"
+   },
+   {
+    "t": "Học từ: 14 từ chưa thuộc 06/12 + 3 từ Bài 5",
+    "s": "Mở bài \"06/12 · Chưa thuộc\" trước, Lưu bài, rồi bài \"07/12 · Bài 5\": 今年 jīnnián · 多 duō · 了 le. 岁 đã có, ôn lại.",
     "go": "neww"
    },
    {
-    "t": "Ngữ pháp: 有 · 几 · 口/个 + bài Nghe Nói Đọc Viết",
-    "s": "Khung chính: 你家有几口人？→ 我家有四口人。口 chỉ đếm người trong nhà; người khác dùng 个 (我有一个哥哥). Trả lời ĐỦ CÂU. Đạt 80% là xong.",
+    "t": "Ngữ pháp: hỏi tuổi 几岁 · 多大 + 了 + bài Nghe Nói Đọc Viết",
+    "s": "你今年多大？→ 我今年二十六岁。Trẻ nhỏ hỏi 几岁, người lớn tuổi 多大年纪. 了 cuối câu = 'rồi'. Trả lời ĐỦ CÂU. Đạt 80% là xong.",
     "go": "gramdrill",
     "gram": [
-     "1-12",
-     "1-07",
-     "1-19"
+     "1-36",
+     "1-26",
+     "1-07"
     ]
    },
    {
@@ -198,114 +130,100 @@
     "go": "gramcycle"
    },
    {
-    "t": "Ôn 10 từ 04/12",
-    "s": "喂 打电话 能 天气 下雨 冷 热 儿子 医生 苹果 hiện trước trong Thẻ ghi nhớ. Nói 1 câu với mỗi từ rồi mới lật.",
-    "go": "cards",
-    "words": [
-     "喂",
-     "打电话",
-     "能",
-     "天气",
-     "下雨",
-     "冷",
-     "热",
-     "儿子",
-     "医生",
-     "苹果"
-    ]
+    "t": "Hội thoại với Claude: tuổi + gia đình",
+    "s": "Nhắn Claude \"hội thoại\". 6 câu hỏi về tuổi và gia đình, trả lời đủ câu, chép khung câu hỏi rồi thay thông tin. Tự tick khi xong.",
+    "go": "none"
    },
    {
-    "t": "Viết ra giấy 10 từ mới",
-    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chữ mới: 爸 妈 哥 姐 弟 妹 孩 口 男. Dễ sai: 弟 (thứ tự nét), 哥 (hai 可 chồng lên).",
-    "go": "paper",
+    "t": "Thẻ ghi nhớ: 14 từ chưa thuộc 06/12",
+    "s": "Từ chưa thuộc ra trước, rồi từ ngẫu nhiên. Nói 1 câu với mỗi từ rồi mới lật.",
+    "go": "cards",
     "words": [
      "爸爸",
-     "妈妈",
      "哥哥",
      "姐姐",
      "弟弟",
      "妹妹",
      "孩子",
-     "家人",
-     "口",
-     "男"
+     "男",
+     "读",
+     "工程师",
+     "健身房",
+     "弹吉他",
+     "吉他",
+     "大家",
+     "自己"
     ]
    },
    {
-    "t": "Công thành 10 từ mới",
+    "t": "Viết ra giấy 3 từ mới",
+    "s": "今年 多 了 – mỗi chữ 3–5 lần, che mẫu viết lại. Dễ sai: 年 (6 nét, nét ngang dài thứ 4), 多 (hai 夕 chồng lên).",
+    "go": "paper",
+    "words": [
+     "今年",
+     "多",
+     "了"
+    ]
+   },
+   {
+    "t": "Công thành: 3 từ mới + thành đang vây",
     "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe/Đọc/Nói/Viết.",
     "go": "hskmap"
    },
    {
-    "t": "Nói: giới thiệu gia đình",
-    "s": "Nghe Nói Đọc Viết → Nói. Rồi tự nói 4 câu: 我家有…口人。我有…，没有…。我爸爸/妈妈是…。我常常给家人打电话。",
+    "t": "Nói: tuổi của cả nhà",
+    "s": "Nghe Nói Đọc Viết → Nói. Rồi tự nói 4 câu: 我今年…岁。我爸爸今年…岁。我家有…口人。我有一个…，他今年…岁了。",
     "go": "skills",
     "skill": "speak",
     "words": [
+     "今年",
+     "多",
+     "了",
      "爸爸",
-     "妈妈",
      "哥哥",
      "姐姐",
      "弟弟",
      "妹妹",
      "孩子",
-     "家人",
-     "口",
      "男",
-     "喂",
-     "打电话",
-     "能",
-     "天气",
-     "下雨",
-     "冷",
-     "热",
-     "儿子",
-     "医生",
-     "苹果"
+     "读",
+     "工程师",
+     "健身房",
+     "弹吉他",
+     "吉他",
+     "大家",
+     "自己"
     ]
    },
    {
     "t": "Nghe: 10 câu",
-    "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Từ mới ra trước, rồi từ 04/12.",
+    "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Chú ý số + 岁 (二十 èrshí, 十 shí ≠ 四 sì).",
     "go": "skills",
     "skill": "listen",
     "words": [
+     "今年",
+     "多",
+     "了",
      "爸爸",
-     "妈妈",
      "哥哥",
      "姐姐",
      "弟弟",
      "妹妹",
      "孩子",
-     "家人",
-     "口",
      "男",
-     "喂",
-     "打电话",
-     "能",
-     "天气",
-     "下雨",
-     "冷",
-     "热",
-     "儿子",
-     "医生",
-     "苹果"
+     "读",
+     "工程师",
+     "健身房",
+     "弹吉他",
+     "吉他",
+     "大家",
+     "自己"
     ]
    },
    {
-    "t": "Phân biệt âm: thanh nhẹ",
-    "s": "Phân biệt âm, 1 lượt. Chú ý 姐 jiě (thanh 3) / 谢 xiè · 弟 dì / 的 de · 妹 mèi / 没 méi.",
-    "go": "sound"
-   },
-   {
     "t": "Luyện nói HSKK phần 1",
-    "s": "Nghe rồi nhắc lại câu. Giữ thanh nhẹ ở âm thứ hai của từ lặp (妈妈, 哥哥).",
+    "s": "Nghe – nhắc lại câu. Chú ý thanh nhẹ của 了 le và từ lặp (bàba, gēge).",
     "go": "hskk"
-   },
-   {
-    "t": "Tuần tra: ôn 20 thẻ",
-    "s": "HSK Map → 📜 Tuần tra. Sai là mất thành ★.",
-    "go": "hskmap"
    }
   ]
  }

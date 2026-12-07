@@ -1,6 +1,6 @@
 // Grammar points HSK 1–6 (HSK 2.0 syllabus, condensed). Fields: id, lv, t = structure, d = note (vi), e = "zh|pinyin|vi", r = regex used to spot the point in practice sentences.
 // GRAM_DONE: points the learner has met in the book / sessions (Claude updates it after each lesson). The app adds manual ticks on top.
-window.GRAM_DONE = ['1-01','1-02','1-03','1-04','1-05','1-06','1-07','1-08','1-09','1-10','1-11','1-12','1-13','1-14','1-15','1-16','1-17','1-18','1-19','1-20','1-21','1-22','1-24','1-25','1-26','1-27','1-29','1-31','1-32','1-33','1-34','1-35',
+window.GRAM_DONE = ['1-01','1-02','1-03','1-04','1-05','1-06','1-07','1-08','1-09','1-10','1-11','1-12','1-13','1-14','1-15','1-16','1-17','1-18','1-19','1-20','1-21','1-22','1-24','1-25','1-26','1-27','1-29','1-31','1-32','1-33','1-34','1-35','1-36',
   '2-10','2-15','2-20','2-18','2-24','2-25','2-27','3-15'];
 window.GRAM = [
 // ---------- HSK 1 ----------
@@ -39,6 +39,7 @@ window.GRAM = [
 {id:'1-33',lv:1,t:'Tính từ + 一点儿',d:'"Hơn một chút": 便宜一点儿. Khác 有点儿 + tính từ (hơi… , ý không hài lòng).',e:'便宜一点儿，可以吗？|piányi yìdiǎnr, kěyǐ ma?|Rẻ chút được không?',r:'一点儿'},
 {id:'1-34',lv:1,t:'常常 · 一起 + động từ',d:'Phó từ đứng sau chủ ngữ, trước động từ: 我常常去健身房; 我们一起去.',e:'周末我常常去健身房。|zhōumò wǒ chángcháng qù jiànshēnfáng.|Cuối tuần tôi thường đi gym.',r:'常常|一起'},
 {id:'1-35',lv:1,t:'Biến điệu 一 và 不',d:'一: trước thanh 1/2/3 → yì, trước thanh 4 → yí, đọc số giữ yī. 不: trước thanh 4 → bú, còn lại bù.',e:'一个 · 一天 · 不是|yí ge · yì tiān · bú shì|một cái · một ngày · không phải'},
+{id:'1-36',lv:1,t:'Hỏi tuổi: 几岁 · 多大 · 多大年纪',d:'Trẻ dưới 10 tuổi: 几岁？; người trẻ/ngang tuổi: 多大？; người lớn tuổi: 多大年纪？ Trả lời: số + 岁 (có thể bỏ 是; 了 cuối câu = đã đến tuổi đó).',e:'你女儿今年几岁了？|nǐ nǚ\'ér jīnnián jǐ suì le?|Con gái anh năm nay mấy tuổi rồi?',r:'岁|多大'},
 // ---------- HSK 2 ----------
 {id:'2-01',lv:2,t:'是……的 (nhấn mạnh)',d:'Nhấn mạnh thời gian, nơi chốn, cách thức của việc ĐÃ xảy ra: 我是坐飞机来的.',e:'你是什么时候来的？|nǐ shì shénme shíhou lái de?|Bạn đến lúc nào?',r:'是.{1,8}(来|去|到|买|做|坐|骑|学)的'},
 {id:'2-02',lv:2,t:'正在 + động từ + 呢',d:'Đang làm (nhấn mạnh đúng lúc này). Phủ định: 没在…',e:'我正在吃饭呢。|wǒ zhèngzài chī fàn ne.|Tôi đang ăn cơm.',r:'正在'},
