@@ -1,14 +1,9 @@
 {
  "date": "2026-12-07",
  "label": "Thứ Hai 07/12",
- "title": "Ngày lẻ · sách + hội thoại. Bài 5 她女儿今年二十岁 (hỏi tuổi), ôn 14 từ chưa thuộc 06/12.",
+ "title": "Thứ Hai · ở nhà nội, không có sách. Học Bài 5 (hỏi tuổi) qua app + hội thoại; sách Bài 5 làm vào ngày có sách.",
  "plans": {
   "30": [
-   {
-    "t": "Sách HSK 1 – Bài 5 她女儿今年二十岁",
-    "s": "Nghe audio bài khóa 2 lần, đọc to theo, làm bài tập trong sách + sách bài tập. Chụp kết quả gửi Claude để chấm. Tự tick khi xong.",
-    "go": "none"
-   },
    {
     "t": "Học từ: 14 từ chưa thuộc 06/12 + 3 từ Bài 5",
     "s": "Mở bài \"06/12 · Chưa thuộc\" trước, Lưu bài, rồi bài \"07/12 · Bài 5\": 今年 jīnnián · 多 duō · 了 le. 岁 đã có, ôn lại.",
@@ -30,17 +25,37 @@
     "go": "gramcycle"
    },
    {
+    "t": "Nghe: 10 câu",
+    "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Chú ý số + 岁 (二十 èrshí, 十 shí ≠ 四 sì).",
+    "go": "skills",
+    "skill": "listen",
+    "words": [
+     "今年",
+     "多",
+     "了",
+     "爸爸",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "男",
+     "读",
+     "工程师",
+     "健身房",
+     "弹吉他",
+     "吉他",
+     "大家",
+     "自己"
+    ]
+   },
+   {
     "t": "Hội thoại với Claude: tuổi + gia đình",
     "s": "Nhắn Claude \"hội thoại\". 6 câu hỏi về tuổi và gia đình, trả lời đủ câu, chép khung câu hỏi rồi thay thông tin. Tự tick khi xong.",
     "go": "none"
    }
   ],
   "60": [
-   {
-    "t": "Sách HSK 1 – Bài 5 她女儿今年二十岁",
-    "s": "Nghe audio bài khóa 2 lần, đọc to theo, làm bài tập trong sách + sách bài tập. Chụp kết quả gửi Claude để chấm. Tự tick khi xong.",
-    "go": "none"
-   },
    {
     "t": "Học từ: 14 từ chưa thuộc 06/12 + 3 từ Bài 5",
     "s": "Mở bài \"06/12 · Chưa thuộc\" trước, Lưu bài, rồi bài \"07/12 · Bài 5\": 今年 jīnnián · 多 duō · 了 le. 岁 đã có, ôn lại.",
@@ -104,11 +119,6 @@
    }
   ],
   "90": [
-   {
-    "t": "Sách HSK 1 – Bài 5 她女儿今年二十岁",
-    "s": "Nghe audio bài khóa 2 lần, đọc to theo, làm bài tập trong sách + sách bài tập. Chụp kết quả gửi Claude để chấm. Tự tick khi xong.",
-    "go": "none"
-   },
    {
     "t": "Học từ: 14 từ chưa thuộc 06/12 + 3 từ Bài 5",
     "s": "Mở bài \"06/12 · Chưa thuộc\" trước, Lưu bài, rồi bài \"07/12 · Bài 5\": 今年 jīnnián · 多 duō · 了 le. 岁 đã có, ôn lại.",
