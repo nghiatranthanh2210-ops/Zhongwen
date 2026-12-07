@@ -669,7 +669,7 @@ function render() {
 }
 // ---- army: every conquered city adds troops; higher levels give stronger units ----
 const RANKS = [[0,'小兵','Tiểu binh'],[20,'伍长','Ngũ trưởng'],[60,'什长','Thập trưởng'],[150,'百夫长','Bách phu trưởng'],[400,'千夫长','Thiên phu trưởng'],
-  [1000,'校尉','Hiệu úy'],[2000,'将军','Tướng quân'],[4000,'大将军','Đại tướng quân'],[7000,'元帅','Nguyên soái'],[10969,'天下霸主','Bá chủ thiên hạ']];
+  [1000,'校尉','Hiệu úy'],[2000,'将军','Tướng quân'],[4000,'大将军','Đại tướng quân'],[7000,'元帅','Nguyên soái'],[10896,'天下霸主','Bá chủ thiên hạ']];
 const UNITS = [null,['步兵','Bộ binh',100],['枪兵','Thương binh',150],['弓兵','Cung thủ',200],['骑兵','Kỵ binh',300],['铁骑','Thiết kỵ',400],['水师','Thủy quân',600],['禁军','Cấm quân',1000]];
 function army() {
   const per = [0,0,0,0,0,0,0,0]; for (const w of WORDS) if (known.has(w[0])) per[w[3]]++;
