@@ -178,7 +178,8 @@ if(ALL.some(x=>LOST.includes(x.h)&&!stars.has(x.id))){ALL.forEach(x=>{if(LOST.in
 const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 const nPy=s=>s.toLowerCase().replace(/[\s'’…·-]/g,'');
 const nVi=s=>s.toLowerCase().replace(/\(.*?\)/g,' ').replace(/[.,;:!?"]/g,' ').replace(/\s+/g,' ').trim();
-function checkPy(ans,w){const a=nPy(ans);if(!a)return 0;if(a===nPy(w.p))return 2;if(strip(a)===strip(nPy(w.p)))return 1;return 0}
+function checkPy(ans,w){if(/[\u4e00-\u9fff]/.test(ans))return ans.replace(/[^\u4e00-\u9fff]/g,'')===w.h.replace(/[^\u4e00-\u9fff]/g,'')?2:0;   // typed hanzi instead of pinyin: compare characters
+  const a=nPy(ans);if(!a)return 0;if(a===nPy(w.p))return 2;if(strip(a)===strip(nPy(w.p)))return 1;return 0}
 function checkVi(ans,w){const a=nVi(ans);if(!a)return 0;const parts=[nVi(w.v),...w.v.split(/[,/;]/).map(nVi)].filter(Boolean);
   if(parts.includes(a))return 2;if(parts.map(strip).includes(strip(a)))return 1;return 0}
 let ZH=null;const pickV=()=>{try{const vs=speechSynthesis.getVoices();ZH=vs.find(v=>/zh[-_]CN/i.test(v.lang)&&/natural|online|neural/i.test(v.name))||vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}catch(e){}};
