@@ -383,7 +383,7 @@ function drawCard(){const w=C.list[C.i],fh=C.front==='h';if(C.np?C.i>=C.np-1:C.i
 
 /* ---------- HỌC (thích ứng) ---------- */
 // New-word batches Claude adds after each study session (appended to RAW); each batch is its own lesson after the 20-word book lessons.
-const NEWB=[];
+const NEWB=[['08/12 · Trường lớp (HSK 1)',["学", "上学", "小学", "中学", "大学", "大学生", "课", "字", "汉字", "问题"]]];
 if(HMW.length)NEWB.push(['Từ HSK Map',HMW]);
 // Book lessons = HSK 3.0 syllabus (2025): the 300 HSK 1 words in topic order, then HSK 2–6 from the book lists, 20 per lesson; NEWB batches follow.
 const GORD=["Chào hỏi & giao tiếp","Người & đại từ","Quốc gia & ngôn ngữ","Số đếm & tiền","Thời gian","Vị trí & địa điểm","Phương tiện đi lại","Ăn uống & mua bán","Học tập & công việc","Sở thích & hoạt động","Từ hỏi, hư từ & tính từ"],gi=g=>{const i=GORD.indexOf(g);return i<0?99:i};

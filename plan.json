@@ -1,98 +1,104 @@
 {
  "date": "2026-12-08",
- "label": "Thứ Ba 08/12",
- "title": "Thứ Ba · ở nhà nội, không có sách. Từ hôm nay học theo HSK 1 (3.0); ngữ pháp vở Sala bài 2–7 + dịch 10 câu với Claude.",
+ "label": "Thứ Ba · ở nhà nội, không có sách",
+ "title": "Ngày chẵn: từ vựng. 10 từ mới HSK 1 (3.0) chủ đề trường lớp + ôn 9 từ hôm qua + ôn ngữ pháp từ đầu.",
  "plans": {
   "30": [
    {
-    "t": "Học từ HSK 1 (3.0): bài đang dở",
-    "s": "Học theo bài → ▶ Tiếp tục (15 bài = 300 từ HSK 1 chuẩn 3.0). Học hết 1 bài rồi bấm 💾 Lưu bài. 10 từ vở Sala hôm qua (英语, 就是, 专业…) giờ nằm ở nhóm \"Ngoài HSK 1 (3.0)\" để ôn thêm nếu còn thời gian.",
-    "go": "learn"
-   },
-   {
-    "t": "Ngữ pháp từ vở Sala: 谁的 · 在 + phương vị · giờ 差/刻/半 · 会 · giờ trước động từ",
-    "s": "Câu lấy từ vở bài 2–7, làm khó hơn. Lỗi hay mắc: 谁 có bộ 讠 (đừng viết thành 佳); 五点半, không có 二刻; 差五分十点 phải có 分; A 在 B 的 西边; 上午八点上课 (giờ đứng trước động từ); tiếng Anh là 英语. Đạt 80% là xong.",
-    "go": "gramdrill",
-    "gram": [
-     "1-05",
-     "1-08",
-     "1-15",
-     "1-17",
-     "1-16",
-     "1-22"
+    "go": "neww",
+    "t": "Học 10 từ mới HSK 1 (3.0): chủ đề trường lớp",
+    "s": "学 · 上学 · 小学 · 中学 · 大学 · 大学生 · 课 · 字 · 汉字 · 问题. Học hết bài rồi bấm 💾 Lưu bài. Mẹo: 学 xué = học; ghép 小/中/大 + 学 = tiểu/trung/đại học, thêm 生 = học sinh/sinh viên.",
+    "words": [
+     "学",
+     "上学",
+     "小学",
+     "中学",
+     "大学",
+     "大学生",
+     "课",
+     "字",
+     "汉字",
+     "问题"
     ]
    },
    {
-    "t": "Ôn ngữ pháp từ đầu",
-    "s": "",
-    "go": "gramcycle"
+    "go": "paper",
+    "t": "Viết ra giấy 10 từ mới",
+    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chú ý: 学 (phần trên 3 chấm + 冖, dưới 子) · 字 (宀 + 子) · 汉 (氵+ 又) · 题 (是 + 页) · 课 (讠+ 果).",
+    "words": [
+     "学",
+     "上学",
+     "小学",
+     "中学",
+     "大学",
+     "大学生",
+     "课",
+     "字",
+     "汉字",
+     "问题"
+    ]
    },
    {
-    "t": "Dịch 10 câu với Claude (viết ra giấy)",
-    "s": "Nhắn Claude \"dịch\". Viết 10 câu tổng hợp bài 2–7 ra giấy, chụp ảnh gửi chấm. Đạt 8/10 thì mở phần viết đoạn văn. Tự tick khi xong.",
-    "go": "none"
+    "go": "cards",
+    "t": "Ôn 9 từ hôm qua: 英语 · 就是 · 专业 · 时候 · 开始 · 听说 · 当然 · 可是 · 研究",
+    "s": "Thẻ ghi nhớ, từ hôm qua lên trước. Nói 1 câu với mỗi từ rồi mới lật, ví dụ 我的专业是工程。",
+    "words": [
+     "英语",
+     "就是",
+     "专业",
+     "时候",
+     "开始",
+     "听说",
+     "当然",
+     "可是",
+     "研究"
+    ]
+   },
+   {
+    "go": "gramcycle",
+    "t": "Ôn ngữ pháp từ đầu",
+    "s": ""
    }
   ],
   "60": [
    {
-    "t": "Học từ HSK 1 (3.0): bài đang dở",
-    "s": "Học theo bài → ▶ Tiếp tục (15 bài = 300 từ HSK 1 chuẩn 3.0). Học hết 1 bài rồi bấm 💾 Lưu bài. 10 từ vở Sala hôm qua (英语, 就是, 专业…) giờ nằm ở nhóm \"Ngoài HSK 1 (3.0)\" để ôn thêm nếu còn thời gian.",
-    "go": "learn"
-   },
-   {
-    "t": "Ngữ pháp từ vở Sala: 谁的 · 在 + phương vị · giờ 差/刻/半 · 会 · giờ trước động từ",
-    "s": "Câu lấy từ vở bài 2–7, làm khó hơn. Lỗi hay mắc: 谁 có bộ 讠 (đừng viết thành 佳); 五点半, không có 二刻; 差五分十点 phải có 分; A 在 B 的 西边; 上午八点上课 (giờ đứng trước động từ); tiếng Anh là 英语. Đạt 80% là xong.",
-    "go": "gramdrill",
-    "gram": [
-     "1-05",
-     "1-08",
-     "1-15",
-     "1-17",
-     "1-16",
-     "1-22"
-    ]
-   },
-   {
-    "t": "Ôn ngữ pháp từ đầu",
-    "s": "",
-    "go": "gramcycle"
-   },
-   {
-    "t": "Dịch 10 câu với Claude (viết ra giấy)",
-    "s": "Nhắn Claude \"dịch\". Viết 10 câu tổng hợp bài 2–7 ra giấy, chụp ảnh gửi chấm. Đạt 8/10 thì mở phần viết đoạn văn. Tự tick khi xong.",
-    "go": "none"
-   },
-   {
-    "t": "Thẻ ghi nhớ: từ của bài HSK 1 vừa học + chữ hay viết sai",
-    "s": "Chọn nhóm theo chủ đề của bài vừa học, rồi 谁 王 刘 认识… Nói 1 câu với mỗi từ rồi mới lật.",
-    "go": "cards",
+    "go": "neww",
+    "t": "Học 10 từ mới HSK 1 (3.0): chủ đề trường lớp",
+    "s": "学 · 上学 · 小学 · 中学 · 大学 · 大学生 · 课 · 字 · 汉字 · 问题. Học hết bài rồi bấm 💾 Lưu bài. Mẹo: 学 xué = học; ghép 小/中/大 + 学 = tiểu/trung/đại học, thêm 生 = học sinh/sinh viên.",
     "words": [
-     "英语",
-     "就是",
-     "专业",
-     "时候",
-     "开始",
-     "听说",
-     "当然",
-     "可是",
-     "研究",
-     "岘港",
-     "谁",
-     "王",
-     "刘",
-     "认识",
-     "朋友",
-     "同屋",
-     "词典",
-     "图书馆",
-     "宿舍",
-     "知道"
+     "学",
+     "上学",
+     "小学",
+     "中学",
+     "大学",
+     "大学生",
+     "课",
+     "字",
+     "汉字",
+     "问题"
     ]
    },
    {
-    "t": "Viết ra giấy 10 từ của bài HSK 1 vừa học",
-    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Viết thêm 3 lần các chữ hay sai: 谁 (讠+隹) · 王 (không chấm) · 刘 (文+刂) · 识 (讠+只) · 就 (một ô).",
     "go": "paper",
+    "t": "Viết ra giấy 10 từ mới",
+    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chú ý: 学 (phần trên 3 chấm + 冖, dưới 子) · 字 (宀 + 子) · 汉 (氵+ 又) · 题 (是 + 页) · 课 (讠+ 果).",
+    "words": [
+     "学",
+     "上学",
+     "小学",
+     "中学",
+     "大学",
+     "大学生",
+     "课",
+     "字",
+     "汉字",
+     "问题"
+    ]
+   },
+   {
+    "go": "cards",
+    "t": "Ôn 9 từ hôm qua: 英语 · 就是 · 专业 · 时候 · 开始 · 听说 · 当然 · 可是 · 研究",
+    "s": "Thẻ ghi nhớ, từ hôm qua lên trước. Nói 1 câu với mỗi từ rồi mới lật, ví dụ 我的专业是工程。",
     "words": [
      "英语",
      "就是",
@@ -102,76 +108,86 @@
      "听说",
      "当然",
      "可是",
-     "研究",
-     "岘港"
+     "研究"
     ]
    },
    {
-    "t": "Công thành: 9 từ mới",
-    "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe/Đọc/Nói/Viết. (岘港 không có trong HSK nên chỉ học trong app.)",
-    "go": "hskmap"
+    "go": "gramcycle",
+    "t": "Ôn ngữ pháp từ đầu",
+    "s": ""
+   },
+   {
+    "go": "hskmap",
+    "t": "Công thành: 10 từ mới",
+    "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe/Đọc/Nói/Viết cho 学 上学 小学 中学 大学 大学生 课 字 汉字 问题."
+   },
+   {
+    "go": "skills",
+    "skill": "listen",
+    "t": "Nghe: 10 câu",
+    "s": "Từ mới lên trước. Chú ý xué (学, thanh 2) ≠ xuě (雪, thanh 3); zì (字) ≠ cì (次).",
+    "words": [
+     "学",
+     "上学",
+     "小学",
+     "中学",
+     "大学",
+     "大学生",
+     "课",
+     "字",
+     "汉字",
+     "问题",
+     "英语",
+     "就是",
+     "专业",
+     "时候",
+     "开始",
+     "听说",
+     "当然",
+     "可是",
+     "研究"
+    ]
    }
   ],
   "90": [
    {
-    "t": "Học từ HSK 1 (3.0): bài đang dở",
-    "s": "Học theo bài → ▶ Tiếp tục (15 bài = 300 từ HSK 1 chuẩn 3.0). Học hết 1 bài rồi bấm 💾 Lưu bài. 10 từ vở Sala hôm qua (英语, 就是, 专业…) giờ nằm ở nhóm \"Ngoài HSK 1 (3.0)\" để ôn thêm nếu còn thời gian.",
-    "go": "learn"
-   },
-   {
-    "t": "Ngữ pháp từ vở Sala: 谁的 · 在 + phương vị · giờ 差/刻/半 · 会 · giờ trước động từ",
-    "s": "Câu lấy từ vở bài 2–7, làm khó hơn. Lỗi hay mắc: 谁 có bộ 讠 (đừng viết thành 佳); 五点半, không có 二刻; 差五分十点 phải có 分; A 在 B 的 西边; 上午八点上课 (giờ đứng trước động từ); tiếng Anh là 英语. Đạt 80% là xong.",
-    "go": "gramdrill",
-    "gram": [
-     "1-05",
-     "1-08",
-     "1-15",
-     "1-17",
-     "1-16",
-     "1-22"
-    ]
-   },
-   {
-    "t": "Ôn ngữ pháp từ đầu",
-    "s": "",
-    "go": "gramcycle"
-   },
-   {
-    "t": "Dịch 10 câu với Claude (viết ra giấy)",
-    "s": "Nhắn Claude \"dịch\". Viết 10 câu tổng hợp bài 2–7 ra giấy, chụp ảnh gửi chấm. Đạt 8/10 thì mở phần viết đoạn văn. Tự tick khi xong.",
-    "go": "none"
-   },
-   {
-    "t": "Thẻ ghi nhớ: từ của bài HSK 1 vừa học + chữ hay viết sai",
-    "s": "Chọn nhóm theo chủ đề của bài vừa học, rồi 谁 王 刘 认识… Nói 1 câu với mỗi từ rồi mới lật.",
-    "go": "cards",
+    "go": "neww",
+    "t": "Học 10 từ mới HSK 1 (3.0): chủ đề trường lớp",
+    "s": "学 · 上学 · 小学 · 中学 · 大学 · 大学生 · 课 · 字 · 汉字 · 问题. Học hết bài rồi bấm 💾 Lưu bài. Mẹo: 学 xué = học; ghép 小/中/大 + 学 = tiểu/trung/đại học, thêm 生 = học sinh/sinh viên.",
     "words": [
-     "英语",
-     "就是",
-     "专业",
-     "时候",
-     "开始",
-     "听说",
-     "当然",
-     "可是",
-     "研究",
-     "岘港",
-     "谁",
-     "王",
-     "刘",
-     "认识",
-     "朋友",
-     "同屋",
-     "词典",
-     "图书馆",
-     "宿舍",
-     "知道"
+     "学",
+     "上学",
+     "小学",
+     "中学",
+     "大学",
+     "大学生",
+     "课",
+     "字",
+     "汉字",
+     "问题"
     ]
    },
    {
-    "t": "Viết ra giấy 10 từ của bài HSK 1 vừa học",
-    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Viết thêm 3 lần các chữ hay sai: 谁 (讠+隹) · 王 (không chấm) · 刘 (文+刂) · 识 (讠+只) · 就 (một ô).",
     "go": "paper",
+    "t": "Viết ra giấy 10 từ mới",
+    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chú ý: 学 (phần trên 3 chấm + 冖, dưới 子) · 字 (宀 + 子) · 汉 (氵+ 又) · 题 (是 + 页) · 课 (讠+ 果).",
+    "words": [
+     "学",
+     "上学",
+     "小学",
+     "中学",
+     "大学",
+     "大学生",
+     "课",
+     "字",
+     "汉字",
+     "问题"
+    ]
+   },
+   {
+    "go": "cards",
+    "t": "Ôn 9 từ hôm qua: 英语 · 就是 · 专业 · 时候 · 开始 · 听说 · 当然 · 可是 · 研究",
+    "s": "Thẻ ghi nhớ, từ hôm qua lên trước. Nói 1 câu với mỗi từ rồi mới lật, ví dụ 我的专业是工程。",
     "words": [
      "英语",
      "就是",
@@ -181,21 +197,35 @@
      "听说",
      "当然",
      "可是",
-     "研究",
-     "岘港"
+     "研究"
     ]
    },
    {
-    "t": "Công thành: 9 từ mới",
-    "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe/Đọc/Nói/Viết. (岘港 không có trong HSK nên chỉ học trong app.)",
-    "go": "hskmap"
+    "go": "gramcycle",
+    "t": "Ôn ngữ pháp từ đầu",
+    "s": ""
    },
    {
-    "t": "Nghe: 10 câu",
-    "s": "Nghe câu chọn nghĩa, nghe từ gõ pinyin. Chú ý giờ: 十 shí ≠ 四 sì, 半 bàn, 刻 kè.",
+    "go": "hskmap",
+    "t": "Công thành: 10 từ mới",
+    "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe/Đọc/Nói/Viết cho 学 上学 小学 中学 大学 大学生 课 字 汉字 问题."
+   },
+   {
     "go": "skills",
     "skill": "listen",
+    "t": "Nghe: 10 câu",
+    "s": "Từ mới lên trước. Chú ý xué (学, thanh 2) ≠ xuě (雪, thanh 3); zì (字) ≠ cì (次).",
     "words": [
+     "学",
+     "上学",
+     "小学",
+     "中学",
+     "大学",
+     "大学生",
+     "课",
+     "字",
+     "汉字",
+     "问题",
      "英语",
      "就是",
      "专业",
@@ -204,37 +234,42 @@
      "听说",
      "当然",
      "可是",
-     "研究",
-     "岘港",
-     "谁",
-     "王",
-     "刘",
-     "认识",
-     "朋友",
-     "同屋",
-     "词典",
-     "图书馆",
-     "宿舍",
-     "知道"
+     "研究"
     ]
    },
    {
-    "t": "Nói: giới thiệu bản thân",
-    "s": "Nghe Nói Đọc Viết → Nói. Rồi tự nói 5 câu: 我姓…，叫…。我是岘港人。我在…公司工作。我的专业是…。有空儿的时候我喜欢…。",
     "go": "skills",
     "skill": "speak",
+    "t": "Nói: kể về việc học",
+    "s": "Nghe Nói Đọc Viết → Nói. Rồi tự nói 5 câu: 我是大学生/我大学毕业了。我在…大学学…。我的专业是…。我们每天上…节课。汉字很难，可是很有意思。",
     "words": [
-     "英语",
-     "就是",
-     "专业",
-     "时候",
-     "开始",
-     "听说",
-     "当然",
-     "可是",
-     "研究",
-     "岘港"
+     "学",
+     "上学",
+     "小学",
+     "中学",
+     "大学",
+     "大学生",
+     "课",
+     "字",
+     "汉字",
+     "问题"
     ]
+   },
+   {
+    "go": "gramdrill",
+    "t": "Ngữ pháp vở Sala: 谁的 · 在 + phương vị · giờ 差/刻/半 · 会",
+    "s": "Làm tiếp nếu hôm qua chưa đạt 80%.",
+    "gram": [
+     "1-04",
+     "1-15",
+     "1-17",
+     "1-21"
+    ]
+   },
+   {
+    "go": "none",
+    "t": "Dịch 10 câu với Claude (viết ra giấy)",
+    "s": "Nhắn Claude \"dịch\". Viết ra giấy, chụp ảnh gửi chấm. Đạt 8/10 thì mở phần viết đoạn văn. Tự tick khi xong."
    }
   ]
  }
