@@ -767,7 +767,7 @@ function drawSiege() {
       const run = () => { if (i >= ch.length) { const ok = miss <= Math.max(3, Math.round(strokes * .5));   // mouse/finger strokes are imprecise: pass if at most half the strokes needed a retry
           $('ah').textContent = h; $('afb').textContent = ok ? `✓ Viết đúng (${miss}/${strokes} nét phải viết lại)` : `✗ Sai ${miss}/${strokes} nét – chưa đạt`;
           if (!alocked) { alocked = true; gatePass(ok); } return; }
-        ws[i].quiz({ showHintAfterMisses: 3, leniency: 2, onMistake: d => { if (d.mistakesOnStroke === 1) miss++; },   // count each wrong stroke once, not every retry onComplete: () => { i++; run(); } }); };
+        ws[i].quiz({ showHintAfterMisses: 3, leniency: 2, onMistake: d => { if (d.mistakesOnStroke === 1) miss++; }, onComplete: () => { i++; run(); } }); };
       ch.forEach((c, k) => ws.push(HanziWriter.create('wc' + k, c, { width: 130, height: 130, padding: 8, showOutline: false, showCharacter: false,
         strokeColor: '#2b2216', drawingColor: '#2b2216', drawingWidth: 14, highlightColor: '#c8331f',
         onLoadCharDataSuccess: d => { strokes += d.strokes.length; },
