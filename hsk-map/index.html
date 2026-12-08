@@ -688,7 +688,7 @@ function drawArmy() {
 const LEARN_KEY = 'hskmap.learning.v1', GATES = [['l','听','Nghe'],['r','读','Đọc'],['s','说','Nói'],['w','写','Viết']];
 const LEARN_SEEDS = [['2026-12-02', ['衣服','觉得','怎么样','回','非常','女儿','先生','星期天','一半','读书']], ['2026-12-03', ['次','好看','新']], ['2026-12-04', ['喂','打电话','能','天气','下雨','冷','热','儿子','医生','苹果']], ['2026-12-06', ['爸爸','妈妈','哥哥','姐姐','弟弟','妹妹','孩子','家人','口','男']], ['2026-12-06b', ['工程师','健身房','弹','吉他','大家','自己','读']], ['2026-12-07', ['今年','多','了']], ['2026-12-07b', ['年纪']], ['2026-12-08', ["英语", "就是", "专业", "时候", "开始", "听说", "当然", "可是", "研究"]], ['2026-12-08b', ["学", "上学", "小学", "中学", "大学", "大学生", "课", "字", "汉字", "问题"]]];   // added by Claude per study session
 // Words Claude conquers for you after you report learning them in a session (applied once per tag on each browser).
-const CLAUDE_CONQ = [['2026-12-03', ['衣服','怎么样','回']], ['2026-12-06', ['妈妈','家人','口']]];
+const CLAUDE_CONQ = [['2026-12-03', ['衣服','怎么样','回']], ['2026-12-06', ['妈妈','家人','口']], ['2026-12-08', ["小学", "上学", "汉字", "大学", "家", "课", "字", "大学生"]]];
 function seedConquest() { const got = [];
   for (const [tag, ws] of CLAUDE_CONQ) { let done = false; try { done = !!localStorage.getItem('hskmap.conq.' + tag); } catch (e) {}
     if (done) continue;
