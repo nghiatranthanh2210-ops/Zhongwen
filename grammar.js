@@ -84,6 +84,7 @@ window.GRAM = [
 {id:"h2-17",lv:2,t:"别 (đừng)",d:"别 + động từ = đừng làm; 别……了 = thôi đừng nữa.",e:"别说话了，上课了。|bié shuōhuà le, shàngkè le.|Đừng nói chuyện nữa, vào học rồi.",r:"别"},
 {id:"h2-18",lv:2,t:"再 · 就 (phó từ liên kết)",d:"再 = rồi mới (先……再……); 就 = thì, liền (……就……).",e:"你先吃饭，再做作业。|nǐ xiān chī fàn, zài zuò zuòyè.|Con ăn cơm trước rồi hãy làm bài.",r:"再|就"},
 {id:"h2-19",lv:2,t:"都 · 就 · 还是 (ngữ khí)",d:"都……了 = đã… rồi (nhấn mạnh); 就 = chính là (这就是); 还是 = vẫn là, tốt hơn là.",e:"都十点了，快睡觉吧！|dōu shí diǎn le, kuài shuìjiào ba!|Đã mười giờ rồi, mau đi ngủ đi!",r:"都.{1,4}了|就是|还是"},
+{id:"h2-19a",lv:2,t:"Số lượng / thời gian + 就 + động từ = là (đã)…",d:"就 sau một con số = nhanh, sớm, ít hơn mình nghĩ (\"là xong\", \"là tới\"). Bỏ 就 câu vẫn hiểu nhưng mất ý \"chỉ cần chừng đó\".",e:"走路十分钟就到。|zǒu lù shí fēnzhōng jiù dào.|Đi bộ 10 phút là tới.",r:"[一二三四五六七八九十两几][^，。]{0,4}就[^是]"},
 {id:"h2-20",lv:2,t:"从 + thời gian/nơi chốn (từ)",d:"从 + điểm bắt đầu; hay đi với 到: 从八点到十点.",e:"我从越南来。|wǒ cóng Yuènán lái.|Tôi đến từ Việt Nam.",r:"从"},
 {id:"h2-21",lv:2,t:"往 · 从 (hướng, đường đi)",d:"往 + phương hướng + động từ = về phía: 往前走. 从 + nơi + 走/过 = đi qua đâu.",e:"一直往前走，然后往左拐。|yìzhí wǎng qián zǒu, ránhòu wǎng zuǒ guǎi.|Đi thẳng về phía trước, rồi rẽ trái.",r:"往"},
 {id:"h2-22",lv:2,t:"给 · 比 · 跟 (giới từ chỉ đối tượng)",d:"给 + người + động từ = làm cho ai; A 比 B + tính từ = A hơn B; 跟 + người + động từ = cùng ai.",e:"我给妈妈打电话，跟她说我比昨天好了。|wǒ gěi māma dǎ diànhuà, gēn tā shuō wǒ bǐ zuótiān hǎo le.|Tôi gọi cho mẹ, nói với mẹ là tôi khỏe hơn hôm qua rồi.",r:"给|比|跟"},
