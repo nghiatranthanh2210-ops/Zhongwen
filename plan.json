@@ -1,14 +1,9 @@
 {
  "date": "2026-12-09",
- "label": "Thứ Tư · ngày lẻ, có sách",
- "title": "Ngày lẻ: sách HSK 1 Bài 5 + Nghe Nói Đọc Viết + hội thoại. Ôn 3 từ chưa thuộc hôm qua + từ gia đình + ôn ngữ pháp từ đầu.",
+ "label": "Thứ Tư · ngày lẻ",
+ "title": "Ngày lẻ: Nghe Nói Đọc Viết + hội thoại. Ôn 3 từ chưa thuộc hôm qua + từ gia đình + ôn ngữ pháp từ đầu.",
  "plans": {
   "30": [
-   {
-    "go": "none",
-    "t": "Sách HSK 1 – Bài 5 她女儿今年二十岁 (sách + sách bài tập)",
-    "s": "Đọc 3 bài khóa kèm audio, nhại theo từng câu. Làm phần Nghe và Đọc trong sách bài tập, chụp ảnh gửi Claude chấm. Trọng tâm: 你家有几口人？· 你女儿今年几岁了？· 你今年多大？· 他今年多大年纪？ Tự tick khi xong."
-   },
    {
     "go": "cards",
     "t": "Ôn từ chưa thuộc: 就是 · 问题 · 研究 + gia đình",
@@ -50,11 +45,6 @@
    }
   ],
   "60": [
-   {
-    "go": "none",
-    "t": "Sách HSK 1 – Bài 5 她女儿今年二十岁 (sách + sách bài tập)",
-    "s": "Đọc 3 bài khóa kèm audio, nhại theo từng câu. Làm phần Nghe và Đọc trong sách bài tập, chụp ảnh gửi Claude chấm. Trọng tâm: 你家有几口人？· 你女儿今年几岁了？· 你今年多大？· 他今年多大年纪？ Tự tick khi xong."
-   },
    {
     "go": "cards",
     "t": "Ôn từ chưa thuộc: 就是 · 问题 · 研究 + gia đình",
@@ -148,11 +138,6 @@
    }
   ],
   "90": [
-   {
-    "go": "none",
-    "t": "Sách HSK 1 – Bài 5 她女儿今年二十岁 (sách + sách bài tập)",
-    "s": "Đọc 3 bài khóa kèm audio, nhại theo từng câu. Làm phần Nghe và Đọc trong sách bài tập, chụp ảnh gửi Claude chấm. Trọng tâm: 你家有几口人？· 你女儿今年几岁了？· 你今年多大？· 他今年多大年纪？ Tự tick khi xong."
-   },
    {
     "go": "cards",
     "t": "Ôn từ chưa thuộc: 就是 · 问题 · 研究 + gia đình",
