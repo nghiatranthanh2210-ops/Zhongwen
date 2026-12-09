@@ -1,57 +1,29 @@
 {
- "date": "2026-12-08",
- "label": "Thứ Ba · ở nhà nội, không có sách",
- "title": "Ngày chẵn: từ vựng. 10 từ mới HSK 1 (3.0) chủ đề trường lớp + ôn 9 từ hôm qua + ôn ngữ pháp từ đầu.",
+ "date": "2026-12-09",
+ "label": "Thứ Tư · ngày lẻ, có sách",
+ "title": "Ngày lẻ: sách HSK 1 Bài 5 + Nghe Nói Đọc Viết + hội thoại. Ôn 3 từ chưa thuộc hôm qua + từ gia đình + ôn ngữ pháp từ đầu.",
  "plans": {
   "30": [
    {
-    "go": "neww",
-    "t": "Học 10 từ mới HSK 1 (3.0): chủ đề trường lớp",
-    "s": "学 · 上学 · 小学 · 中学 · 大学 · 大学生 · 课 · 字 · 汉字 · 问题. Học hết bài rồi bấm 💾 Lưu bài. Mẹo: 学 xué = học; ghép 小/中/大 + 学 = tiểu/trung/đại học, thêm 生 = học sinh/sinh viên.",
-    "words": [
-     "学",
-     "上学",
-     "小学",
-     "中学",
-     "大学",
-     "大学生",
-     "课",
-     "字",
-     "汉字",
-     "问题"
-    ]
-   },
-   {
-    "go": "paper",
-    "t": "Viết ra giấy 10 từ mới",
-    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chú ý: 学 (phần trên 3 chấm + 冖, dưới 子) · 字 (宀 + 子) · 汉 (氵+ 又) · 题 (是 + 页) · 课 (讠+ 果).",
-    "words": [
-     "学",
-     "上学",
-     "小学",
-     "中学",
-     "大学",
-     "大学生",
-     "课",
-     "字",
-     "汉字",
-     "问题"
-    ]
+    "go": "none",
+    "t": "Sách HSK 1 – Bài 5 她女儿今年二十岁 (sách + sách bài tập)",
+    "s": "Đọc 3 bài khóa kèm audio, nhại theo từng câu. Làm phần Nghe và Đọc trong sách bài tập, chụp ảnh gửi Claude chấm. Trọng tâm: 你家有几口人？· 你女儿今年几岁了？· 你今年多大？· 他今年多大年纪？ Tự tick khi xong."
    },
    {
     "go": "cards",
-    "t": "Ôn 9 từ hôm qua: 英语 · 就是 · 专业 · 时候 · 开始 · 听说 · 当然 · 可是 · 研究",
-    "s": "Thẻ ghi nhớ, từ hôm qua lên trước. Nói 1 câu với mỗi từ rồi mới lật, ví dụ 我的专业是工程。",
+    "t": "Ôn từ chưa thuộc: 就是 · 问题 · 研究 + gia đình",
+    "s": "Thẻ ghi nhớ, 3 từ hôm qua lên trước, rồi 爸爸 哥哥 姐姐 弟弟 妹妹 孩子 男. Nói 1 câu với mỗi từ rồi mới lật, ví dụ 我有一个哥哥。",
     "words": [
-     "英语",
      "就是",
-     "专业",
-     "时候",
-     "开始",
-     "听说",
-     "当然",
-     "可是",
-     "研究"
+     "问题",
+     "研究",
+     "爸爸",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "男"
     ]
    },
    {
@@ -61,65 +33,43 @@
    },
    {
     "go": "gramdrill",
-    "t": "Ngữ pháp: 谁的 · 不是/没有",
-    "s": "Lỗi vừa mắc: 这是谁的汉语书？不是我的。",
+    "t": "Ngữ pháp Bài 5: hỏi tuổi · 有/几/口 · 哪/那/这",
+    "s": "几岁 (trẻ nhỏ) · 多大 (người trẻ) · 多大年纪 (người lớn tuổi). Tuổi không dùng 是: 他今年三十岁了。 Đạt 80% là xong.",
     "gram": [
-     "1-05",
-     "1-08",
-     "1-10",
-     "1-11"
+     "1-36",
+     "1-12",
+     "1-07",
+     "1-19",
+     "1-37"
     ]
+   },
+   {
+    "go": "none",
+    "t": "Hội thoại với Claude: gia đình + tuổi",
+    "s": "Nhắn Claude \"hội thoại\". Trả lời CÂU ĐỦ (chép khung câu hỏi, thay thông tin), có dấu 。. Tự tick khi xong."
    }
   ],
   "60": [
    {
-    "go": "neww",
-    "t": "Học 10 từ mới HSK 1 (3.0): chủ đề trường lớp",
-    "s": "学 · 上学 · 小学 · 中学 · 大学 · 大学生 · 课 · 字 · 汉字 · 问题. Học hết bài rồi bấm 💾 Lưu bài. Mẹo: 学 xué = học; ghép 小/中/大 + 学 = tiểu/trung/đại học, thêm 生 = học sinh/sinh viên.",
-    "words": [
-     "学",
-     "上学",
-     "小学",
-     "中学",
-     "大学",
-     "大学生",
-     "课",
-     "字",
-     "汉字",
-     "问题"
-    ]
-   },
-   {
-    "go": "paper",
-    "t": "Viết ra giấy 10 từ mới",
-    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chú ý: 学 (phần trên 3 chấm + 冖, dưới 子) · 字 (宀 + 子) · 汉 (氵+ 又) · 题 (是 + 页) · 课 (讠+ 果).",
-    "words": [
-     "学",
-     "上学",
-     "小学",
-     "中学",
-     "大学",
-     "大学生",
-     "课",
-     "字",
-     "汉字",
-     "问题"
-    ]
+    "go": "none",
+    "t": "Sách HSK 1 – Bài 5 她女儿今年二十岁 (sách + sách bài tập)",
+    "s": "Đọc 3 bài khóa kèm audio, nhại theo từng câu. Làm phần Nghe và Đọc trong sách bài tập, chụp ảnh gửi Claude chấm. Trọng tâm: 你家有几口人？· 你女儿今年几岁了？· 你今年多大？· 他今年多大年纪？ Tự tick khi xong."
    },
    {
     "go": "cards",
-    "t": "Ôn 9 từ hôm qua: 英语 · 就是 · 专业 · 时候 · 开始 · 听说 · 当然 · 可是 · 研究",
-    "s": "Thẻ ghi nhớ, từ hôm qua lên trước. Nói 1 câu với mỗi từ rồi mới lật, ví dụ 我的专业是工程。",
+    "t": "Ôn từ chưa thuộc: 就是 · 问题 · 研究 + gia đình",
+    "s": "Thẻ ghi nhớ, 3 từ hôm qua lên trước, rồi 爸爸 哥哥 姐姐 弟弟 妹妹 孩子 男. Nói 1 câu với mỗi từ rồi mới lật, ví dụ 我有一个哥哥。",
     "words": [
-     "英语",
      "就是",
-     "专业",
-     "时候",
-     "开始",
-     "听说",
-     "当然",
-     "可是",
-     "研究"
+     "问题",
+     "研究",
+     "爸爸",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "男"
     ]
    },
    {
@@ -129,172 +79,213 @@
    },
    {
     "go": "gramdrill",
-    "t": "Ngữ pháp: 谁的 · 不是/没有",
-    "s": "Lỗi vừa mắc: 这是谁的汉语书？不是我的。",
+    "t": "Ngữ pháp Bài 5: hỏi tuổi · 有/几/口 · 哪/那/这",
+    "s": "几岁 (trẻ nhỏ) · 多大 (người trẻ) · 多大年纪 (người lớn tuổi). Tuổi không dùng 是: 他今年三十岁了。 Đạt 80% là xong.",
     "gram": [
-     "1-05",
-     "1-08",
-     "1-10",
-     "1-11"
+     "1-36",
+     "1-12",
+     "1-07",
+     "1-19",
+     "1-37"
     ]
-   },
-   {
-    "go": "hskmap",
-    "t": "Công thành: 10 từ mới",
-    "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe/Đọc/Nói/Viết cho 学 上学 小学 中学 大学 大学生 课 字 汉字 问题."
    },
    {
     "go": "skills",
     "skill": "listen",
     "t": "Nghe: 10 câu",
-    "s": "Từ mới lên trước. Chú ý xué (学, thanh 2) ≠ xuě (雪, thanh 3); zì (字) ≠ cì (次).",
+    "s": "Từ ôn lên trước. Chú ý 今年 jīnnián ≠ 今天 jīntiān; 几 jǐ ≠ 七 qī; 岁 suì ≠ 睡 shuì.",
     "words": [
-     "学",
-     "上学",
-     "小学",
-     "中学",
-     "大学",
-     "大学生",
-     "课",
-     "字",
-     "汉字",
+     "就是",
      "问题",
-     "英语",
-     "就是",
-     "专业",
-     "时候",
-     "开始",
-     "听说",
-     "当然",
-     "可是",
-     "研究"
-    ]
-   }
-  ],
-  "90": [
-   {
-    "go": "neww",
-    "t": "Học 10 từ mới HSK 1 (3.0): chủ đề trường lớp",
-    "s": "学 · 上学 · 小学 · 中学 · 大学 · 大学生 · 课 · 字 · 汉字 · 问题. Học hết bài rồi bấm 💾 Lưu bài. Mẹo: 学 xué = học; ghép 小/中/大 + 学 = tiểu/trung/đại học, thêm 生 = học sinh/sinh viên.",
-    "words": [
-     "学",
-     "上学",
-     "小学",
-     "中学",
-     "大学",
-     "大学生",
-     "课",
-     "字",
-     "汉字",
-     "问题"
-    ]
-   },
-   {
-    "go": "paper",
-    "t": "Viết ra giấy 10 từ mới",
-    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chú ý: 学 (phần trên 3 chấm + 冖, dưới 子) · 字 (宀 + 子) · 汉 (氵+ 又) · 题 (是 + 页) · 课 (讠+ 果).",
-    "words": [
-     "学",
-     "上学",
-     "小学",
-     "中学",
-     "大学",
-     "大学生",
-     "课",
-     "字",
-     "汉字",
-     "问题"
-    ]
-   },
-   {
-    "go": "cards",
-    "t": "Ôn 9 từ hôm qua: 英语 · 就是 · 专业 · 时候 · 开始 · 听说 · 当然 · 可是 · 研究",
-    "s": "Thẻ ghi nhớ, từ hôm qua lên trước. Nói 1 câu với mỗi từ rồi mới lật, ví dụ 我的专业是工程。",
-    "words": [
-     "英语",
-     "就是",
-     "专业",
-     "时候",
-     "开始",
-     "听说",
-     "当然",
-     "可是",
-     "研究"
-    ]
-   },
-   {
-    "go": "gramcycle",
-    "t": "Ôn ngữ pháp từ đầu",
-    "s": ""
-   },
-   {
-    "go": "hskmap",
-    "t": "Công thành: 10 từ mới",
-    "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe/Đọc/Nói/Viết cho 学 上学 小学 中学 大学 大学生 课 字 汉字 问题."
-   },
-   {
-    "go": "skills",
-    "skill": "listen",
-    "t": "Nghe: 10 câu",
-    "s": "Từ mới lên trước. Chú ý xué (学, thanh 2) ≠ xuě (雪, thanh 3); zì (字) ≠ cì (次).",
-    "words": [
-     "学",
-     "上学",
-     "小学",
-     "中学",
-     "大学",
-     "大学生",
-     "课",
-     "字",
-     "汉字",
-     "问题",
-     "英语",
-     "就是",
-     "专业",
-     "时候",
-     "开始",
-     "听说",
-     "当然",
-     "可是",
-     "研究"
+     "研究",
+     "爸爸",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "男",
+     "今年",
+     "多",
+     "了",
+     "年纪",
+     "岁",
+     "几",
+     "口",
+     "女儿"
     ]
    },
    {
     "go": "skills",
     "skill": "speak",
-    "t": "Nói: kể về việc học",
-    "s": "Nghe Nói Đọc Viết → Nói. Rồi tự nói 5 câu: 我是大学生/我大学毕业了。我在…大学学…。我的专业是…。我们每天上…节课。汉字很难，可是很有意思。",
+    "t": "Nói: gia đình và tuổi",
+    "s": "Nghe Nói Đọc Viết → Nói. Rồi tự nói 5 câu đủ chủ ngữ: 我家有…口人。我有…，没有…。我爸爸今年…岁。我今年二十四岁。我朋友的孩子六岁了。",
     "words": [
-     "学",
-     "上学",
-     "小学",
-     "中学",
-     "大学",
-     "大学生",
-     "课",
-     "字",
-     "汉字",
-     "问题"
-    ]
-   },
-   {
-    "go": "gramdrill",
-    "t": "Ngữ pháp: 谁的 · 不是/没有 · 在 + phương vị · giờ · 会",
-    "s": "Lỗi vừa mắc: 这是谁的汉语书？不是我的。(谁的 đứng trước danh từ; \"không phải\" = 不是, không dùng 没有). Đạt 80% là xong.",
-    "gram": [
-     "1-05",
-     "1-08",
-     "1-10",
-     "1-11",
-     "1-15",
-     "1-17",
-     "1-22"
+     "就是",
+     "问题",
+     "研究",
+     "爸爸",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "男",
+     "今年",
+     "多",
+     "了",
+     "年纪",
+     "岁",
+     "几",
+     "口",
+     "女儿"
     ]
    },
    {
     "go": "none",
-    "t": "Dịch 10 câu với Claude (viết ra giấy)",
-    "s": "Nhắn Claude \"dịch\". Viết ra giấy, chụp ảnh gửi chấm. Đạt 8/10 thì mở phần viết đoạn văn. Tự tick khi xong."
+    "t": "Hội thoại với Claude: gia đình + tuổi",
+    "s": "Nhắn Claude \"hội thoại\". Trả lời CÂU ĐỦ (chép khung câu hỏi, thay thông tin), có dấu 。. Tự tick khi xong."
+   }
+  ],
+  "90": [
+   {
+    "go": "none",
+    "t": "Sách HSK 1 – Bài 5 她女儿今年二十岁 (sách + sách bài tập)",
+    "s": "Đọc 3 bài khóa kèm audio, nhại theo từng câu. Làm phần Nghe và Đọc trong sách bài tập, chụp ảnh gửi Claude chấm. Trọng tâm: 你家有几口人？· 你女儿今年几岁了？· 你今年多大？· 他今年多大年纪？ Tự tick khi xong."
+   },
+   {
+    "go": "cards",
+    "t": "Ôn từ chưa thuộc: 就是 · 问题 · 研究 + gia đình",
+    "s": "Thẻ ghi nhớ, 3 từ hôm qua lên trước, rồi 爸爸 哥哥 姐姐 弟弟 妹妹 孩子 男. Nói 1 câu với mỗi từ rồi mới lật, ví dụ 我有一个哥哥。",
+    "words": [
+     "就是",
+     "问题",
+     "研究",
+     "爸爸",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "男"
+    ]
+   },
+   {
+    "go": "gramcycle",
+    "t": "Ôn ngữ pháp từ đầu",
+    "s": ""
+   },
+   {
+    "go": "gramdrill",
+    "t": "Ngữ pháp Bài 5: hỏi tuổi · 有/几/口 · 哪/那/这",
+    "s": "几岁 (trẻ nhỏ) · 多大 (người trẻ) · 多大年纪 (người lớn tuổi). Tuổi không dùng 是: 他今年三十岁了。 Đạt 80% là xong.",
+    "gram": [
+     "1-36",
+     "1-12",
+     "1-07",
+     "1-19",
+     "1-37"
+    ]
+   },
+   {
+    "go": "skills",
+    "skill": "listen",
+    "t": "Nghe: 10 câu",
+    "s": "Từ ôn lên trước. Chú ý 今年 jīnnián ≠ 今天 jīntiān; 几 jǐ ≠ 七 qī; 岁 suì ≠ 睡 shuì.",
+    "words": [
+     "就是",
+     "问题",
+     "研究",
+     "爸爸",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "男",
+     "今年",
+     "多",
+     "了",
+     "年纪",
+     "岁",
+     "几",
+     "口",
+     "女儿"
+    ]
+   },
+   {
+    "go": "skills",
+    "skill": "read",
+    "t": "Đọc: 10 câu",
+    "s": "Từ ôn lên trước.",
+    "words": [
+     "就是",
+     "问题",
+     "研究",
+     "爸爸",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "男",
+     "今年",
+     "多",
+     "了",
+     "年纪",
+     "岁",
+     "几",
+     "口",
+     "女儿"
+    ]
+   },
+   {
+    "go": "skills",
+    "skill": "speak",
+    "t": "Nói: gia đình và tuổi",
+    "s": "Nghe Nói Đọc Viết → Nói. Rồi tự nói 5 câu đủ chủ ngữ: 我家有…口人。我有…，没有…。我爸爸今年…岁。我今年二十四岁。我朋友的孩子六岁了。",
+    "words": [
+     "就是",
+     "问题",
+     "研究",
+     "爸爸",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "男",
+     "今年",
+     "多",
+     "了",
+     "年纪",
+     "岁",
+     "几",
+     "口",
+     "女儿"
+    ]
+   },
+   {
+    "go": "paper",
+    "t": "Viết ra giấy: 就是 · 问题 · 研究 · 年纪 · 岁",
+    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chú ý: 题 (是 + 页) · 研 (石 + 开) · 究 (穴 + 九) · 纪 (纟+ 己) · 岁 (山 + 夕).",
+    "words": [
+     "就是",
+     "问题",
+     "研究",
+     "年纪",
+     "岁"
+    ]
+   },
+   {
+    "go": "hskmap",
+    "t": "Công thành: từ đang vây",
+    "s": "HSK Map → 🏹 Công thành: ưu tiên 就是 问题 研究 và các từ gia đình."
+   },
+   {
+    "go": "none",
+    "t": "Hội thoại với Claude: gia đình + tuổi",
+    "s": "Nhắn Claude \"hội thoại\". Trả lời CÂU ĐỦ (chép khung câu hỏi, thay thông tin), có dấu 。. Tự tick khi xong."
    }
   ]
  }
