@@ -725,8 +725,10 @@ function transQ(x,head,onAns,onNext){
   <form class="typ" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="zh" aria-label="Câu trả lời"><button class="btn pri">Kiểm tra</button><button type="button" class="btn" id="idk">Không biết</button></form>
   <div class="fb" id="fb"></div><div class="bar hide" id="go" style="margin-top:12px"><button class="btn pri" id="cont">Tiếp tục (Enter)</button><button class="btn hide" id="ovr">Tôi đã trả lời đúng</button></div>`;
   $('ti').focus();gram(x,false);let done=false;
-  const grade=v=>{if(/[一-鿿]/.test(v)){const a=plain(v),b=plain(x.h);return a===b?2:sim(a,b)>=.85?-1:0}
-    const a=nP(v),b=nP(x.p);return a===b?2:strip(a)===strip(b)?1:0};
+  // 要 + verb is also right where the key has 想 + verb (want). shortcut: only skips 想 + 家/人/法/起/到/你/他/她/我 (miss/think), extend if another meaning slips through
+  const YAO=/想(?![家人法起到你他她我])/g;
+  const grade=v=>{if(/[一-鿿]/.test(v)){const a=plain(v),b=plain(x.h),b2=plain(x.h.replace(YAO,'要'));return a===b||a===b2?2:sim(a,b)>=.85?-1:0}
+    const a=nP(v),b=nP(x.p),b2=nP(x.p.replace(/xiǎng(\s+)(?!jiā|rén|fǎ|qǐ|dào|nǐ|tā|wǒ)/g,'yào$1'));return a===b||a===b2?2:strip(a)===strip(b)||strip(a)===strip(b2)?1:0};
   const fin=r=>{if(done)return;done=true;const ok=r>0;$('ti').disabled=true;say(x.h);gram(x,true);gain(ok?20:0);
     fbShow(ok,x,onAns,onNext,r===2?'Chính xác!':r===1?'Đúng, nhưng thiếu/sai dấu thanh':r===-1?'Gần đúng, còn sai vài chữ':'Chưa đúng');
     if(!ok&&$('ti').value.trim())$('ovr').classList.remove('hide');
