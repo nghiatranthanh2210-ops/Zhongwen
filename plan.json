@@ -1,65 +1,92 @@
 {
- "date": "2026-12-09",
- "label": "Thứ Tư · ngày lẻ",
- "title": "Ngày lẻ: Nghe Nói Đọc Viết + hội thoại. Ôn 3 từ chưa thuộc hôm qua + từ gia đình + ôn ngữ pháp từ đầu.",
+ "date": "2026-12-13",
+ "label": "Chủ Nhật · ngày lẻ (ở nhà nội, không sách)",
+ "title": "Ngày lẻ: Nghe Nói Đọc Viết + hội thoại. Không từ mới. Ôn từ chưa thuộc 08–09/12, sửa lỗi 有/了/二·两, ôn ngữ pháp từ đầu.",
  "plans": {
   "30": [
    {
     "go": "cards",
-    "t": "Ôn từ chưa thuộc: 就是 · 问题 · 研究 + gia đình",
-    "s": "Thẻ ghi nhớ, 3 từ hôm qua lên trước, rồi 爸爸 哥哥 姐姐 弟弟 妹妹 孩子 男. Nói 1 câu với mỗi từ rồi mới lật, ví dụ 我有一个哥哥。",
+    "t": "Ôn từ chưa thuộc: 问题 · 就是 · 研究 · 学 · 中学 + gia đình",
+    "s": "Thẻ ghi nhớ. Nói 1 câu đủ chủ ngữ rồi mới lật, ví dụ 我有一个哥哥。 / 这个问题很难。",
     "words": [
-     "就是",
      "问题",
+     "就是",
      "研究",
+     "学",
+     "中学",
      "爸爸",
      "哥哥",
      "姐姐",
      "弟弟",
      "妹妹",
      "孩子",
-     "男"
+     "男",
+     "今年",
+     "多",
+     "年纪"
     ]
    },
    {
-    "go": "gramcycle",
-    "t": "Ôn ngữ pháp từ đầu",
-    "s": ""
+    "go": "gramdrill",
+    "t": "Sửa lỗi 09/12: 有 · 了 · 二/两 · 没有",
+    "s": "有 không đi với 了 khi nói 'có': 我有一个哥哥。 (không 我有了). Trước lượng từ dùng 两: 两个孩子, không 二个. Đếm số: 二十二. Đạt 80% là xong.",
+    "gram": [
+     "1-12",
+     "1-11",
+     "1-26",
+     "1-44"
+    ]
    },
    {
-    "go": "gramdrill",
-    "t": "Ngữ pháp Bài 5: hỏi tuổi · 有/几/口 · 哪/那/这",
-    "s": "几岁 (trẻ nhỏ) · 多大 (người trẻ) · 多大年纪 (người lớn tuổi). Tuổi không dùng 是: 他今年三十岁了。 Đạt 80% là xong.",
-    "gram": [
-     "1-36",
-     "1-12",
-     "1-07",
-     "1-19",
-     "1-37"
+    "go": "skills",
+    "skill": "speak",
+    "t": "Nói: gia đình + trường lớp",
+    "s": "Rồi tự nói 5 câu đủ: 我家有…口人。我有两个…。我爸爸今年…岁了。我是大学生/工程师。我觉得汉语不难。 Chú ý -an/-ang: 岘港 Xiàngǎng.",
+    "words": [
+     "问题",
+     "就是",
+     "研究",
+     "学",
+     "中学",
+     "爸爸",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "男",
+     "今年",
+     "多",
+     "年纪"
     ]
    },
    {
     "go": "none",
-    "t": "Hội thoại với Claude: gia đình + tuổi",
+    "t": "Hội thoại với Claude: gia đình + trường lớp",
     "s": "Nhắn Claude \"hội thoại\". Trả lời CÂU ĐỦ (chép khung câu hỏi, thay thông tin), có dấu 。. Tự tick khi xong."
    }
   ],
   "60": [
    {
     "go": "cards",
-    "t": "Ôn từ chưa thuộc: 就是 · 问题 · 研究 + gia đình",
-    "s": "Thẻ ghi nhớ, 3 từ hôm qua lên trước, rồi 爸爸 哥哥 姐姐 弟弟 妹妹 孩子 男. Nói 1 câu với mỗi từ rồi mới lật, ví dụ 我有一个哥哥。",
+    "t": "Ôn từ chưa thuộc: 问题 · 就是 · 研究 · 学 · 中学 + gia đình",
+    "s": "Thẻ ghi nhớ. Nói 1 câu đủ chủ ngữ rồi mới lật, ví dụ 我有一个哥哥。 / 这个问题很难。",
     "words": [
-     "就是",
      "问题",
+     "就是",
      "研究",
+     "学",
+     "中学",
      "爸爸",
      "哥哥",
      "姐姐",
      "弟弟",
      "妹妹",
      "孩子",
-     "男"
+     "男",
+     "今年",
+     "多",
+     "年纪"
     ]
    },
    {
@@ -69,25 +96,26 @@
    },
    {
     "go": "gramdrill",
-    "t": "Ngữ pháp Bài 5: hỏi tuổi · 有/几/口 · 哪/那/这",
-    "s": "几岁 (trẻ nhỏ) · 多大 (người trẻ) · 多大年纪 (người lớn tuổi). Tuổi không dùng 是: 他今年三十岁了。 Đạt 80% là xong.",
+    "t": "Sửa lỗi 09/12: 有 · 了 · 二/两 · 没有",
+    "s": "有 không đi với 了 khi nói 'có': 我有一个哥哥。 (không 我有了). Trước lượng từ dùng 两: 两个孩子, không 二个. Đếm số: 二十二. Đạt 80% là xong.",
     "gram": [
-     "1-36",
      "1-12",
-     "1-07",
-     "1-19",
-     "1-37"
+     "1-11",
+     "1-26",
+     "1-44"
     ]
    },
    {
     "go": "skills",
     "skill": "listen",
     "t": "Nghe: 10 câu",
-    "s": "Từ ôn lên trước. Chú ý 今年 jīnnián ≠ 今天 jīntiān; 几 jǐ ≠ 七 qī; 岁 suì ≠ 睡 shuì.",
+    "s": "Từ ôn lên trước. Chú ý 今年 jīnnián ≠ 今天 jīntiān · 问 wèn ≠ 文 wén (thanh) · 学 xué ≠ 雪 xuě.",
     "words": [
-     "就是",
      "问题",
+     "就是",
      "研究",
+     "学",
+     "中学",
      "爸爸",
      "哥哥",
      "姐姐",
@@ -97,23 +125,20 @@
      "男",
      "今年",
      "多",
-     "了",
-     "年纪",
-     "岁",
-     "几",
-     "口",
-     "女儿"
+     "年纪"
     ]
    },
    {
     "go": "skills",
     "skill": "speak",
-    "t": "Nói: gia đình và tuổi",
-    "s": "Nghe Nói Đọc Viết → Nói. Rồi tự nói 5 câu đủ chủ ngữ: 我家有…口人。我有…，没有…。我爸爸今年…岁。我今年二十四岁。我朋友的孩子六岁了。",
+    "t": "Nói: gia đình + trường lớp",
+    "s": "Rồi tự nói 5 câu đủ: 我家有…口人。我有两个…。我爸爸今年…岁了。我是大学生/工程师。我觉得汉语不难。 Chú ý -an/-ang: 岘港 Xiàngǎng.",
     "words": [
-     "就是",
      "问题",
+     "就是",
      "研究",
+     "学",
+     "中学",
      "爸爸",
      "哥哥",
      "姐姐",
@@ -123,64 +148,38 @@
      "男",
      "今年",
      "多",
-     "了",
-     "年纪",
-     "岁",
-     "几",
-     "口",
-     "女儿"
+     "年纪"
+    ]
+   },
+   {
+    "go": "paper",
+    "t": "Viết ra giấy: 5 từ hay sai",
+    "s": "Không có từ mới hôm nay → viết từ ôn: 问题 · 研究 · 哥哥 · 孩子 · 年纪. Mỗi chữ 3–5 lần, che mẫu viết lại.",
+    "words": [
+     "问题",
+     "研究",
+     "哥哥",
+     "孩子",
+     "年纪"
     ]
    },
    {
     "go": "none",
-    "t": "Hội thoại với Claude: gia đình + tuổi",
+    "t": "Hội thoại với Claude: gia đình + trường lớp",
     "s": "Nhắn Claude \"hội thoại\". Trả lời CÂU ĐỦ (chép khung câu hỏi, thay thông tin), có dấu 。. Tự tick khi xong."
    }
   ],
   "90": [
    {
     "go": "cards",
-    "t": "Ôn từ chưa thuộc: 就是 · 问题 · 研究 + gia đình",
-    "s": "Thẻ ghi nhớ, 3 từ hôm qua lên trước, rồi 爸爸 哥哥 姐姐 弟弟 妹妹 孩子 男. Nói 1 câu với mỗi từ rồi mới lật, ví dụ 我有一个哥哥。",
+    "t": "Ôn từ chưa thuộc: 问题 · 就是 · 研究 · 学 · 中学 + gia đình",
+    "s": "Thẻ ghi nhớ. Nói 1 câu đủ chủ ngữ rồi mới lật, ví dụ 我有一个哥哥。 / 这个问题很难。",
     "words": [
-     "就是",
      "问题",
-     "研究",
-     "爸爸",
-     "哥哥",
-     "姐姐",
-     "弟弟",
-     "妹妹",
-     "孩子",
-     "男"
-    ]
-   },
-   {
-    "go": "gramcycle",
-    "t": "Ôn ngữ pháp từ đầu",
-    "s": ""
-   },
-   {
-    "go": "gramdrill",
-    "t": "Ngữ pháp Bài 5: hỏi tuổi · 有/几/口 · 哪/那/这",
-    "s": "几岁 (trẻ nhỏ) · 多大 (người trẻ) · 多大年纪 (người lớn tuổi). Tuổi không dùng 是: 他今年三十岁了。 Đạt 80% là xong.",
-    "gram": [
-     "1-36",
-     "1-12",
-     "1-07",
-     "1-19",
-     "1-37"
-    ]
-   },
-   {
-    "go": "skills",
-    "skill": "listen",
-    "t": "Nghe: 10 câu",
-    "s": "Từ ôn lên trước. Chú ý 今年 jīnnián ≠ 今天 jīntiān; 几 jǐ ≠ 七 qī; 岁 suì ≠ 睡 shuì.",
-    "words": [
      "就是",
-     "问题",
      "研究",
+     "学",
+     "中学",
      "爸爸",
      "哥哥",
      "姐姐",
@@ -190,12 +189,46 @@
      "男",
      "今年",
      "多",
-     "了",
-     "年纪",
-     "岁",
-     "几",
-     "口",
-     "女儿"
+     "年纪"
+    ]
+   },
+   {
+    "go": "gramcycle",
+    "t": "Ôn ngữ pháp từ đầu",
+    "s": ""
+   },
+   {
+    "go": "gramdrill",
+    "t": "Sửa lỗi 09/12: 有 · 了 · 二/两 · 没有",
+    "s": "有 không đi với 了 khi nói 'có': 我有一个哥哥。 (không 我有了). Trước lượng từ dùng 两: 两个孩子, không 二个. Đếm số: 二十二. Đạt 80% là xong.",
+    "gram": [
+     "1-12",
+     "1-11",
+     "1-26",
+     "1-44"
+    ]
+   },
+   {
+    "go": "skills",
+    "skill": "listen",
+    "t": "Nghe: 10 câu",
+    "s": "Từ ôn lên trước. Chú ý 今年 jīnnián ≠ 今天 jīntiān · 问 wèn ≠ 文 wén (thanh) · 学 xué ≠ 雪 xuě.",
+    "words": [
+     "问题",
+     "就是",
+     "研究",
+     "学",
+     "中学",
+     "爸爸",
+     "哥哥",
+     "姐姐",
+     "弟弟",
+     "妹妹",
+     "孩子",
+     "男",
+     "今年",
+     "多",
+     "年纪"
     ]
    },
    {
@@ -204,9 +237,11 @@
     "t": "Đọc: 10 câu",
     "s": "Từ ôn lên trước.",
     "words": [
-     "就是",
      "问题",
+     "就是",
      "研究",
+     "学",
+     "中学",
      "爸爸",
      "哥哥",
      "姐姐",
@@ -216,23 +251,20 @@
      "男",
      "今年",
      "多",
-     "了",
-     "年纪",
-     "岁",
-     "几",
-     "口",
-     "女儿"
+     "年纪"
     ]
    },
    {
     "go": "skills",
     "skill": "speak",
-    "t": "Nói: gia đình và tuổi",
-    "s": "Nghe Nói Đọc Viết → Nói. Rồi tự nói 5 câu đủ chủ ngữ: 我家有…口人。我有…，没有…。我爸爸今年…岁。我今年二十四岁。我朋友的孩子六岁了。",
+    "t": "Nói: gia đình + trường lớp",
+    "s": "Rồi tự nói 5 câu đủ: 我家有…口人。我有两个…。我爸爸今年…岁了。我是大学生/工程师。我觉得汉语不难。 Chú ý -an/-ang: 岘港 Xiàngǎng.",
     "words": [
-     "就是",
      "问题",
+     "就是",
      "研究",
+     "学",
+     "中学",
      "爸爸",
      "哥哥",
      "姐姐",
@@ -242,34 +274,29 @@
      "男",
      "今年",
      "多",
-     "了",
-     "年纪",
-     "岁",
-     "几",
-     "口",
-     "女儿"
+     "年纪"
     ]
    },
    {
     "go": "paper",
-    "t": "Viết ra giấy: 就是 · 问题 · 研究 · 年纪 · 岁",
-    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Chú ý: 题 (是 + 页) · 研 (石 + 开) · 究 (穴 + 九) · 纪 (纟+ 己) · 岁 (山 + 夕).",
+    "t": "Viết ra giấy: 5 từ hay sai",
+    "s": "Không có từ mới hôm nay → viết từ ôn: 问题 · 研究 · 哥哥 · 孩子 · 年纪. Mỗi chữ 3–5 lần, che mẫu viết lại.",
     "words": [
-     "就是",
      "问题",
      "研究",
-     "年纪",
-     "岁"
+     "哥哥",
+     "孩子",
+     "年纪"
     ]
    },
    {
     "go": "hskmap",
     "t": "Công thành: từ đang vây",
-    "s": "HSK Map → 🏹 Công thành: ưu tiên 就是 问题 研究 và các từ gia đình."
+    "s": "HSK Map → 🏹 Công thành: phá cửa còn lại của các thành đang vây (学 中学 问题 + gia đình)."
    },
    {
     "go": "none",
-    "t": "Hội thoại với Claude: gia đình + tuổi",
+    "t": "Hội thoại với Claude: gia đình + trường lớp",
     "s": "Nhắn Claude \"hội thoại\". Trả lời CÂU ĐỦ (chép khung câu hỏi, thay thông tin), có dấu 。. Tự tick khi xong."
    }
   ]
