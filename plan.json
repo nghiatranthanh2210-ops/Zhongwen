@@ -1,13 +1,13 @@
 {
- "date": "2026-12-14",
- "label": "Thứ Hai · ngày chẵn (ở nhà nội, không sách)",
- "title": "Ngày chẵn: từ vựng. 10 từ mới HSK 1 (3.0) chủ đề ăn uống + ôn từ chưa thuộc + ôn ngữ pháp từ đầu.",
+ "date": "2026-12-15",
+ "label": "Thứ Ba · ngày lẻ (ở nhà nội, không sách)",
+ "title": "Ngày lẻ: không từ mới. Ôn 10 từ ăn uống hôm qua + nghe nói đọc viết + ôn ngữ pháp từ đầu + hội thoại.",
  "plans": {
   "30": [
    {
-    "go": "neww",
-    "t": "Học 10 từ mới HSK 1 (3.0): ăn uống",
-    "s": "Bài \"14/12 · Ăn uống (HSK 1)\". Học hết các bước, xong bấm 💾 Lưu bài. Chú ý: 菜 cài (thanh 4) · 饺 jiǎo · 鸡 jī ≠ 几 jǐ · 超 chāo · 面条儿 đọc miàntiáor.",
+    "go": "cards",
+    "t": "Ôn 10 từ ăn uống hôm qua + từ chưa thuộc",
+    "s": "Thẻ ghi nhớ. Nói 1 câu đủ chủ ngữ rồi mới lật: 我喜欢吃饺子。/ 我有一个哥哥。",
     "words": [
      "米饭",
      "菜",
@@ -18,13 +18,19 @@
      "鸡蛋",
      "做饭",
      "好吃",
-     "超市"
+     "超市",
+     "哥哥",
+     "孩子",
+     "年纪",
+     "今年",
+     "问题",
+     "就是"
     ]
    },
    {
     "go": "paper",
-    "t": "Viết ra giấy 10 từ mới",
-    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Dễ sai: 饭/饺/包 (bộ 饣 3 nét) · 蛋 (疋 + 虫) · 超 (走 + 召) · 菜 (艹 + 采). Tick từ đã nhớ, từ chưa tick sẽ học lại.",
+    "t": "Viết ra giấy lại 10 từ ăn uống",
+    "s": "Che mẫu, viết từ trí nhớ. Dễ sai: 饭/饺/包 (饣 3 nét) · 蛋 (疋+虫) · 超 (走+召) · 菜 (艹+采). Từ chưa tick sẽ học lại.",
     "words": [
      "米饭",
      "菜",
@@ -36,35 +42,48 @@
      "做饭",
      "好吃",
      "超市"
-    ]
-   },
-   {
-    "go": "cards",
-    "t": "Ôn từ chưa thuộc: 问题 · 就是 · 研究 · 学 · 中学 + gia đình",
-    "s": "Thẻ ghi nhớ. Nói 1 câu đủ chủ ngữ rồi mới lật, ví dụ 这个问题很难。 / 我有一个哥哥。",
-    "words": [
-     "问题",
-     "就是",
-     "研究",
-     "学",
-     "中学",
-     "哥哥",
-     "孩子",
-     "年纪",
-     "今年"
     ]
    },
    {
     "go": "gramcycle",
     "t": "Ôn ngữ pháp từ đầu",
     "s": ""
+   },
+   {
+    "go": "skills",
+    "skill": "speak",
+    "t": "Nói: ăn uống",
+    "s": "Rồi tự nói 5 câu đủ, có 。: 我早上常常吃面包和鸡蛋。我妈妈做饭很好吃。我想去超市买东西。",
+    "words": [
+     "米饭",
+     "菜",
+     "面条儿",
+     "饺子",
+     "包子",
+     "面包",
+     "鸡蛋",
+     "做饭",
+     "好吃",
+     "超市",
+     "哥哥",
+     "孩子",
+     "年纪",
+     "今年",
+     "问题",
+     "就是"
+    ]
+   },
+   {
+    "go": "none",
+    "t": "Hội thoại với Claude: ăn uống + gia đình",
+    "s": "Trả lời CÂU ĐỦ (chép khung câu hỏi, thay thông tin), câu 2 ý trả lời cả 2, có dấu 。. Tự tick khi xong."
    }
   ],
   "60": [
    {
-    "go": "neww",
-    "t": "Học 10 từ mới HSK 1 (3.0): ăn uống",
-    "s": "Bài \"14/12 · Ăn uống (HSK 1)\". Học hết các bước, xong bấm 💾 Lưu bài. Chú ý: 菜 cài (thanh 4) · 饺 jiǎo · 鸡 jī ≠ 几 jǐ · 超 chāo · 面条儿 đọc miàntiáor.",
+    "go": "cards",
+    "t": "Ôn 10 từ ăn uống hôm qua + từ chưa thuộc",
+    "s": "Thẻ ghi nhớ. Nói 1 câu đủ chủ ngữ rồi mới lật: 我喜欢吃饺子。/ 我有一个哥哥。",
     "words": [
      "米饭",
      "菜",
@@ -75,13 +94,19 @@
      "鸡蛋",
      "做饭",
      "好吃",
-     "超市"
+     "超市",
+     "哥哥",
+     "孩子",
+     "年纪",
+     "今年",
+     "问题",
+     "就是"
     ]
    },
    {
     "go": "paper",
-    "t": "Viết ra giấy 10 từ mới",
-    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Dễ sai: 饭/饺/包 (bộ 饣 3 nét) · 蛋 (疋 + 虫) · 超 (走 + 召) · 菜 (艹 + 采). Tick từ đã nhớ, từ chưa tick sẽ học lại.",
+    "t": "Viết ra giấy lại 10 từ ăn uống",
+    "s": "Che mẫu, viết từ trí nhớ. Dễ sai: 饭/饺/包 (饣 3 nét) · 蛋 (疋+虫) · 超 (走+召) · 菜 (艹+采). Từ chưa tick sẽ học lại.",
     "words": [
      "米饭",
      "菜",
@@ -93,22 +118,6 @@
      "做饭",
      "好吃",
      "超市"
-    ]
-   },
-   {
-    "go": "cards",
-    "t": "Ôn từ chưa thuộc: 问题 · 就是 · 研究 · 学 · 中学 + gia đình",
-    "s": "Thẻ ghi nhớ. Nói 1 câu đủ chủ ngữ rồi mới lật, ví dụ 这个问题很难。 / 我有一个哥哥。",
-    "words": [
-     "问题",
-     "就是",
-     "研究",
-     "学",
-     "中学",
-     "哥哥",
-     "孩子",
-     "年纪",
-     "今年"
     ]
    },
    {
@@ -118,7 +127,7 @@
    },
    {
     "go": "gramdrill",
-    "t": "Ngữ pháp cho chủ đề ăn uống: 想 · 可以 · 怎么样 · câu liên động",
+    "t": "Ngữ pháp ăn uống: 想 · 可以 · 怎么样 · câu liên động",
     "s": "我想吃饺子。· 我可以吃一点儿吗？· 这个菜怎么样？→ 我觉得很好吃。· 我去超市买鸡蛋。 Đạt 80% là xong.",
     "gram": [
      "1-21",
@@ -131,7 +140,7 @@
     "go": "skills",
     "skill": "listen",
     "t": "Nghe: 10 câu",
-    "s": "Từ mới lên trước. Chú ý 菜 cài ≠ 在 zài · 饺子 jiǎozi ≠ 桌子 zhuōzi · 包 bāo ≠ 宝 bǎo.",
+    "s": "Từ hôm qua lên trước. 菜 cài ≠ 在 zài · 鸡 jī ≠ 几 jǐ · 饺子 jiǎozi ≠ 桌子 zhuōzi.",
     "words": [
      "米饭",
      "菜",
@@ -143,22 +152,19 @@
      "做饭",
      "好吃",
      "超市",
-     "问题",
-     "就是",
-     "研究",
-     "学",
-     "中学",
      "哥哥",
      "孩子",
      "年纪",
-     "今年"
+     "今年",
+     "问题",
+     "就是"
     ]
    },
    {
     "go": "skills",
     "skill": "speak",
     "t": "Nói: ăn uống",
-    "s": "Rồi tự nói 5 câu đủ: 我早上常常吃面包和鸡蛋。我喜欢吃饺子。我妈妈做饭很好吃。我想去超市买东西。米饭很好吃。",
+    "s": "Rồi tự nói 5 câu đủ, có 。: 我早上常常吃面包和鸡蛋。我妈妈做饭很好吃。我想去超市买东西。",
     "words": [
      "米饭",
      "菜",
@@ -170,117 +176,19 @@
      "做饭",
      "好吃",
      "超市",
-     "问题",
-     "就是",
-     "研究",
-     "学",
-     "中学",
      "哥哥",
      "孩子",
      "年纪",
-     "今年"
-    ]
-   }
-  ],
-  "90": [
-   {
-    "go": "neww",
-    "t": "Học 10 từ mới HSK 1 (3.0): ăn uống",
-    "s": "Bài \"14/12 · Ăn uống (HSK 1)\". Học hết các bước, xong bấm 💾 Lưu bài. Chú ý: 菜 cài (thanh 4) · 饺 jiǎo · 鸡 jī ≠ 几 jǐ · 超 chāo · 面条儿 đọc miàntiáor.",
-    "words": [
-     "米饭",
-     "菜",
-     "面条儿",
-     "饺子",
-     "包子",
-     "面包",
-     "鸡蛋",
-     "做饭",
-     "好吃",
-     "超市"
-    ]
-   },
-   {
-    "go": "paper",
-    "t": "Viết ra giấy 10 từ mới",
-    "s": "Mỗi chữ 3–5 lần, che mẫu viết lại. Dễ sai: 饭/饺/包 (bộ 饣 3 nét) · 蛋 (疋 + 虫) · 超 (走 + 召) · 菜 (艹 + 采). Tick từ đã nhớ, từ chưa tick sẽ học lại.",
-    "words": [
-     "米饭",
-     "菜",
-     "面条儿",
-     "饺子",
-     "包子",
-     "面包",
-     "鸡蛋",
-     "做饭",
-     "好吃",
-     "超市"
-    ]
-   },
-   {
-    "go": "cards",
-    "t": "Ôn từ chưa thuộc: 问题 · 就是 · 研究 · 学 · 中学 + gia đình",
-    "s": "Thẻ ghi nhớ. Nói 1 câu đủ chủ ngữ rồi mới lật, ví dụ 这个问题很难。 / 我有一个哥哥。",
-    "words": [
+     "今年",
      "问题",
-     "就是",
-     "研究",
-     "学",
-     "中学",
-     "哥哥",
-     "孩子",
-     "年纪",
-     "今年"
-    ]
-   },
-   {
-    "go": "gramcycle",
-    "t": "Ôn ngữ pháp từ đầu",
-    "s": ""
-   },
-   {
-    "go": "gramdrill",
-    "t": "Ngữ pháp cho chủ đề ăn uống: 想 · 可以 · 怎么样 · câu liên động",
-    "s": "我想吃饺子。· 我可以吃一点儿吗？· 这个菜怎么样？→ 我觉得很好吃。· 我去超市买鸡蛋。 Đạt 80% là xong.",
-    "gram": [
-     "1-21",
-     "1-24",
-     "1-29",
-     "1-47"
-    ]
-   },
-   {
-    "go": "skills",
-    "skill": "listen",
-    "t": "Nghe: 10 câu",
-    "s": "Từ mới lên trước. Chú ý 菜 cài ≠ 在 zài · 饺子 jiǎozi ≠ 桌子 zhuōzi · 包 bāo ≠ 宝 bǎo.",
-    "words": [
-     "米饭",
-     "菜",
-     "面条儿",
-     "饺子",
-     "包子",
-     "面包",
-     "鸡蛋",
-     "做饭",
-     "好吃",
-     "超市",
-     "问题",
-     "就是",
-     "研究",
-     "学",
-     "中学",
-     "哥哥",
-     "孩子",
-     "年纪",
-     "今年"
+     "就是"
     ]
    },
    {
     "go": "skills",
     "skill": "read",
     "t": "Đọc: 10 câu",
-    "s": "Từ mới lên trước.",
+    "s": "Từ hôm qua lên trước.",
     "words": [
      "米饭",
      "菜",
@@ -292,22 +200,130 @@
      "做饭",
      "好吃",
      "超市",
-     "问题",
-     "就是",
-     "研究",
-     "学",
-     "中学",
      "哥哥",
      "孩子",
      "年纪",
-     "今年"
+     "今年",
+     "问题",
+     "就是"
+    ]
+   },
+   {
+    "go": "none",
+    "t": "Hội thoại với Claude: ăn uống + gia đình",
+    "s": "Trả lời CÂU ĐỦ (chép khung câu hỏi, thay thông tin), câu 2 ý trả lời cả 2, có dấu 。. Tự tick khi xong."
+   }
+  ],
+  "90": [
+   {
+    "go": "cards",
+    "t": "Ôn 10 từ ăn uống hôm qua + từ chưa thuộc",
+    "s": "Thẻ ghi nhớ. Nói 1 câu đủ chủ ngữ rồi mới lật: 我喜欢吃饺子。/ 我有一个哥哥。",
+    "words": [
+     "米饭",
+     "菜",
+     "面条儿",
+     "饺子",
+     "包子",
+     "面包",
+     "鸡蛋",
+     "做饭",
+     "好吃",
+     "超市",
+     "哥哥",
+     "孩子",
+     "年纪",
+     "今年",
+     "问题",
+     "就是"
+    ]
+   },
+   {
+    "go": "paper",
+    "t": "Viết ra giấy lại 10 từ ăn uống",
+    "s": "Che mẫu, viết từ trí nhớ. Dễ sai: 饭/饺/包 (饣 3 nét) · 蛋 (疋+虫) · 超 (走+召) · 菜 (艹+采). Từ chưa tick sẽ học lại.",
+    "words": [
+     "米饭",
+     "菜",
+     "面条儿",
+     "饺子",
+     "包子",
+     "面包",
+     "鸡蛋",
+     "做饭",
+     "好吃",
+     "超市"
+    ]
+   },
+   {
+    "go": "gramcycle",
+    "t": "Ôn ngữ pháp từ đầu",
+    "s": ""
+   },
+   {
+    "go": "gramdrill",
+    "t": "Ngữ pháp ăn uống: 想 · 可以 · 怎么样 · câu liên động",
+    "s": "我想吃饺子。· 我可以吃一点儿吗？· 这个菜怎么样？→ 我觉得很好吃。· 我去超市买鸡蛋。 Đạt 80% là xong.",
+    "gram": [
+     "1-21",
+     "1-24",
+     "1-29",
+     "1-47"
+    ]
+   },
+   {
+    "go": "skills",
+    "skill": "listen",
+    "t": "Nghe: 10 câu",
+    "s": "Từ hôm qua lên trước. 菜 cài ≠ 在 zài · 鸡 jī ≠ 几 jǐ · 饺子 jiǎozi ≠ 桌子 zhuōzi.",
+    "words": [
+     "米饭",
+     "菜",
+     "面条儿",
+     "饺子",
+     "包子",
+     "面包",
+     "鸡蛋",
+     "做饭",
+     "好吃",
+     "超市",
+     "哥哥",
+     "孩子",
+     "年纪",
+     "今年",
+     "问题",
+     "就是"
+    ]
+   },
+   {
+    "go": "skills",
+    "skill": "read",
+    "t": "Đọc: 10 câu",
+    "s": "Từ hôm qua lên trước.",
+    "words": [
+     "米饭",
+     "菜",
+     "面条儿",
+     "饺子",
+     "包子",
+     "面包",
+     "鸡蛋",
+     "做饭",
+     "好吃",
+     "超市",
+     "哥哥",
+     "孩子",
+     "年纪",
+     "今年",
+     "问题",
+     "就是"
     ]
    },
    {
     "go": "skills",
     "skill": "speak",
     "t": "Nói: ăn uống",
-    "s": "Rồi tự nói 5 câu đủ: 我早上常常吃面包和鸡蛋。我喜欢吃饺子。我妈妈做饭很好吃。我想去超市买东西。米饭很好吃。",
+    "s": "Rồi tự nói 5 câu đủ, có 。: 我早上常常吃面包和鸡蛋。我妈妈做饭很好吃。我想去超市买东西。",
     "words": [
      "米饭",
      "菜",
@@ -319,26 +335,47 @@
      "做饭",
      "好吃",
      "超市",
-     "问题",
-     "就是",
-     "研究",
-     "学",
-     "中学",
      "哥哥",
      "孩子",
      "年纪",
-     "今年"
+     "今年",
+     "问题",
+     "就是"
+    ]
+   },
+   {
+    "go": "skills",
+    "skill": "writeS",
+    "t": "Viết: sắp xếp câu + dịch Việt → Trung",
+    "s": "Nhớ: 好 + động từ = tính từ (好吃); câu liên động 去超市买鸡蛋.",
+    "words": [
+     "米饭",
+     "菜",
+     "面条儿",
+     "饺子",
+     "包子",
+     "面包",
+     "鸡蛋",
+     "做饭",
+     "好吃",
+     "超市",
+     "哥哥",
+     "孩子",
+     "年纪",
+     "今年",
+     "问题",
+     "就是"
     ]
    },
    {
     "go": "hskmap",
     "t": "Công thành: 10 từ ăn uống đang vây",
-    "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe · Đọc · Nói · Viết cho các từ mới."
+    "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe · Đọc · Nói · Viết."
    },
    {
     "go": "none",
-    "t": "Hội thoại với Claude: ăn uống",
-    "s": "Nhắn Claude \"hội thoại\". Trả lời CÂU ĐỦ (chép khung câu hỏi, thay thông tin), có dấu 。. Tự tick khi xong."
+    "t": "Hội thoại với Claude: ăn uống + gia đình",
+    "s": "Trả lời CÂU ĐỦ (chép khung câu hỏi, thay thông tin), câu 2 ý trả lời cả 2, có dấu 。. Tự tick khi xong."
    }
   ]
  }
