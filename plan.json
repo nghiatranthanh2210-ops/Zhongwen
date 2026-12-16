@@ -1,123 +1,80 @@
 {
- "date": "2026-12-15",
- "label": "Thứ Ba · ngày lẻ (ở nhà nội, không sách)",
- "title": "Ngày lẻ: không từ mới. Ôn 10 từ ăn uống hôm qua + nghe nói đọc viết + ôn ngữ pháp từ đầu + hội thoại.",
+ "date": "2026-12-16",
+ "label": "Thứ Tư · ngày chẵn (từ vựng)",
+ "title": "Ngày chẵn: 10 từ mới Đồ vật & ở nhà + ngữ pháp vị trí (上/下/里 · câu tồn hiện) + ôn từ ăn uống.",
  "plans": {
   "30": [
    {
-    "go": "cards",
-    "t": "Ôn 10 từ ăn uống hôm qua + từ chưa thuộc",
-    "s": "Thẻ ghi nhớ. Nói 1 câu đủ chủ ngữ rồi mới lật: 我喜欢吃饺子。/ 我有一个哥哥。",
-    "words": [
-     "米饭",
-     "菜",
-     "面条儿",
-     "饺子",
-     "包子",
-     "面包",
-     "鸡蛋",
-     "做饭",
-     "好吃",
-     "超市",
-     "哥哥",
-     "孩子",
-     "年纪",
-     "今年",
-     "问题",
-     "就是"
-    ]
+    "go": "neww",
+    "t": "Học 10 từ mới: Đồ vật & ở nhà",
+    "s": "东西 杯子 桌子 椅子 电脑 电话 狗 猫 休息 开. Xong bấm 💾 Lưu bài. Đọc nhẹ: dōngxi · bēizi · zhuōzi · yǐzi · xiūxi."
    },
    {
     "go": "paper",
-    "t": "Viết ra giấy lại 10 từ ăn uống",
-    "s": "Che mẫu, viết từ trí nhớ. Dễ sai: 饭/饺/包 (饣 3 nét) · 蛋 (疋+虫) · 超 (走+召) · 菜 (艹+采). Từ chưa tick sẽ học lại.",
+    "t": "Viết ra giấy 10 từ mới",
+    "s": "3–5 lần/chữ, che mẫu viết lại. Dễ sai: 狗/猫 (犭 3 nét) · 脑 (月 + 㐫) · 椅 (木 + 奇) · 桌 (⺊ + 日 + 木) · 息 (自 + 心).",
     "words": [
-     "米饭",
-     "菜",
-     "面条儿",
-     "饺子",
-     "包子",
-     "面包",
-     "鸡蛋",
-     "做饭",
-     "好吃",
-     "超市"
+     "东西",
+     "杯子",
+     "桌子",
+     "椅子",
+     "电脑",
+     "电话",
+     "狗",
+     "猫",
+     "休息",
+     "开"
     ]
    },
    {
-    "go": "gramcycle",
-    "t": "Ôn ngữ pháp từ đầu",
-    "s": ""
-   },
-   {
-    "go": "skills",
-    "skill": "speak",
-    "t": "Nói: ăn uống",
-    "s": "Rồi tự nói 5 câu đủ, có 。: 我早上常常吃面包和鸡蛋。我妈妈做饭很好吃。我想去超市买东西。",
-    "words": [
-     "米饭",
-     "菜",
-     "面条儿",
-     "饺子",
-     "包子",
-     "面包",
-     "鸡蛋",
-     "做饭",
-     "好吃",
-     "超市",
-     "哥哥",
-     "孩子",
-     "年纪",
-     "今年",
-     "问题",
-     "就是"
+    "go": "gramdrill",
+    "t": "Ngữ pháp mới: vị trí đồ vật",
+    "s": "桌子上有一个杯子。(câu tồn hiện: nơi + 有 + vật) · 杯子在桌子上。(vật + 在 + nơi) · 猫在椅子下边。Phương vị đứng SAU danh từ. Đạt 80% là xong.",
+    "gram": [
+     "1-40",
+     "1-46",
+     "1-15",
+     "1-12"
     ]
    },
    {
     "go": "none",
-    "t": "Hội thoại với Claude: ăn uống + gia đình",
-    "s": "Trả lời CÂU ĐỦ (chép khung câu hỏi, thay thông tin), câu 2 ý trả lời cả 2, có dấu 。. Tự tick khi xong."
+    "t": "Hội thoại với Claude: nhà bạn có gì? ở đâu?",
+    "s": "Trả lời CÂU ĐỦ (chép khung câu hỏi), câu 2 ý trả lời cả 2, có dấu 。. Tự tick khi xong."
    }
   ],
   "60": [
    {
-    "go": "cards",
-    "t": "Ôn 10 từ ăn uống hôm qua + từ chưa thuộc",
-    "s": "Thẻ ghi nhớ. Nói 1 câu đủ chủ ngữ rồi mới lật: 我喜欢吃饺子。/ 我有一个哥哥。",
-    "words": [
-     "米饭",
-     "菜",
-     "面条儿",
-     "饺子",
-     "包子",
-     "面包",
-     "鸡蛋",
-     "做饭",
-     "好吃",
-     "超市",
-     "哥哥",
-     "孩子",
-     "年纪",
-     "今年",
-     "问题",
-     "就是"
-    ]
+    "go": "neww",
+    "t": "Học 10 từ mới: Đồ vật & ở nhà",
+    "s": "东西 杯子 桌子 椅子 电脑 电话 狗 猫 休息 开. Xong bấm 💾 Lưu bài. Đọc nhẹ: dōngxi · bēizi · zhuōzi · yǐzi · xiūxi."
    },
    {
     "go": "paper",
-    "t": "Viết ra giấy lại 10 từ ăn uống",
-    "s": "Che mẫu, viết từ trí nhớ. Dễ sai: 饭/饺/包 (饣 3 nét) · 蛋 (疋+虫) · 超 (走+召) · 菜 (艹+采). Từ chưa tick sẽ học lại.",
+    "t": "Viết ra giấy 10 từ mới",
+    "s": "3–5 lần/chữ, che mẫu viết lại. Dễ sai: 狗/猫 (犭 3 nét) · 脑 (月 + 㐫) · 椅 (木 + 奇) · 桌 (⺊ + 日 + 木) · 息 (自 + 心).",
     "words": [
-     "米饭",
-     "菜",
-     "面条儿",
-     "饺子",
-     "包子",
-     "面包",
-     "鸡蛋",
-     "做饭",
-     "好吃",
-     "超市"
+     "东西",
+     "杯子",
+     "桌子",
+     "椅子",
+     "电脑",
+     "电话",
+     "狗",
+     "猫",
+     "休息",
+     "开"
+    ]
+   },
+   {
+    "go": "gramdrill",
+    "t": "Ngữ pháp mới: vị trí đồ vật",
+    "s": "桌子上有一个杯子。(câu tồn hiện: nơi + 有 + vật) · 杯子在桌子上。(vật + 在 + nơi) · 猫在椅子下边。Phương vị đứng SAU danh từ. Đạt 80% là xong.",
+    "gram": [
+     "1-40",
+     "1-46",
+     "1-15",
+     "1-12"
     ]
    },
    {
@@ -126,70 +83,44 @@
     "s": ""
    },
    {
-    "go": "gramdrill",
-    "t": "Ngữ pháp ăn uống: 想 · 可以 · 怎么样 · câu liên động",
-    "s": "我想吃饺子。· 我可以吃一点儿吗？· 这个菜怎么样？→ 我觉得很好吃。· 我去超市买鸡蛋。 Đạt 80% là xong.",
-    "gram": [
-     "1-21",
-     "1-24",
-     "1-29",
-     "1-47"
+    "go": "cards",
+    "t": "Ôn 10 từ ăn uống 14/12 + từ chưa thuộc",
+    "s": "Thẻ ghi nhớ. Nói 1 câu đủ rồi mới lật: 我妈妈做饭很好吃。",
+    "words": [
+     "米饭",
+     "菜",
+     "面条儿",
+     "饺子",
+     "包子",
+     "面包",
+     "鸡蛋",
+     "做饭",
+     "好吃",
+     "超市",
+     "哥哥",
+     "孩子",
+     "年纪",
+     "今年",
+     "问题",
+     "就是"
     ]
    },
    {
     "go": "skills",
     "skill": "listen",
     "t": "Nghe: 10 câu",
-    "s": "Từ hôm qua lên trước. 菜 cài ≠ 在 zài · 鸡 jī ≠ 几 jǐ · 饺子 jiǎozi ≠ 桌子 zhuōzi.",
+    "s": "Từ mới lên trước. 猫 māo ≠ 毛 máo · 狗 gǒu ≠ 够 gòu · 椅 yǐ ≠ 一 yī.",
     "words": [
-     "米饭",
-     "菜",
-     "面条儿",
-     "饺子",
-     "包子",
-     "面包",
-     "鸡蛋",
-     "做饭",
-     "好吃",
-     "超市",
-     "哥哥",
-     "孩子",
-     "年纪",
-     "今年",
-     "问题",
-     "就是"
-    ]
-   },
-   {
-    "go": "skills",
-    "skill": "speak",
-    "t": "Nói: ăn uống",
-    "s": "Rồi tự nói 5 câu đủ, có 。: 我早上常常吃面包和鸡蛋。我妈妈做饭很好吃。我想去超市买东西。",
-    "words": [
-     "米饭",
-     "菜",
-     "面条儿",
-     "饺子",
-     "包子",
-     "面包",
-     "鸡蛋",
-     "做饭",
-     "好吃",
-     "超市",
-     "哥哥",
-     "孩子",
-     "年纪",
-     "今年",
-     "问题",
-     "就是"
-    ]
-   },
-   {
-    "go": "skills",
-    "skill": "read",
-    "t": "Đọc: 10 câu",
-    "s": "Từ hôm qua lên trước.",
-    "words": [
+     "东西",
+     "杯子",
+     "桌子",
+     "椅子",
+     "电脑",
+     "电话",
+     "狗",
+     "猫",
+     "休息",
+     "开",
      "米饭",
      "菜",
      "面条儿",
@@ -210,49 +141,42 @@
    },
    {
     "go": "none",
-    "t": "Hội thoại với Claude: ăn uống + gia đình",
-    "s": "Trả lời CÂU ĐỦ (chép khung câu hỏi, thay thông tin), câu 2 ý trả lời cả 2, có dấu 。. Tự tick khi xong."
+    "t": "Hội thoại với Claude: nhà bạn có gì? ở đâu?",
+    "s": "Trả lời CÂU ĐỦ (chép khung câu hỏi), câu 2 ý trả lời cả 2, có dấu 。. Tự tick khi xong."
    }
   ],
   "90": [
    {
-    "go": "cards",
-    "t": "Ôn 10 từ ăn uống hôm qua + từ chưa thuộc",
-    "s": "Thẻ ghi nhớ. Nói 1 câu đủ chủ ngữ rồi mới lật: 我喜欢吃饺子。/ 我有一个哥哥。",
-    "words": [
-     "米饭",
-     "菜",
-     "面条儿",
-     "饺子",
-     "包子",
-     "面包",
-     "鸡蛋",
-     "做饭",
-     "好吃",
-     "超市",
-     "哥哥",
-     "孩子",
-     "年纪",
-     "今年",
-     "问题",
-     "就是"
-    ]
+    "go": "neww",
+    "t": "Học 10 từ mới: Đồ vật & ở nhà",
+    "s": "东西 杯子 桌子 椅子 电脑 电话 狗 猫 休息 开. Xong bấm 💾 Lưu bài. Đọc nhẹ: dōngxi · bēizi · zhuōzi · yǐzi · xiūxi."
    },
    {
     "go": "paper",
-    "t": "Viết ra giấy lại 10 từ ăn uống",
-    "s": "Che mẫu, viết từ trí nhớ. Dễ sai: 饭/饺/包 (饣 3 nét) · 蛋 (疋+虫) · 超 (走+召) · 菜 (艹+采). Từ chưa tick sẽ học lại.",
+    "t": "Viết ra giấy 10 từ mới",
+    "s": "3–5 lần/chữ, che mẫu viết lại. Dễ sai: 狗/猫 (犭 3 nét) · 脑 (月 + 㐫) · 椅 (木 + 奇) · 桌 (⺊ + 日 + 木) · 息 (自 + 心).",
     "words": [
-     "米饭",
-     "菜",
-     "面条儿",
-     "饺子",
-     "包子",
-     "面包",
-     "鸡蛋",
-     "做饭",
-     "好吃",
-     "超市"
+     "东西",
+     "杯子",
+     "桌子",
+     "椅子",
+     "电脑",
+     "电话",
+     "狗",
+     "猫",
+     "休息",
+     "开"
+    ]
+   },
+   {
+    "go": "gramdrill",
+    "t": "Ngữ pháp mới: vị trí đồ vật",
+    "s": "桌子上有一个杯子。(câu tồn hiện: nơi + 有 + vật) · 杯子在桌子上。(vật + 在 + nơi) · 猫在椅子下边。Phương vị đứng SAU danh từ. Đạt 80% là xong.",
+    "gram": [
+     "1-40",
+     "1-46",
+     "1-15",
+     "1-12"
     ]
    },
    {
@@ -261,21 +185,9 @@
     "s": ""
    },
    {
-    "go": "gramdrill",
-    "t": "Ngữ pháp ăn uống: 想 · 可以 · 怎么样 · câu liên động",
-    "s": "我想吃饺子。· 我可以吃一点儿吗？· 这个菜怎么样？→ 我觉得很好吃。· 我去超市买鸡蛋。 Đạt 80% là xong.",
-    "gram": [
-     "1-21",
-     "1-24",
-     "1-29",
-     "1-47"
-    ]
-   },
-   {
-    "go": "skills",
-    "skill": "listen",
-    "t": "Nghe: 10 câu",
-    "s": "Từ hôm qua lên trước. 菜 cài ≠ 在 zài · 鸡 jī ≠ 几 jǐ · 饺子 jiǎozi ≠ 桌子 zhuōzi.",
+    "go": "cards",
+    "t": "Ôn 10 từ ăn uống 14/12 + từ chưa thuộc",
+    "s": "Thẻ ghi nhớ. Nói 1 câu đủ rồi mới lật: 我妈妈做饭很好吃。",
     "words": [
      "米饭",
      "菜",
@@ -297,10 +209,20 @@
    },
    {
     "go": "skills",
-    "skill": "read",
-    "t": "Đọc: 10 câu",
-    "s": "Từ hôm qua lên trước.",
+    "skill": "listen",
+    "t": "Nghe: 10 câu",
+    "s": "Từ mới lên trước. 猫 māo ≠ 毛 máo · 狗 gǒu ≠ 够 gòu · 椅 yǐ ≠ 一 yī.",
     "words": [
+     "东西",
+     "杯子",
+     "桌子",
+     "椅子",
+     "电脑",
+     "电话",
+     "狗",
+     "猫",
+     "休息",
+     "开",
      "米饭",
      "菜",
      "面条儿",
@@ -322,33 +244,19 @@
    {
     "go": "skills",
     "skill": "speak",
-    "t": "Nói: ăn uống",
-    "s": "Rồi tự nói 5 câu đủ, có 。: 我早上常常吃面包和鸡蛋。我妈妈做饭很好吃。我想去超市买东西。",
+    "t": "Nói: nhà tôi có gì",
+    "s": "Tự nói 5 câu đủ, có 。: 我家有一只猫。我的电脑在桌子上。",
     "words": [
-     "米饭",
-     "菜",
-     "面条儿",
-     "饺子",
-     "包子",
-     "面包",
-     "鸡蛋",
-     "做饭",
-     "好吃",
-     "超市",
-     "哥哥",
-     "孩子",
-     "年纪",
-     "今年",
-     "问题",
-     "就是"
-    ]
-   },
-   {
-    "go": "skills",
-    "skill": "writeS",
-    "t": "Viết: sắp xếp câu + dịch Việt → Trung",
-    "s": "Nhớ: 好 + động từ = tính từ (好吃); câu liên động 去超市买鸡蛋.",
-    "words": [
+     "东西",
+     "杯子",
+     "桌子",
+     "椅子",
+     "电脑",
+     "电话",
+     "狗",
+     "猫",
+     "休息",
+     "开",
      "米饭",
      "菜",
      "面条儿",
@@ -369,13 +277,13 @@
    },
    {
     "go": "hskmap",
-    "t": "Công thành: 10 từ ăn uống đang vây",
+    "t": "Công thành: 10 thành Đồ vật & ở nhà",
     "s": "HSK Map → 🏹 Công thành: phá 4 cửa Nghe · Đọc · Nói · Viết."
    },
    {
     "go": "none",
-    "t": "Hội thoại với Claude: ăn uống + gia đình",
-    "s": "Trả lời CÂU ĐỦ (chép khung câu hỏi, thay thông tin), câu 2 ý trả lời cả 2, có dấu 。. Tự tick khi xong."
+    "t": "Hội thoại với Claude: nhà bạn có gì? ở đâu?",
+    "s": "Trả lời CÂU ĐỦ (chép khung câu hỏi), câu 2 ý trả lời cả 2, có dấu 。. Tự tick khi xong."
    }
   ]
  }
