@@ -429,11 +429,11 @@ function nextLearn(){const ids=Object.keys(L.lv).map(Number),left=ids.filter(i=>
   if($('svl'))$('svl').onclick=()=>{const n=saveLesson(false);toast(`💾 Đã lưu Bài ${L.lesson+1}: thuộc ${n}/${ids.length} từ. Lần sau học tiếp từ đây.`);learn()}}
 
 /* giải thích + câu ví dụ sau mỗi câu trả lời (examples.js do Claude soạn, thêm câu có chứa từ trong ngân hàng câu) */
-function mwH(w){const m=(window.MW||{})[w.h];if(!m)return'';const[a,b]=m.split('|');return`<div class="mw">${esc(a)} <span>${esc(b)}</span></div>`}
+function mwH(w){const m=(window.MW||{})[w.h];if(!m)return'';const[a,b]=m.split('|');return`<div class="mw">(${esc(a)} <span>${esc(b)}</span>)</div>`}
 function exShow(w){const fb=$('fb');if(!fb)return;let box=$('exb');if(!box){box=document.createElement('div');box.id='exb';fb.after(box)}
   const e=(window.EX||{})[w.h]||[],own=e.slice(1).map(x=>x.split('|')),seen=new Set(own.map(x=>x[0]));
   const bank=SENT.filter(x=>x.h.includes(w.h)&&!seen.has(x.h)).map(x=>[x.h,x.p,x.v]),ex=[...own,...bank].slice(0,3);
-  box.innerHTML=`<div class="exb"><div><span class="hz">${esc(w.h)}</span> <b>${esc(w.p)}</b> · ${esc(w.v)}${(window.MW||{})[w.h]?` · <b>${esc(MW[w.h].replace('|',' '))}</b>`:''}</div>${e[0]?`<p class="exn">${esc(e[0])}</p>`:''}
+  box.innerHTML=`<div class="exb"><div><span class="hz">${esc(w.h)}</span> <b>${esc(w.p)}</b> · ${esc(w.v)}${(window.MW||{})[w.h]?` · <b>(${esc(MW[w.h].replace('|',' '))})</b>`:''}</div>${e[0]?`<p class="exn">${esc(e[0])}</p>`:''}
   ${ex.length?`<div class="exl">${ex.map((x,i)=>`<button class="exs" data-i="${i}" aria-label="Nghe câu ${i+1}"><span class="exz">🔊 ${esc(x[0])}</span><span class="exp">${esc(x[1])}</span><span class="exv">${esc(x[2])}</span></button>`).join('')}</div>`:''}</div>`;
   box.querySelectorAll('.exs').forEach(b=>b.onclick=()=>say(ex[+b.dataset.i][0]))}
 /* trắc nghiệm dùng chung */
