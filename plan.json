@@ -46,7 +46,7 @@
    {
     "go": "none",
     "t": "Hội thoại với Claude: một ngày của bạn",
-    "s": "Giờ + nơi + làm gì (早上七点我在家吃早饭。). Trả lời CÂU ĐỦ, câu 2 ý trả lời cả 2, có dấu 。. Tự tick khi xong."
+    "s": "1) 你早上几点起床？起床以后你在哪儿吃早饭？ 2) 你的公司在哪儿？公司里有几台电脑？ 3) 你家有狗吗？有几只？ → Gõ câu trả lời gửi Claude trong chat. Trả lời CÂU ĐỦ, câu 2 ý trả lời cả 2, có dấu 。."
    }
   ],
   "60": [
@@ -127,7 +127,7 @@
    {
     "go": "none",
     "t": "Hội thoại với Claude: một ngày của bạn",
-    "s": "Giờ + nơi + làm gì (早上七点我在家吃早饭。). Trả lời CÂU ĐỦ, câu 2 ý trả lời cả 2, có dấu 。. Tự tick khi xong."
+    "s": "1) 你早上几点起床？起床以后你在哪儿吃早饭？ 2) 你的公司在哪儿？公司里有几台电脑？ 3) 你家有狗吗？有几只？ → Gõ câu trả lời gửi Claude trong chat. Trả lời CÂU ĐỦ, câu 2 ý trả lời cả 2, có dấu 。."
    }
   ],
   "90": [
@@ -243,7 +243,7 @@
    {
     "go": "none",
     "t": "Hội thoại với Claude: một ngày của bạn",
-    "s": "Giờ + nơi + làm gì (早上七点我在家吃早饭。). Trả lời CÂU ĐỦ, câu 2 ý trả lời cả 2, có dấu 。. Tự tick khi xong."
+    "s": "1) 你早上几点起床？起床以后你在哪儿吃早饭？ 2) 你的公司在哪儿？公司里有几台电脑？ 3) 你家有狗吗？有几只？ → Gõ câu trả lời gửi Claude trong chat. Trả lời CÂU ĐỦ, câu 2 ý trả lời cả 2, có dấu 。."
    }
   ]
  }
