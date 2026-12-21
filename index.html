@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script src="sync.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
@@ -141,7 +142,7 @@ select{font-size:16px;max-width:100%}
 </head>
 <body>
 <div class="app">
-<nav class="side" id="side" aria-label="Menu"><div class="brand"><span>学</span>Zhongwen</div><div class="tabs" role="tablist" aria-orientation="vertical"><p class="grp" role="presentation">Học</p><button role="tab" data-m="overview" aria-selected="false"><i aria-hidden="true">🏠</i>Tổng quan</button><button role="tab" data-m="plan" aria-selected="false"><i aria-hidden="true">📅</i>Lộ trình</button><p class="grp" role="presentation">Thư viện</p><button role="tab" data-m="grammar" aria-selected="false"><i aria-hidden="true">📘</i>Ngữ pháp</button><button role="tab" data-m="learn" aria-selected="false"><i aria-hidden="true">🆕</i>Học từ mới</button><button role="tab" data-m="cards" aria-selected="false"><i aria-hidden="true">🃏</i>Thẻ ghi nhớ</button><button role="tab" data-m="paper" aria-selected="false"><i aria-hidden="true">✏️</i>Viết ra giấy</button><p class="grp" role="presentation">Kỹ năng</p><button role="tab" data-m="skills" aria-selected="false"><i aria-hidden="true">🎧</i>Nghe Nói Đọc Viết</button><button role="tab" data-m="sound" aria-selected="false"><i aria-hidden="true">🔊</i>Phân biệt âm</button><button role="tab" data-m="hskk" aria-selected="false"><i aria-hidden="true">🗣️</i>Luyện nói HSKK</button><p class="grp" role="presentation">Kiểm tra</p><button role="tab" data-m="tower" aria-selected="false"><i aria-hidden="true">🏯</i>Vượt màn</button><button role="tab" data-m="test" aria-selected="false"><i aria-hidden="true">✅</i>Kiểm tra</button><button role="tab" data-m="write" aria-selected="false"><i aria-hidden="true">⌨️</i>Gõ đáp án</button><button role="tab" data-m="match" aria-selected="false"><i aria-hidden="true">🧩</i>Ghép thẻ</button><button role="tab" data-m="exam" aria-selected="false"><i aria-hidden="true">📝</i>Thi thử HSK</button><p class="grp" role="presentation">Của tôi</p><a href="hsk-map/"><i aria-hidden="true">🗺</i>HSK Map</a><a href="#" onclick="syncOut();return false"><i aria-hidden="true">📤</i>Sao chép tiến độ</a><a href="#" onclick="syncIn();return false"><i aria-hidden="true">📥</i>Nhập tiến độ</a></div></nav>
+<nav class="side" id="side" aria-label="Menu"><div class="brand"><span>学</span>Zhongwen</div><div class="tabs" role="tablist" aria-orientation="vertical"><p class="grp" role="presentation">Học</p><button role="tab" data-m="overview" aria-selected="false"><i aria-hidden="true">🏠</i>Tổng quan</button><button role="tab" data-m="plan" aria-selected="false"><i aria-hidden="true">📅</i>Lộ trình</button><p class="grp" role="presentation">Thư viện</p><button role="tab" data-m="grammar" aria-selected="false"><i aria-hidden="true">📘</i>Ngữ pháp</button><button role="tab" data-m="learn" aria-selected="false"><i aria-hidden="true">🆕</i>Học từ mới</button><button role="tab" data-m="cards" aria-selected="false"><i aria-hidden="true">🃏</i>Thẻ ghi nhớ</button><button role="tab" data-m="paper" aria-selected="false"><i aria-hidden="true">✏️</i>Viết ra giấy</button><p class="grp" role="presentation">Kỹ năng</p><button role="tab" data-m="skills" aria-selected="false"><i aria-hidden="true">🎧</i>Nghe Nói Đọc Viết</button><button role="tab" data-m="sound" aria-selected="false"><i aria-hidden="true">🔊</i>Phân biệt âm</button><button role="tab" data-m="hskk" aria-selected="false"><i aria-hidden="true">🗣️</i>Luyện nói HSKK</button><p class="grp" role="presentation">Kiểm tra</p><button role="tab" data-m="tower" aria-selected="false"><i aria-hidden="true">🏯</i>Vượt màn</button><button role="tab" data-m="test" aria-selected="false"><i aria-hidden="true">✅</i>Kiểm tra</button><button role="tab" data-m="write" aria-selected="false"><i aria-hidden="true">⌨️</i>Gõ đáp án</button><button role="tab" data-m="match" aria-selected="false"><i aria-hidden="true">🧩</i>Ghép thẻ</button><button role="tab" data-m="exam" aria-selected="false"><i aria-hidden="true">📝</i>Thi thử HSK</button><p class="grp" role="presentation">Của tôi</p><a href="hsk-map/"><i aria-hidden="true">🗺</i>HSK Map</a><a href="#" onclick="syncOut();return false"><i aria-hidden="true">📤</i>Sao chép tiến độ</a><a href="#" onclick="syncIn();return false"><i aria-hidden="true">📥</i>Nhập tiến độ</a><a href="#" id="syncauto" onclick="syncSetup();return false"><i aria-hidden="true">🔄</i>Đồng bộ tự động</a></div></nav>
 <div class="wrap"><div class="cols"><div class="main">
 <header class="top">
   <div class="bar"><button class="btn" id="menu" aria-label="Mở menu" aria-expanded="false">☰</button><h1 id="ttl">Tổng quan</h1></div>
@@ -1032,15 +1033,6 @@ $('menu').onclick=()=>{const o=$('side').classList.toggle('open');$('menu').setA
 document.addEventListener('click',e=>{if($('side').classList.contains('open')&&!e.target.closest('#side,#menu')){$('side').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}});
 const h=(location.hash||'').slice(1);cult();go(MODES[h]?h:'overview',true);
 }
-</script>
-<script>
-// Progress lives in each browser's localStorage; copy it between devices as a text code (no login).
-const SYNC_RE=/^(qz-|hskmap\.)/;
-function syncData(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(SYNC_RE.test(k))o[k]=localStorage.getItem(k)}return o}
-function syncOut(){const s='ZW1'+btoa(unescape(encodeURIComponent(JSON.stringify(syncData()))));(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>alert('Đã chép mã tiến độ. Mở web trên máy kia → 📥 Nhập tiến độ → dán mã.'),()=>prompt('Chép mã này:',s))}
-function syncIn(){const s=(prompt('Dán mã tiến độ từ máy kia:')||'').trim();if(!s)return;let o;try{if(!s.startsWith('ZW1'))throw 0;o=JSON.parse(decodeURIComponent(escape(atob(s.slice(3)))))}catch(e){alert('Mã không đúng, hãy chép lại.');return}
-if(!confirm('Thay toàn bộ tiến độ trên máy này bằng tiến độ trong mã? (tiến độ hiện tại trên máy này sẽ mất)'))return;
-Object.keys(syncData()).forEach(k=>localStorage.removeItem(k));for(const k in o)if(SYNC_RE.test(k))localStorage.setItem(k,o[k]);location.reload()}
 </script>
 </body>
 </html>
