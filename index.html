@@ -236,7 +236,7 @@ function tower(){const top=FLOORS.findIndex((f,i)=>!(TS[i]>0));
     return `<button class="floor ${lock?'lock':''} ${i===top?'cur':''}" data-i="${i}" ${lock?'aria-disabled="true"':''}><span class="n">${i+1}</span><span><span class="t">${esc(f.g)}${f.n>1?' '+f.k+'/'+f.n:''}</span><br><span class="s">${f.ws.slice(0,6).map(w=>esc(w.h)).join(' · ')}${f.ws.length>6?' …':''}</span></span><span class="st">${lock?'🔒':'★'.repeat(s)+'☆'.repeat(3-s)}</span></button>`}).join('')}</div>`;
   keyH=null;st.querySelectorAll('.floor').forEach(b=>b.onclick=()=>{if(!b.classList.contains('lock'))climb(+b.dataset.i)});
   const c=st.querySelector('.floor.cur');if(c)setTimeout(()=>c.scrollIntoView({block:'center',behavior:'smooth'}),50)}
-function climb(fi){const f=FLOORS[fi],pool=shuf(f.ws),qs=[];for(let k=0;k<10;k++)qs.push(pool[k%pool.length]);
+function climb(fi){const f=FLOORS[fi],pool=prioFirst(f.ws),qs=[];for(let k=0;k<10;k++)qs.push(pool[k%pool.length]);
   const R={i:0,ok:0,wrong:[]},kinds=['mcq','listen','rev','type','tf','listenH','mcq','type','listen','rev'];
   const next=()=>{if(R.i>=qs.length)return done();const w=qs[R.i],head=`<div class="prog"><i style="width:${R.i*10}%"></i></div><div class="meta"><span>Màn ${fi+1} · câu ${R.i+1}/10</span><span>Đúng ${R.ok}</span></div>`;
     const on=ok=>{if(ok)R.ok++;else if(!R.wrong.includes(w))missPush(R.wrong,w)},nx=()=>{R.i++;next()},k=kinds[R.i];
@@ -254,7 +254,7 @@ function climb(fi){const f=FLOORS[fi],pool=shuf(f.ws),qs=[];for(let k=0;k<10;k++
 let examT=null;
 function exam(){clearInterval(examT);const w=words();if(w.length<8)return empty();const best=store.get('exam-best',null);
   st.innerHTML=`<div class="q">Thi thử dạng HSK 1</div><p class="lbl">20 câu, 15 phút. Phần Nghe 10 câu, phần Đọc 10 câu, mỗi câu 10 điểm, tổng 200 điểm. Đạt từ 120 điểm. Từ vựng lấy từ nhóm đang chọn.</p>${best!=null?`<p>Điểm cao nhất: <b>${best}/200</b></p>`:''}<button class="btn pri" id="es">Bắt đầu thi</button>`;
-  keyH=null;$('es').onclick=()=>{const qs=shuf(w).slice(0,20);const E={i:0,ok:0,wrong:[],t0:Date.now()};
+  keyH=null;$('es').onclick=()=>{const qs=prioFirst(w).slice(0,20);const E={i:0,ok:0,wrong:[],t0:Date.now()};
     const secs=()=>Math.max(0,900-Math.floor((Date.now()-E.t0)/1000));
     examT=setInterval(()=>{const s=secs();if($('etm'))$('etm').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(!s){clearInterval(examT);fin()}},500);
     const next=()=>{if(E.i>=20)return fin();const q=qs[E.i],sec=E.i<10?'Phần 1 · Nghe':'Phần 2 · Đọc',head=`<div class="prog"><i style="width:${E.i*5}%"></i></div><div class="meta"><span>${sec} · câu ${E.i+1}/20</span><span>⏱ <span id="etm"></span></span></div>`;
@@ -294,13 +294,15 @@ function stroke(w){const g=$('gram');if(!g)return;g.classList.remove('hide');con
 
 /* ---------- VIẾT RA GIẤY: danh sách từ ngẫu nhiên ---------- */
 let P={n:store.get('paper-n',10),dir:store.get('paper-dir','h'),py:store.get('paper-py',true),list:null,src:null};
-function paper(re){const w=words();if(!w.length)return empty();const key=$('set').value+'|'+starOnly;
+// The newest batch is in the key so a list saved before it is not reused.
+const paperKey=()=>$('set').value+'|'+starOnly+'|'+NEWB.map(b=>b[0]).join();
+function paper(re){const w=words();if(!w.length)return empty();const key=paperKey();
   if(re==='new'||!P.list||P.key!==key){P.np=0;const sv=re==='new'?null:store.get('paper-list',null);P.key=key;
     if(sv&&sv.key===key&&sv.ids&&sv.ids.length)P.list=sv.ids.map(i=>ALL[i]).filter(Boolean);
-    else{P.list=shuf(w).slice(0,Math.min(P.n,w.length));store.set('paper-list',{key,ids:P.list.map(x=>x.id)})}}
+    else{P.list=prioFirst(w).slice(0,P.n);store.set('paper-list',{key,ids:P.list.map(x=>x.id)})}}
   drawPaper()}
-// Writing list from the plan: only the given new words (shuffled). No new words → random words of the current group.
-function paperPrio(hs){const w=words(),set=new Set(hs),pr=shuf(ALL.filter(x=>set.has(x.h))),rest=shuf(w.filter(x=>!set.has(x.h)));P.key=$('set').value+'|'+starOnly;
+// Writing list from the plan: only the must() words (new + ★ + mistakes). None → random words of the current group.
+function paperPrio(){const w=words(),m=must(),pr=prioFirst(ALL.filter(x=>m.includes(x.h)),m),rest=shuf(w);P.key=paperKey();
   P.np=pr.length;P.list=pr.length?pr:rest.slice(0,P.n);store.set('paper-list',{key:P.key,ids:P.list.map(x=>x.id)});drawPaper()}
 function drawPaper(){const H=P.dir==='h';
   st.innerHTML=`<div class="q">Viết ra giấy</div><p class="lbl">${H?'Nhìn nghĩa'+(P.py?' và pinyin':'')+', viết chữ Hán vào giấy.':'Nhìn chữ Hán, viết pinyin và nghĩa vào giấy.'} Viết xong bấm vào ô gạch chéo để xem đáp án, đúng thì tick ✓ (+5 điểm).</p>
@@ -367,9 +369,9 @@ function pron(w,show){const g=$('gram');if(!g)return;g.classList.remove('hide');
 
 /* ---------- THẺ GHI NHỚ ---------- */
 let C={list:[],i:0,front:'h'};
-function cards(re){const w=words();if(!w.length)return empty();if(re||!C.list.length||C.src!==w)C={list:w.slice(),i:0,front:C.front||'h',src:w};drawCard()}
+function cards(re){const w=words();if(!w.length)return empty();if(re||!C.list.length||C.src!==w){const m=must();C={list:prioFirst(w,m),i:0,front:C.front||'h',src:w,np:w.filter(x=>m.includes(x.h)).length}}drawCard()}
 // Flashcards with the words to review first (shuffled), then the rest of the current group shuffled.
-function cardsPrio(hs){const all=words(),set=new Set(hs),pr=shuf(ALL.filter(x=>set.has(x.h))),rest=shuf(all.filter(x=>!set.has(x.h)));C={list:[...pr,...rest],i:0,front:C.front||'h',src:all,np:pr.length};drawCard()}
+function cardsPrio(){const all=words(),m=must(),pr=prioFirst(ALL.filter(x=>m.includes(x.h)),m),rest=shuf(all.filter(x=>!m.includes(x.h)));C={list:[...pr,...rest],i:0,front:C.front||'h',src:all,np:pr.length};drawCard()}
 function drawCard(){const w=C.list[C.i],fh=C.front==='h';if(C.np?C.i>=C.np-1:C.i>=Math.min(19,C.list.length-1))mark('cards');
   const RD=[...w.h].map(c=>{const d=(window.CH||{})[c];return d?`<div class="rdl"><b class="rdc">${esc(c)}</b> <span class="rdb">bộ ${esc(d[0])}</span> · ${esc(d[1])}<br><span class="rds">${esc(d[2])}</span></div>`:''}).join(''),RB=RD?`<div class="rdbox">${RD}</div>`:'';
   const A=`<div class="hz">${esc(w.h)}</div>`,B=`<div class="py">${esc(w.p)}</div><div class="vi">${esc(w.v)}</div>${mwH(w)}`;
@@ -422,7 +424,7 @@ function nextLearn(){const ids=Object.keys(L.lv).map(Number),left=ids.filter(i=>
     st.innerHTML=`<div class="big">Xong Bài ${i+1}!</div><p>Đã thuộc cả ${ids.length} từ. Đã lưu bài, +50 điểm.</p><div class="bar">${i+1<LESS.length?`<button class="btn pri" id="nxl">Bài ${i+2} →</button>`:''}<button class="btn" id="bkl">Danh sách bài</button><button class="btn" id="again">Học lại bài này</button></div>`;
     if($('nxl'))$('nxl').onclick=()=>startLesson(i+1);$('bkl').onclick=learn;$('again').onclick=()=>startLesson(i);keyH=null;return}
   if(!left.length){st.innerHTML=`<div class="big">Xong!</div><p>Bạn đã thuộc cả ${ids.length} từ ở hai bước: chọn nghĩa và gõ pinyin.</p><div class="bar"><button class="btn pri" id="again">Học lại từ đầu</button></div>`;$('again').onclick=startFree;keyH=null;return}
-  if(L.ri>=L.round.length){L.round=shuf(left).slice(0,7);L.ri=0}
+  if(L.ri>=L.round.length){L.round=(L.lesson==null?prioFirst(left.map(i=>ALL[i])).map(x=>x.id):shuf(left)).slice(0,7);L.ri=0}
   const w=ALL[L.round[L.ri]],lv=L.lv[w.id];
   const head=`<div class="prog"><i style="width:${(ids.reduce((s,i)=>s+L.lv[i],0)/(ids.length*2)*100).toFixed(1)}%"></i></div><div class="meta"><span>${L.lesson!=null?'Bài '+(L.lesson+1)+' · ':''}Đã thuộc ${done}/${ids.length}</span><span>${lv===0?'Bước 1: chọn nghĩa':'Bước 2: gõ pinyin'}${L.lesson!=null?' <button class="btn" id="svl" style="min-height:34px;padding:0 10px;margin-left:8px">💾 Lưu bài</button>':''}</span></div>`;
   if(lv===0)mcq(w,head,ok=>{L.lv[w.id]=ok?1:0;L.ri++;},nextLearn);
@@ -466,7 +468,7 @@ function typeQ(w,key,head,onAns,onNext){
 
 /* ---------- GÕ ĐÁP ÁN ---------- */
 let W=null;
-function write(re){const w=words();if(!w.length)return empty();if(re||!W||W.src!==w)W={src:w,list:shuf(w),i:0,ok:0,key:W?W.key:'p',wrong:[]};nextWrite()}
+function write(re){const w=words();if(!w.length)return empty();if(re||!W||W.src!==w)W={src:w,list:prioFirst(w),i:0,ok:0,key:W?W.key:'p',wrong:[]};nextWrite()}
 function nextWrite(){if(W.i>=W.list.length){result('Gõ đáp án',W.ok,W.list.length,W.wrong,()=>write(true));return}
   const w=W.list[W.i];
   const head=`<div class="prog"><i style="width:${W.i/W.list.length*100}%"></i></div><div class="meta"><span>${W.i+1} / ${W.list.length} · đúng ${W.ok}</span><button class="btn" id="sw" style="min-height:36px">Gõ: ${W.key==='p'?'pinyin':'nghĩa'}</button></div>`;
@@ -478,7 +480,7 @@ let T=null;
 function test(){const w=words();if(!w.length)return empty();
   st.innerHTML=`<div class="q">Bài kiểm tra</div><p class="lbl">Trộn trắc nghiệm, đúng/sai và gõ đáp án. Chấm điểm ở cuối.</p>
   <div class="bar"><label class="lbl" for="tn">Số câu</label><select id="tn">${[5,10,20,30,50].filter(x=>x<w.length).map(x=>`<option ${x===20?'selected':''}>${x}</option>`).join('')}<option value="${w.length}" ${w.length<=20?'selected':''}>Tất cả (${w.length})</option></select><button class="btn pri" id="ts">Bắt đầu</button></div>`;
-  keyH=null;$('ts').onclick=()=>{const k=+$('tn').value,np=PRIO?w.filter(x=>PRIO.includes(x.h)).length:0;T={list:prioFirst(w).slice(0,Math.max(k,np)),i:0,ok:0,wrong:[]};nextTest()}}
+  keyH=null;$('ts').onclick=()=>{T={list:prioFirst(w).slice(0,+$('tn').value),i:0,ok:0,wrong:[]};nextTest()}}
 function nextTest(){if(T.i>=T.list.length){result('Kiểm tra',T.ok,T.list.length,T.wrong,test);return}
   const w=T.list[T.i],head=`<div class="prog"><i style="width:${T.i/T.list.length*100}%"></i></div><div class="meta"><span>Câu ${T.i+1} / ${T.list.length}</span><span></span></div>`;
   const on=ok=>{if(ok)T.ok++;else missPush(T.wrong,w)},nx=()=>{T.i++;nextTest()},kind=T.i%4;
@@ -504,7 +506,7 @@ function match(){const w=words();clearInterval(timer);if(w.length<2)return empty
   const best=store.get('best-'+$('set').value,null);
   st.innerHTML=`<div class="q">Ghép thẻ</div><p class="lbl">Ghép chữ Hán với nghĩa của nó, càng nhanh càng tốt. Chọn sai bị cộng 1 giây.</p>${best?`<p>Kỷ lục nhóm này: <b>${best.toFixed(1)} giây</b></p>`:''}<button class="btn pri" id="ms">Bắt đầu</button>`;
   keyH=null;$('ms').onclick=()=>startMatch(w)}
-function startMatch(w){const pick=shuf(w).slice(0,6),tiles=shuf(pick.flatMap(x=>[{id:x.id,t:'h',s:x.h},{id:x.id,t:'v',s:x.v}]));
+function startMatch(w){const pick=prioFirst(w).slice(0,6),tiles=shuf(pick.flatMap(x=>[{id:x.id,t:'h',s:x.h},{id:x.id,t:'v',s:x.v}]));
   M={left:pick.length,sel:null,t0:performance.now(),pen:0};
   st.innerHTML=`<div class="meta"><span>Ghép thẻ</span><span id="clk">0.0 giây</span></div><div class="grid">${tiles.map((x,k)=>`<button class="tile" data-k="${k}" data-id="${x.id}">${x.t==='h'?`<span class="hz">${esc(x.s)}</span>`:esc(x.s)}</button>`).join('')}</div>`;
   const now=()=>(performance.now()-M.t0)/1000+M.pen;
@@ -602,9 +604,9 @@ function skills(){
   st.innerHTML=`<div class="q">Nghe · Nói · Đọc · Viết</div><p class="lbl">Mỗi bài 10 câu, chỉ dùng câu có ngữ pháp đã học (${G.filter(gLearned).length} điểm, xem tab Ngữ pháp) và từ của nhóm đang chọn. Điểm cao nhất càng cao thì câu càng dài và khó. Đúng từ 80% trở lên là qua (+40 điểm).</p>
   <div class="tower">${Object.entries(SKILLS).map(([k,s])=>`<button class="floor" data-k="${k}"><span class="n">${s[0]}</span><span><span class="t">${s[1]}</span><br><span class="s">${s[2]}</span></span><span class="small">${SK[k]!=null?'Cao nhất '+SK[k]+'%':''}</span></button>`).join('')}</div>`;
   keyH=null;gram(null);st.querySelectorAll('.floor').forEach(b=>b.onclick=()=>skillRun(b.dataset.k))}
-function skillRun(k){const w=prioFirst(words()),P0=pool(k),ss=PRIO?[...shuf(P0.filter(x=>PRIO.some(h=>x.h.includes(h)))),...shuf(P0.filter(x=>!PRIO.some(h=>x.h.includes(h))))]:shuf(P0),R={i:0,ok:0,wrong:[]};
+function skillRun(k){const w=prioFirst(words()),ss=prioSent(pool(k),()=>true),half=k==='listen'||k==='speak',R={i:0,ok:0,wrong:[]};
   const next=()=>{if(R.i>=10)return fin();const i=R.i,head=`<div class="prog"><i style="width:${i*10}%"></i></div><div class="meta"><span>${SKILLS[k][1]} · ${lvName(k)} · câu ${i+1}/10</span><span>Đúng ${R.ok}</span></div>`;
-    const s=ss[i%ss.length],wd=w.length?w[i%w.length]:null,nx=()=>{R.i++;next()};
+    const s=ss[(half?i>>1:i)%ss.length],wd=w.length?w[(half?i>>1:i>>2)%w.length]:null,nx=()=>{R.i++;next()};
     const on=item=>ok=>{if(ok)R.ok++;else missPush(R.wrong,item)};
     if(k==='listen'){if(i%2===0||!wd)sentMcq(s,head,on(s),nx,true);else listenType(wd,head,on(wd),nx)}
     else if(k==='speak'){const it=(i%2===0||!wd)?s:wd;speakQ(it,head,on(it),nx)}
@@ -660,7 +662,7 @@ function fillQ(s,ans,head,onAns,onNext){const i=s.h.indexOf(ans),show=s.h.slice(
 const gOrder=()=>G.filter(g=>g.r),gcycle=()=>{const o=gOrder(),c=store.get('gcur',0)%o.length;return o.slice(c,c+3)},gcycleNote=()=>{const o=gOrder(),c=store.get('gcur',0)%o.length;return `Điểm ${c+1}–${Math.min(o.length,c+3)}/${o.length} (HSK ${o[c].lv}). Làm bài Nghe Nói Đọc Viết; đạt 80% thì tự sáng điểm và mai sang 3 điểm tiếp theo.`};
 function gpractice(ids,onPass){keyH=null;const gs=G.filter(g=>ids.includes(g.id)&&g.r);if(!gs.length){st.innerHTML='<p>Chưa có điểm ngữ pháp nào để luyện.</p>';return}
   const items=[];gs.forEach(g=>{const re=gRe(g),ex=gSent().find(s=>s.g===g.id);
-    [ex,...shuf(SENT.filter(s=>re.test(s.h)&&(!ex||s.h!==ex.h))).slice(0,5)].filter(Boolean).forEach((s,j)=>{const m=s.h.match(re);let a=m?m[0]:'';if(m&&/^\(\^\|/.test(g.r)&&m[1])a=a.slice(m[1].length);
+    [ex,...prioSent(SENT.filter(s=>re.test(s.h)&&(!ex||s.h!==ex.h)),s=>re.test(s.h)&&(!ex||s.h!==ex.h)).slice(0,5)].filter(Boolean).forEach((s,j)=>{const m=s.h.match(re);let a=m?m[0]:'';if(m&&/^\(\^\|/.test(g.r)&&m[1])a=a.slice(m[1].length);
       const kind=['listen','fill','read','order','speak','trans'][items.length%6];items.push({g,s,kind:kind==='fill'&&!(a&&a.length<=3)?'order':kind,a})})});
   const Q=items.length>12?shuf(items).slice(0,12):shuf(items),R={i:0,ok:0,wrong:[]},KN={listen:'🎧 Nghe',read:'📖 Đọc',speak:'🗣 Nói',fill:'✍ Điền',order:'✍ Sắp xếp',trans:'✍ Dịch'};
   const next=()=>{if(R.i>=Q.length){const pc=Math.round(R.ok/Q.length*100);mark('gram');gain(pc>=80?30:0);if(pc>=80&&onPass)onPass();
@@ -671,7 +673,7 @@ function gpractice(ids,onPass){keyH=null;const gs=G.filter(g=>ids.includes(g.id)
     kind==='listen'?sentMcq(s,head,on,nx,true):kind==='read'?sentMcq(s,head,on,nx,false):kind==='speak'?speakQ(s,head,on,nx):kind==='fill'?fillQ(s,a,head,on,nx):kind==='order'?orderQ(s,head,on,nx):transQ(s,head,on,nx)};
   next()}
 /* Nghe/Đọc câu: chọn nghĩa */
-function sentMcq(s,head,onAns,onNext,audio){const opts=shuf([s,...shuf(SENT.filter(x=>x.id!==s.id)).slice(0,3)]);
+function sentMcq(s,head,onAns,onNext,audio){const opts=shuf([s,...shuf(SENT.filter(x=>x.id!==s.id&&x.v!==s.v)).slice(0,3)]);
   st.innerHTML=`${head}<div class="lbl">${audio?'Nghe câu rồi chọn nghĩa đúng (Space: nghe lại)':'Đọc câu rồi chọn nghĩa đúng'}</div>
   ${audio?`<div class="spk"><button id="pl" aria-label="Nghe lại">🔊</button></div>`:`<div class="q"><span class="hz" style="font-size:clamp(28px,6vw,44px)">${esc(s.h)}</span><span class="lbl hide" id="pyh" style="display:block;font-weight:400">${esc(s.p)}</span></div><div class="bar" style="margin-bottom:12px"><button class="btn" id="hint">Gợi ý pinyin</button><button class="btn" id="pl">🔊 Nghe</button></div>`}
   <div class="opts">${opts.map((o,k)=>`<button class="opt" data-id="${o.id}"><kbd>${k+1}</kbd>${esc(o.v)}</button>`).join('')}</div>${TAIL}`;
@@ -747,10 +749,23 @@ function mark(key,n){const k='log-'+dayN(),g=store.get(k,{xp:0});if(key==='xp')g
 let PL=store.get('plan',null);
 // Claude's plan for the day lives in plan.json (Claude updates it after each "học" message); shown above the app's own plan.
 let CP=null;
-// PRIO: words the current plan task wants first (new / review words); the rest follow shuffled. Cleared when a tab is opened by hand.
-let PRIO=null;const prioFirst=list=>{if(!PRIO)return shuf(list);const s=new Set(PRIO);return[...shuf(list.filter(x=>s.has(x.h))),...shuf(list.filter(x=>!s.has(x.h)))]};fetch('plan.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.plans){CP=d;if(mode==='plan')plan();else if(mode==='overview')overview()}}).catch(()=>{});
+// PRIO: words of the current plan task (null when a tab is opened by hand).
+// must(): words every exercise puts first, taken in turn: plan-task words, newest dated batch, up to 10 ★ words (lost cities first); then past mistakes.
+let PRIO=null;
+function must(){const nw=(NEWB.filter(b=>b[0]!=='Từ HSK Map').pop()||['',[]])[1],sh=shuf(ALL.filter(x=>stars.has(x.id)).map(x=>x.h)),
+    st10=[...sh.filter(h=>LOST.includes(h)),...sh.filter(h=>!LOST.includes(h))].slice(0,10),L3=[shuf(PRIO||[]),shuf(nw),st10],out=[];
+  for(let i=0;L3.some(l=>i<l.length);i++)L3.forEach(l=>{if(i<l.length)out.push(l[i])});
+  return[...new Set([...out,...missWords()])]}
+const prioFirst=(list,m=must())=>{const by=new Map(list.map(x=>[x.h,x])),pr=m.map(h=>by.get(h)).filter(Boolean),s=new Set(pr);return[...pr,...shuf(list.filter(x=>!s.has(x)))]};
+// Sentences: one per must-word first; if the list has none, that word's own example (examples.js) when okEx accepts it.
+function prioSent(list,okEx){const seen=new Set(),out=[];
+  for(const h of must()){let c=list.filter(s=>s.h.includes(h)&&!seen.has(s.h));
+    if(!c.length&&okEx){const w=ALL.find(x=>x.h===h);if(w)c=((window.EX||{})[h]||[]).slice(1).map((e,j)=>{const[zh,py,vi]=e.split('|');return{id:20000+w.id*10+j,t:tok(zh),h:zh,p:py,v:vi}}).filter(s=>s.v&&!seen.has(s.h)&&okEx(s))}
+    if(c.length){const s=shuf(c)[0];seen.add(s.h);out.push(s)}}
+  return[...out,...shuf(list.filter(s=>!seen.has(s.h)))]}
+fetch('plan.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.plans){CP=d;if(mode==='plan')plan();else if(mode==='overview')overview()}}).catch(()=>{});
 const CPGO=['cards','paper','sound','skills','hskk','test','exam','learn','write','match','tower'];
-function cpGo(g,it){if(g==='gramdrill'){go('grammar');gpractice((it&&it.gram)||[]);return}if(g==='gramcycle'){go('grammar');const ids=gcycle().map(x=>x.id);gpractice(ids,()=>{store.set('gcur',(store.get('gcur',0)+ids.length)%gOrder().length);ids.forEach(id=>GT[id]=true);store.set('gram',GT);mark('gcycle')});return}if(g==='lost'){PRIO=LOST;go('cards');cardsPrio(LOST);return}if(g==='miss'){PRIO=missWords();go('cards');cardsPrio(PRIO);return}const RV=[...LOST,...missWords()];PRIO=it&&Array.isArray(it.words)?[...it.words,...RV]:(RV.length?RV:null);if(g==='cards'&&PRIO){go('cards');cardsPrio(PRIO)}else if(g==='paper'&&PRIO){go('paper');paperPrio(PRIO)}else if(g==='skills'&&it&&SKILLS[it.skill]){go('skills');skillRun(it.skill)}else if(g==='neww'){const nb=NEWB.findIndex((_,j)=>!LS.done.includes(BASEL+j));go('learn');startLesson(nb>=0?BASEL+nb:BASEL+NEWB.length-1)}
+function cpGo(g,it){if(g==='gramdrill'){go('grammar');gpractice((it&&it.gram)||[]);return}if(g==='gramcycle'){go('grammar');const ids=gcycle().map(x=>x.id);gpractice(ids,()=>{store.set('gcur',(store.get('gcur',0)+ids.length)%gOrder().length);ids.forEach(id=>GT[id]=true);store.set('gram',GT);mark('gcycle')});return}if(g==='lost'){PRIO=LOST;go('cards');cardsPrio();return}if(g==='miss'){PRIO=missWords();go('cards');cardsPrio();return}PRIO=it&&Array.isArray(it.words)?it.words:null;if(g==='cards'){go('cards');cardsPrio()}else if(g==='paper'){go('paper');paperPrio()}else if(g==='skills'&&it&&SKILLS[it.skill]){go('skills');skillRun(it.skill)}else if(g==='neww'){const nb=NEWB.findIndex((_,j)=>!LS.done.includes(BASEL+j));go('learn');startLesson(nb>=0?BASEL+nb:BASEL+NEWB.length-1)}
   else if(g==='hskmap')location.href='hsk-map/';else if(CPGO.includes(g))go(g)}
 // Which day-log key each plan task fills when it is done in the app (HSK Map writes 'hskmap' into the same log).
 const CPKEY={gramdrill:'gram',gramcycle:'gcycle',neww:'neww',cards:'cards',paper:'paper',sound:'sound',skills:'skills',hskk:'hskk',test:'review',exam:'exam',hskmap:'hskmap',learn:'lesson',write:'review',match:'match',tower:'tower'};
@@ -831,7 +846,7 @@ function hskk(){gram(null);const b=store.get('hskk',{});
   st.innerHTML=`<div class="q">Luyện nói HSKK sơ cấp</div><p class="lbl">Ba phần theo dạng bài thi HSKK sơ cấp. Máy chấm cần micro: mở app bằng link GitHub trên Chrome hoặc Edge. Không có micro thì nghe mẫu rồi tự chấm.</p>
   <div class="tower">${[['p1','1','Nghe và nhắc lại','10 câu ngắn, không hiện chữ'],['p2','2','Nghe câu hỏi và trả lời','10 câu hỏi đời thường, trả lời ngắn'],['p3','3','Nói theo chủ đề','Nói 90 giây về một chủ đề, có gợi ý và bài mẫu']].map(([k,n,t,s])=>`<button class="floor" data-k="${k}"><span class="n">${n}</span><span><span class="t">${t}</span><br><span class="s">${s}</span></span><span class="small">${b[k]!=null?'Cao nhất '+b[k]+'%':''}</span></button>`).join('')}</div>`;
   keyH=null;st.querySelectorAll('.floor').forEach(x=>x.onclick=()=>x.dataset.k==='p3'?topicMenu():hRun(x.dataset.k))}
-function hRun(k){const pool=k==='p1'?shuf(SENT.filter(s=>s.t.length<=5)):shuf(QA),R={i:0,ok:0,wrong:[]},N=10,pn=k==='p1'?1:2;
+function hRun(k){const pool=k==='p1'?prioSent(SENT.filter(s=>s.t.length<=5),s=>s.t.length<=5):prioSent(QA),R={i:0,ok:0,wrong:[]},N=10,pn=k==='p1'?1:2;
   const next=()=>{if(R.i>=N)return fin();const x=pool[R.i%pool.length],head=`<div class="prog"><i style="width:${R.i*10}%"></i></div><div class="meta"><span>HSKK phần ${pn} · câu ${R.i+1}/${N}</span><span>Đạt ${R.ok}</span></div>`;
     const on=ok=>{if(ok)R.ok++;else missPush(R.wrong,x)},nx=()=>{R.i++;next()};k==='p1'?hRepeat(x,head,on,nx):hAnswer(x,head,on,nx)};
   const fin=()=>{const pct=R.ok*10,b=store.get('hskk',{});if(b[k]==null||pct>b[k]){b[k]=pct;store.set('hskk',b)}mark('hskk');gain(pct>=80?40:0);
@@ -1025,7 +1040,7 @@ const MODES={overview,plan,tower,skills,hskk,sound,grammar,paper,cards,learn,wri
 const NOTES={overview:'Tổng quan việc học: lộ trình, điểm, lịch, HSK Map, ngữ pháp, kỹ năng và từ vựng. Bấm → ở mỗi thẻ để vào phần đó.',grammar:'Điểm sáng là đã học (Claude đánh dấu theo bài học, bạn cũng bấm ✓ để tự đổi). Bài Nghe Nói Đọc Viết chỉ ra câu có ngữ pháp đã học và khó dần khi điểm cao lên.',sound:'Nghe rồi chọn pinyin đúng trong các âm dễ nhầm (zh/z/j, ch/c/q, sh/s/x, thanh điệu, vần). Sau mỗi câu có giải thích chỗ khác nhau và nút đọc lại để luyện nói.',cards:'Bấm thẻ hoặc phím Space để lật; khung bên cạnh hiện cách đọc từng âm và biến âm. ☆ để gắn sao từ khó.',plan:'Việc trong ngày tự đánh dấu ✓ khi bạn làm. Ngày nào có điểm sẽ được tô xanh.',hskk:'Máy chấm phần nói cần micro: mở app bằng link GitHub trên Chrome hoặc Edge. Trong Claude micro bị chặn, hãy dùng Tự chấm.',skills:'Nói: dùng Chrome hoặc Edge và cho phép micro để máy chấm; nếu micro bị chặn thì nghe mẫu rồi tự chấm. Viết: bấm các ô theo thứ tự để ghép câu; phần dịch gõ chữ Hán (cần bộ gõ tiếng Trung) hoặc pinyin.',paper:'Danh sách lấy ngẫu nhiên từ nhóm đang chọn. Bật "★ Chỉ từ gắn sao" để luyện viết riêng từ khó.',tower:'Chơi từ màn 1. Mỗi câu đúng cộng điểm; qua màn lần đầu +100 điểm. Đủ điểm thì lên level.',exam:'Phần Nghe: bấm 🔊 hoặc phím Space để nghe lại. Giọng đọc là giọng tiếng Trung có sẵn trên máy.',learn:'Học theo bài 20 từ. Trả lời sai thì từ đó quay lại bước 1. Bấm 💾 Lưu bài để chốt ngày học và quay về danh sách bài.',write:'Gõ pinyin có hoặc không dấu thanh. Gõ nghĩa: chỉ cần khớp một trong các nghĩa. Máy chấm sai mà bạn thấy đúng thì bấm "Tôi đã trả lời đúng".',test:'Phím 1–4 để chọn đáp án, Enter để sang câu tiếp.',match:'Kỷ lục lưu riêng cho từng nhóm.'};
 function go(m,re){mode=m;gram(null);topRun=false;clearInterval(topT);try{topR&&topR.stop()}catch(e){}clearInterval(timer);clearInterval(examT);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));$('ttl').textContent=MNAME[m]||'';$('stage').classList.toggle('plain',m==='overview');document.querySelector('.app').classList.toggle('wide',m==='overview');$('side').classList.remove('open');$('menu').setAttribute('aria-expanded','false');
   $('qwpos').classList.toggle('hide',m!=='grammar');$('note').textContent=NOTES[m]+' Sao và kỷ lục lưu trên trình duyệt của máy này.';try{location.hash=m}catch(e){}MODES[m](re)}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const RV=[...LOST,...missWords()];PRIO=RV.length?RV:null;go(b.dataset.m,true)});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{PRIO=null;go(b.dataset.m,true)});
 $('set').onchange=()=>{store.set('set',$('set').value);go(mode,true)};
 const sb=()=>{$('starOnly').classList.toggle('on',starOnly);$('starOnly').setAttribute('aria-pressed',starOnly)};
 $('starOnly').onclick=()=>{starOnly=!starOnly;store.set('staronly',starOnly);sb();go(mode,true)};sb();
