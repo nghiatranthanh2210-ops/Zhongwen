@@ -1,6 +1,12 @@
 // Giải thích + câu ví dụ cho từng từ (Claude soạn). Dạng: "từ": ["giải thích", "câu|pinyin|nghĩa", ...]
 // App ghép thêm các câu trong ngân hàng câu có chứa từ đó, tối đa 3 câu.
 window.EX = {
+"饭馆":["Quán ăn, chỗ ngồi ăn cơm. Khác 商店 (cửa hàng bán đồ).", "我在饭馆吃早饭。|wǒ zài fànguǎn chī zǎofàn.|Tôi ăn sáng ở quán ăn.", "我家旁边有一个饭馆。|wǒ jiā pángbiān yǒu yí ge fànguǎn.|Cạnh nhà tôi có một quán ăn.", "这个饭馆的面条儿很好吃。|zhège fànguǎn de miàntiáor hěn hǎochī.|Mì của quán này rất ngon."],
+"只":["Lượng từ cho con vật. Đã có 只 thì không thêm 个.", "我家有一只狗。|wǒ jiā yǒu yì zhī gǒu.|Nhà tôi có một con chó.", "他家有两只猫。|tā jiā yǒu liǎng zhī māo.|Nhà anh ấy có hai con mèo.", "你家有几只猫？|nǐ jiā yǒu jǐ zhī māo?|Nhà bạn có mấy con mèo?"],
+"它":["Nó: con vật, đồ vật. 他/她 chỉ dùng cho người, cả ba đọc giống nhau.", "我家有一只猫，它很好看。|wǒ jiā yǒu yì zhī māo, tā hěn hǎokàn.|Nhà tôi có một con mèo, nó rất đẹp.", "它在椅子上。|tā zài yǐzi shang.|Nó ở trên ghế."],
+"它们":["Chúng nó: nhiều con vật, đồ vật.", "它们在睡觉呢。|tāmen zài shuìjiào ne.|Chúng nó đang ngủ.", "它们喜欢吃鸡蛋。|tāmen xǐhuan chī jīdàn.|Chúng nó thích ăn trứng."],
+"台":["Lượng từ cho máy móc: máy tính, tivi.", "公司里有四台电脑。|gōngsī li yǒu sì tái diànnǎo.|Trong công ty có bốn máy tính.", "我想买一台电视。|wǒ xiǎng mǎi yì tái diànshì.|Tôi muốn mua một cái tivi."],
+"以后":["Sau khi, sau này. Đứng SAU động từ hoặc mốc thời gian.", "起床以后我吃早饭。|qǐchuáng yǐhòu wǒ chī zǎofàn.|Sau khi dậy tôi ăn sáng.", "下班以后你去哪儿？|xiàbān yǐhòu nǐ qù nǎr?|Tan làm xong bạn đi đâu?"],
 "东西":["Đồ vật, đồ đạc (dōngxi, 西 đọc nhẹ). Khác 东西 dōngxī = đông và tây.", "我去超市买东西。|wǒ qù chāoshì mǎi dōngxi.|Tôi đi siêu thị mua đồ.", "你的东西在桌子上。|nǐ de dōngxi zài zhuōzi shang.|Đồ của bạn ở trên bàn.", "这是什么东西？|zhè shì shénme dōngxi?|Đây là đồ gì?"],
 "杯子":["Cái cốc. Lượng từ: 一个杯子; một cốc nước = 一杯水 (杯 làm lượng từ).", "桌子上有一个杯子。|zhuōzi shang yǒu yí ge bēizi.|Trên bàn có một cái cốc.", "这是我的杯子。|zhè shì wǒ de bēizi.|Đây là cốc của tôi.", "我想喝一杯水。|wǒ xiǎng hē yì bēi shuǐ.|Tôi muốn uống một cốc nước."],
 "桌子":["Cái bàn. 子 đọc nhẹ zi. Đừng nhầm với 饺子 jiǎozi.", "我的电脑在桌子上。|wǒ de diànnǎo zài zhuōzi shang.|Máy tính của tôi ở trên bàn.", "教室里有二十张桌子。|jiàoshì li yǒu èrshí zhāng zhuōzi.|Trong lớp có hai mươi cái bàn.", "猫在桌子下边。|māo zài zhuōzi xiàbian.|Con mèo ở dưới bàn."],
@@ -339,6 +345,7 @@ window.EX = {
 
 // Lượng từ đi kèm danh từ, hiện cạnh nghĩa sau mỗi câu trả lời. Dạng: "từ": "lượng từ|pinyin"
 window.MW = {
+"饭馆": "个|gè",
 "杯子": "个|gè",
 "电话": "个|gè",
 "问题": "个|gè",

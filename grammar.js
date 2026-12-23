@@ -1,6 +1,6 @@
 // Grammar points HSK 1–6. HSK 1 follows the HSK 3.0 syllabus (11/2025, list from 'Ngữ pháp HSK1.pdf'); HSK 2–6 follow the HSK 3.0 books ('Ngữ pháp HSK2–6.pdf'), one point per syllabus row. Fields: id, lv, t = structure, d = note (vi), e = "zh|pinyin|vi", r = regex used to spot the point in practice sentences.
 // GRAM_DONE: points the learner has met in the book / sessions (Claude updates it after each lesson). The app adds manual ticks on top.
-window.GRAM_DONE = ['1-01','1-02','1-03','1-04','1-05','1-06','1-07','1-08','1-09','1-10','1-11','1-12','1-13','1-14','1-15','1-16','1-17','1-18','1-19','1-20','1-21','1-22','1-24','1-25','1-26','1-27','1-29','1-31','1-32','1-33','1-34','1-35','1-36','1-37',
+window.GRAM_DONE = ['1-23','1-28','1-30','1-39','1-40','1-41','1-42','1-44','1-46','1-47','1-50','1-01','1-02','1-03','1-04','1-05','1-06','1-07','1-08','1-09','1-10','1-11','1-12','1-13','1-14','1-15','1-16','1-17','1-18','1-19','1-20','1-21','1-22','1-24','1-25','1-26','1-27','1-29','1-31','1-32','1-33','1-34','1-35','1-36','1-37',
   '2-10','2-15','2-25','2-27'];
 window.GRAM = [
 // ---------- HSK 1 (HSK 3.0) ----------
