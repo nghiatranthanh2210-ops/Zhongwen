@@ -1,6 +1,7 @@
 // Giải thích + câu ví dụ cho từng từ (Claude soạn). Dạng: "từ": ["giải thích", "câu|pinyin|nghĩa", ...]
 // App ghép thêm các câu trong ngân hàng câu có chứa từ đó, tối đa 3 câu.
 window.EX = {
+"票":["Vé (xe, tàu, máy bay, phim). Lượng từ là 张.", "我想买两张电影票。|wǒ xiǎng mǎi liǎng zhāng diànyǐng piào.|Tôi muốn mua hai vé xem phim.", "这张票多少钱？|zhè zhāng piào duōshao qián?|Vé này bao nhiêu tiền?", "飞机票太贵了。|fēijī piào tài guì le.|Vé máy bay đắt quá."],
 "饭馆":["Quán ăn, chỗ ngồi ăn cơm. Khác 商店 (cửa hàng bán đồ).", "我在饭馆吃早饭。|wǒ zài fànguǎn chī zǎofàn.|Tôi ăn sáng ở quán ăn.", "我家旁边有一个饭馆。|wǒ jiā pángbiān yǒu yí ge fànguǎn.|Cạnh nhà tôi có một quán ăn.", "这个饭馆的面条儿很好吃。|zhège fànguǎn de miàntiáor hěn hǎochī.|Mì của quán này rất ngon."],
 "只":["Lượng từ cho con vật. Đã có 只 thì không thêm 个.", "我家有一只狗。|wǒ jiā yǒu yì zhī gǒu.|Nhà tôi có một con chó.", "他家有两只猫。|tā jiā yǒu liǎng zhī māo.|Nhà anh ấy có hai con mèo.", "你家有几只猫？|nǐ jiā yǒu jǐ zhī māo?|Nhà bạn có mấy con mèo?"],
 "它":["Nó: con vật, đồ vật. 他/她 chỉ dùng cho người, cả ba đọc giống nhau.", "我家有一只猫，它很好看。|wǒ jiā yǒu yì zhī māo, tā hěn hǎokàn.|Nhà tôi có một con mèo, nó rất đẹp.", "它在椅子上。|tā zài yǐzi shang.|Nó ở trên ghế."],
@@ -345,6 +346,7 @@ window.EX = {
 
 // Lượng từ đi kèm danh từ, hiện cạnh nghĩa sau mỗi câu trả lời. Dạng: "từ": "lượng từ|pinyin"
 window.MW = {
+"票": "张|zhāng",
 "饭馆": "个|gè",
 "杯子": "个|gè",
 "电话": "个|gè",

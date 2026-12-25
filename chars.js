@@ -130,7 +130,7 @@ window.CH = {
 "关":["八 bát","丷 + 天","Then cửa cài lại → đóng; liên quan."],
 "系":["糸 mịch (tơ)","丿 + 糸","Sợi tơ (糸) buộc nối → hệ, khoa."],
 "图":["囗 vi","囗 + 冬","Mùa đông (冬) trong khung (囗) → bản đồ, tranh."],
-"馆":["饣 thực (ăn)","饣 + 官","Nơi quan (官) ăn ở (饣) → quán, nhà lớn."],
+"票":["示 thị","覀 + 示","Tờ giấy đưa ra cho người ta xem (示 = chỉ, cho xem) → vé."],"馆":["饣 thực (ăn)","饣 + 官","Nơi quan (官) ăn ở (饣) → quán, nhà lớn."],
 "个":["人 nhân","人 + 丨","Người (人) đứng một mình (丨) → cái, chiếc."],
 "宿":["宀 miên","宀 + 佰","Trăm (百) người (亻) ngủ dưới mái (宀) → ngủ trọ."],
 "舍":["人 nhân","人 + 干 + 口","Mái nhà che người → nhà, ký túc."],
