@@ -874,7 +874,7 @@ function prioSent(list,okEx){const seen=new Set(),out=[];
     if(!c.length&&okEx){const w=ALL.find(x=>x.h===h);if(w)c=((window.EX||{})[h]||[]).slice(1).map((e,j)=>{const[zh,py,vi]=e.split('|');return{id:20000+w.id*10+j,t:tok(zh),h:zh,p:py,v:vi}}).filter(s=>s.v&&!seen.has(s.h)&&okEx(s))}
     if(c.length){const s=fresh(c)[0];seen.add(s.h);out.push(s)}}
   return[...out,...fresh(list.filter(s=>!seen.has(s.h)))]}
-fetch('plan.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.plans){if(![0,6].includes(new Date().getDay()))for(const m in d.plans)d.plans[m]=d.plans[m].filter(t=>t.go!=='paper');   // handwriting only on weekends
+fetch('plan.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.plans){if(new Date().getDay()!==0)for(const m in d.plans)d.plans[m]=d.plans[m].filter(t=>t.go!=='paper');   // handwriting only on Sundays
   CP=d;if(mode==='plan')plan();else if(mode==='overview')overview()}}).catch(()=>{});
 const CPGO=['cards','paper','sound','skills','hskk','test','exam','learn','write','match','tower','monthly'];
 function cpGo(g,it){if(g==='gramdrill'){go('grammar');gpractice((it&&it.gram)||[]);return}if(g==='gramcycle'){go('grammar');const ids=gcycle().map(x=>x.id);gpractice(ids,()=>{store.set('gcur',(store.get('gcur',0)+ids.length)%gOrder().length);ids.forEach(id=>GT[id]=true);store.set('gram',GT);mark('gcycle')});return}if(g==='lost'){PRIO=LOST;go('cards');cardsPrio();return}if(g==='miss'){PRIO=missWords();go('cards');cardsPrio();return}PRIO=it&&Array.isArray(it.words)?it.words:null;if(g==='cards'){go('cards');cardsPrio()}else if(g==='paper'){go('paper');paperPrio()}else if(g==='skills'&&it&&SKILLS[it.skill]){go('skills');skillRun(it.skill)}else if(g==='neww'){const nb=NEWB.findIndex((_,j)=>!LS.done.includes(BASEL+j));go('learn');startLesson(nb>=0?BASEL+nb:BASEL+NEWB.length-1)}
@@ -882,8 +882,10 @@ function cpGo(g,it){if(g==='gramdrill'){go('grammar');gpractice((it&&it.gram)||[
 // Which day-log key each plan task fills when it is done in the app (HSK Map writes 'hskmap' into the same log).
 const CPKEY={gramdrill:'gram',gramcycle:'gcycle',neww:'neww',cards:'cards',paper:'paper',sound:'sound',skills:'skills',hskk:'hskk',test:'review',exam:'exam',hskmap:'hskmap',learn:'lesson',write:'review',match:'match',tower:'tower',monthly:'monthly'};
 function cpState(){const mins=['30','60','90'].filter(m=>Array.isArray(CP.plans[m]));let m=store.get('cp-min',null);if(!mins.includes(m))m=mins.includes(String(PL&&PL.min))?String(PL.min):mins[0];
-  const ts=CP.plans[m],man=store.get('cp-done-'+CP.date+'-'+m,[]),lg=dayLog(),d=new Date(),td=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,
-    auto=j=>CP.date===td&&!!lg[ts[j].go==='skills'&&ts[j].skill?'sk-'+ts[j].skill:CPKEY[ts[j].go]],done=ts.map((_,j)=>man.includes(j)||auto(j));return{mins,m,ts,man,done,td}}
+  const d=new Date(),td=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,
+    // ticks belong to the day they were made: an old plan shown on a later day starts unticked
+    ts=CP.plans[m],mk='cp-done-'+CP.date+'-'+m+(CP.date===td?'':'@'+td),man=store.get(mk,[]),lg=dayLog(),
+    auto=j=>!!lg[ts[j].go==='skills'&&ts[j].skill?'sk-'+ts[j].skill:CPKEY[ts[j].go]],done=ts.map((_,j)=>man.includes(j)||auto(j));return{mins,m,ts,mk,done,td}}
 function cpHTML(){if(!CP)return'';const{mins,m,ts,done,td}=cpState();if(!mins.length)return'';const nd=done.filter(Boolean).length;
   return `<div class="q">Lộ trình hôm nay</div><p class="lbl">${esc(CP.label||CP.date)}${CP.date!==td?' · lộ trình gần nhất, nhắn Claude "học" để có lộ trình hôm nay':''}${CP.title?' · '+esc(CP.title):''}</p>
   <div class="bar" role="group" aria-label="Thời gian học">${mins.map(x=>`<button class="btn ${x===m?'pri':''}" data-cpm="${x}" aria-pressed="${x===m}">${x} phút</button>`).join('')}</div>
@@ -893,10 +895,10 @@ function cpHTML(){if(!CP)return'';const{mins,m,ts,done,td}=cpState();if(!mins.le
   ${LOST.length?`<div class="tower"><div class="floor" data-cplost role="button" tabindex="0"><span class="n" style="color:#d9a520">★</span><span><span class="t">Học lại ${LOST.length} thành bị mất</span><br><span class="s">${esc(LOST.slice(0,8).join(' · '))}${LOST.length>8?' …':''} – thẻ trước, rồi sang HSK Map 🏹 Công thành để chiếm lại</span></span><span class="small">Làm ngay →</span></div></div>`:''}
   <div class="tower">${ts.map((it,j)=>`<div class="floor" data-cpj="${j}" role="button" tabindex="0"><button class="n" data-cpt="${j}" aria-label="Đánh dấu xong việc ${j+1}" style="background:none;border:2px solid var(--line);border-radius:50%;width:40px;height:40px;cursor:pointer;color:${done[j]?'var(--ok)':'var(--red)'}">${done[j]?'✓':j+1}</button><span><span class="t">${esc(it.go==='gramcycle'?'Ôn ngữ pháp từ đầu: '+gcycle().map(g=>g.t).join(' · '):it.t)}</span><br><span class="s">${esc(it.go==='gramcycle'?gcycleNote():it.s||'')}</span></span><span class="small">${done[j]?'Xong':(it.go&&it.go!=='none'?'Làm ngay →':'')}</span></div>`).join('')}</div>
   <p class="small">Làm xong trong app (hoặc trong HSK Map) là việc tự đánh dấu ✓. Việc không đo được thì bấm số ở đầu dòng.</p>`}
-function cpBind(){if(!CP)return;const{m:mm}=cpState();
+function cpBind(){if(!CP)return;const{m:mm,mk:k}=cpState();
   st.querySelectorAll('[data-cpmon]').forEach(b=>b.onclick=()=>{PRIO=null;go('monthly')});
   st.querySelectorAll('[data-cpm]').forEach(b=>b.onclick=()=>{store.set('cp-min',b.dataset.cpm);if(PL){PL.min=+b.dataset.cpm;store.set('plan',PL)}plan()});
-  st.querySelectorAll('[data-cpt]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k='cp-done-'+CP.date+'-'+mm,j=+b.dataset.cpt,d=store.get(k,[]);
+  st.querySelectorAll('[data-cpt]').forEach(b=>b.onclick=e=>{e.stopPropagation();const j=+b.dataset.cpt,d=store.get(k,[]);
     store.set(k,d.includes(j)?d.filter(x=>x!==j):[...d,j]);plan()});
   st.querySelectorAll('[data-cpmiss]').forEach(f=>{f.onclick=e=>{if(e.target.closest('[data-missclr]')){MISS={};store.set('miss',MISS);plan();return}cpGo('miss')};f.onkeydown=e=>{if(e.key==='Enter')cpGo('miss')}});
   st.querySelectorAll('[data-cplost]').forEach(f=>{f.onclick=()=>cpGo('lost');f.onkeydown=e=>{if(e.key==='Enter')cpGo('lost')}});
