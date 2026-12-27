@@ -767,6 +767,9 @@ function transQ(x,head,onAns,onNext,kind){
 
 /* Đọc đoạn: mỗi đoạn vài câu hỏi. q = [câu hỏi, đáp án đúng, pinyin đáp án, giải thích, ...đáp án sai] */
 const PARA=[
+{h:'明天我和同事想去看电影。电影院在超市旁边。一张票八十块，我们买两张，一共一百六十块。电影是晚上七点半的。六点我们在电影院对面的饭馆吃晚饭。',
+ p:'míngtiān wǒ hé tóngshì xiǎng qù kàn diànyǐng. diànyǐngyuàn zài chāoshì pángbiān. yì zhāng piào bāshí kuài, wǒmen mǎi liǎng zhāng, yígòng yìbǎi liùshí kuài. diànyǐng shì wǎnshang qī diǎn bàn de. liù diǎn wǒmen zài diànyǐngyuàn duìmiàn de fànguǎn chī wǎnfàn.',
+ q:[['两张票一共多少钱？','一百六十块','yìbǎi liùshí kuài','一张票八十块, hai vé là 一百六十块.','八十块','一百八十块'],['他们在哪儿吃晚饭？','饭馆','fànguǎn','在电影院对面的饭馆吃晚饭. 超市 ở bên cạnh rạp phim.','超市','电影院']]},
 {h:'我家旁边有一个饭馆。饭馆不大，里边有六张桌子和十二把椅子。我每天早上七点半在这个饭馆吃早饭。我常常吃面条儿，喝咖啡。这儿的面条儿很好吃，也很便宜。',
  p:'wǒ jiā pángbiān yǒu yí ge fànguǎn. fànguǎn bú dà, lǐbian yǒu liù zhāng zhuōzi hé shí\'èr bǎ yǐzi. wǒ měitiān zǎoshang qī diǎn bàn zài zhège fànguǎn chī zǎofàn. wǒ chángcháng chī miàntiáor, hē kāfēi. zhèr de miàntiáor hěn hǎochī, yě hěn piányi.',
  q:[['饭馆里有几把椅子？','十二把','shí\'èr bǎ','六 là số bàn (六张桌子), ghế là 十二把椅子.','六把','七把'],['他在饭馆常常吃什么？','面条儿','miàntiáor','我常常吃面条儿，喝咖啡.','包子','面包']]},
@@ -785,7 +788,8 @@ const PARA=[
 {h:'我在岘港学习汉语。我的汉语老师是中国人，她姓王。我们班有十五个学生。我觉得汉字很难，但是说汉语不太难。我一个星期学习五次，明天我们有考试。',
  p:'wǒ zài Xiàngǎng xuéxí Hànyǔ. wǒ de Hànyǔ lǎoshī shì Zhōngguó rén, tā xìng Wáng. wǒmen bān yǒu shíwǔ ge xuésheng. wǒ juéde Hànzì hěn nán, dànshì shuō Hànyǔ bú tài nán. wǒ yí ge xīngqī xuéxí wǔ cì, míngtiān wǒmen yǒu kǎoshì.',
  q:[['他觉得什么很难？','汉字','Hànzì','我觉得汉字很难，但是说汉语不太难.','说汉语','考试'],['他一个星期学习几次？','五次','wǔ cì','我一个星期学习五次. 十五 là số học sinh.','十五次','四次']]}];
-const paraQs=n=>shuf(PARA).slice(0,n).flatMap(x=>x.q.map(([q,a,p,why,...no])=>({h:a,p,v:why,q,no,x})));
+// PRIO[0] is the plan's newest word: the passages that use it come first.
+const paraQs=n=>shuf(PARA).sort((a,b)=>PRIO?b.h.includes(PRIO[0])-a.h.includes(PRIO[0]):0).slice(0,n).flatMap(x=>x.q.map(([q,a,p,why,...no])=>({h:a,p,v:why,q,no,x})));
 function paraQ(s,head,onAns,onNext){const opts=shuf([s.h,...s.no]);gram(null);
   st.innerHTML=`${head}<div class="lbl">Đọc đoạn văn rồi chọn câu trả lời</div><p class="hz" style="font-size:22px;line-height:1.8;margin:0 0 8px">${esc(s.x.h)}</p><p class="small hide" id="pyh">${esc(s.x.p)}</p>
   <div class="bar" style="margin-bottom:12px"><button class="btn" id="hint">Gợi ý pinyin</button><button class="btn" id="pl">🔊 Nghe</button></div><div class="q"><span class="hz" style="font-size:26px">${esc(s.q)}</span></div>
@@ -796,6 +800,9 @@ function paraQ(s,head,onAns,onNext){const opts=shuf([s.h,...s.no]);gram(null);
   keyH=e=>{if(!done&&/^[1-3]$/.test(e.key))pick(bs[e.key-1]);else if(done&&e.key==='Enter'){e.preventDefault();onNext()}}}
 // Real mistakes from the chat practice (project note tu-moi-buoi-hoc.md): [wrong, right, pinyin, meaning, why]. Claude adds new ones after each session.
 const FIX=[
+['我想买二个电影票。','我想买两张电影票。','wǒ xiǎng mǎi liǎng zhāng diànyǐngpiào.','Tôi muốn mua hai vé xem phim.','票 dùng lượng từ 张; trước lượng từ dùng 两, không dùng 二.'],
+['票有桌子上。','票在桌子上。','piào zài zhuōzi shang.','Vé ở trên bàn.','Vật + 在 + nơi; Nơi + 有 + vật.'],
+['我的公司里有台电脑二十。','我的公司里有二十台电脑。','wǒ de gōngsī li yǒu èrshí tái diànnǎo.','Trong công ty tôi có hai mươi máy tính.','Thứ tự: số + lượng từ + danh từ.'],
 ['我在商店吃早饭。','我在饭馆吃早饭。','wǒ zài fànguǎn chī zǎofàn.','Tôi ăn sáng ở quán ăn.','商店 là cửa hàng bán đồ; chỗ ngồi ăn là 饭馆.'],
 ['我家有一个只狗。','我家有一只狗。','wǒ jiā yǒu yì zhī gǒu.','Nhà tôi có một con chó.','只 đã là lượng từ, không thêm 个.'],
 ['我朋友家有两猫。','我朋友家有两只猫。','wǒ péngyou jiā yǒu liǎng zhī māo.','Nhà bạn tôi có hai con mèo.','Số + lượng từ + danh từ: 两只猫.'],
