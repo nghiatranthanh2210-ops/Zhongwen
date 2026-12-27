@@ -179,7 +179,7 @@ const missWords=()=>Object.keys(MISS).filter(h=>ALL.some(x=>x.h===h)).sort((a,b)
 const LOST=(()=>{try{return JSON.parse(localStorage.getItem('hskmap.lost.v1')||'[]').filter(h=>typeof h==='string')}catch(e){return[]}})();
 if(ALL.some(x=>LOST.includes(x.h)&&!stars.has(x.id))){ALL.forEach(x=>{if(LOST.includes(x.h))stars.add(x.id)});store.set('stars',[...stars])}
 // Words Claude stars after a session (once per tag, so un-starring by hand sticks).
-const STAR_SEEDS=[['2026-12-24',['饭馆','商店','只','桌子','椅子','它','它们','台','以后']]];
+const STAR_SEEDS=[['2026-12-27',['哪','哪儿','那','那儿']],['2026-12-24',['饭馆','商店','只','桌子','椅子','它','它们','台','以后']]];
 for(const[tag,ws]of STAR_SEEDS)if(!store.get('starseed-'+tag,0)){ALL.forEach(x=>{if(ws.includes(x.h))stars.add(x.id)});store.set('stars',[...stars]);store.set('starseed-'+tag,1)}
 const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 const nPy=s=>s.toLowerCase().replace(/[\s'’…·-]/g,'');
