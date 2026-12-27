@@ -800,6 +800,9 @@ function paraQ(s,head,onAns,onNext){const opts=shuf([s.h,...s.no]);gram(null);
   keyH=e=>{if(!done&&/^[1-3]$/.test(e.key))pick(bs[e.key-1]);else if(done&&e.key==='Enter'){e.preventDefault();onNext()}}}
 // Real mistakes from the chat practice (project note tu-moi-buoi-hoc.md): [wrong, right, pinyin, meaning, why]. Claude adds new ones after each session.
 const FIX=[
+['饭馆里有是十张桌子。','饭馆里有四十张桌子。','fànguǎn li yǒu sìshí zhāng zhuōzi.','Trong quán ăn có bốn mươi cái bàn.','四 sì = 4 (lưỡi thẳng); 是 shì = là (cong lưỡi). 40 = 四十.'],
+['我朋友家有三只狗，它们在桌子睡觉。','我朋友家有三只狗，它们在桌子下边睡觉。','wǒ péngyou jiā yǒu sān zhī gǒu, tāmen zài zhuōzi xiàbian shuìjiào.','Nhà bạn tôi có ba con chó, chúng ngủ dưới bàn.','在 + đồ vật phải thêm vị trí: 桌子下边, 椅子上边.'],
+['我朋友家有两只猫，它在椅子上边睡觉。','我朋友家有两只猫，它们在椅子上边睡觉。','wǒ péngyou jiā yǒu liǎng zhī māo, tāmen zài yǐzi shàngbian shuìjiào.','Nhà bạn tôi có hai con mèo, chúng ngủ trên ghế.','Từ hai con trở lên dùng 它们.'],
 ['我想买二个电影票。','我想买两张电影票。','wǒ xiǎng mǎi liǎng zhāng diànyǐngpiào.','Tôi muốn mua hai vé xem phim.','票 dùng lượng từ 张; trước lượng từ dùng 两, không dùng 二.'],
 ['票有桌子上。','票在桌子上。','piào zài zhuōzi shang.','Vé ở trên bàn.','Vật + 在 + nơi; Nơi + 有 + vật.'],
 ['我的公司里有台电脑二十。','我的公司里有二十台电脑。','wǒ de gōngsī li yǒu èrshí tái diànnǎo.','Trong công ty tôi có hai mươi máy tính.','Thứ tự: số + lượng từ + danh từ.'],
