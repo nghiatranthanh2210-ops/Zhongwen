@@ -842,6 +842,11 @@ function learnedWords(){const s=new Set([...KNOW,...NEWB.filter(b=>b[0]!=='Từ 
 const ymOf=(y,m)=>{const d=new Date(y,m,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')},MFIRST='2026-12';
 const mCur=(d=new Date())=>{const y=d.getFullYear(),m=d.getMonth();return ymOf(y,d.getDate()===new Date(y,m+1,0).getDate()?m:m-1)};
 const mDue=(d=new Date())=>{const k=mCur(d);return k>=MFIRST&&!store.get('monthly',{})[k]?k:null};
+// Test day (last day of the month): the plan is only the test and correcting it, whatever plan.json says.
+const testDay=(d=new Date())=>mCur(d)===ymOf(d.getFullYear(),d.getMonth());
+function testPlan(d=new Date()){const k=mCur(d);return{test:true,date:k+'-'+String(d.getDate()).padStart(2,'0'),label:'Ngày kiểm tra '+mName(k),title:'Chỉ làm bài kiểm tra và sửa bài, không học từ mới.',plans:{30:[
+  {go:'monthly',t:'Làm bài kiểm tra '+mName(k),s:'30 câu, 15–20 phút, làm liền một lượt.'},
+  {go:'mfix',t:'Sửa bài',s:'Làm lại các câu sai đến khi đúng hết. Câu nào chưa hiểu thì chụp gửi Claude.'}]}}}
 const mName=k=>'tháng '+(+k.slice(5))+'/'+k.slice(0,4);
 function monthly(){gram(null);keyH=null;const H=store.get('monthly',{}),k=mCur(),open=k>=MFIRST,ks=Object.keys(H).sort().reverse(),d=new Date(),nx=new Date(d.getFullYear(),d.getMonth()+(k===ymOf(d.getFullYear(),d.getMonth())?2:1),0);
   st.innerHTML=`<div class="q">Kiểm tra tháng</div><p class="lbl">30 câu, khoảng 15–20 phút: 10 từ vựng, 8 ngữ pháp, 3 nghe, 3 nói, 3 đọc, 3 viết. Lấy từ ${learnedWords().length} từ và ${G.filter(gLearned).length} điểm ngữ pháp bạn đã học; một nửa số từ là từ gắn sao, từ mới và từ hay sai. Từ sai được tự gắn sao. Làm liền một lượt, rời trang giữa chừng thì phải làm lại.</p>
@@ -859,18 +864,23 @@ function monthItems(){const W=learnedWords(),pr=prioFirst(W),rest=shuf(pr.slice(
   S(1).forEach(s=>add('Đọc',s,(h,a,n)=>sentMcq(s,h,a,n,false)));paraQs(1).forEach(s=>add('Đọc',s,(h,a,n)=>paraQ(s,h,a,n)));
   S(1).forEach(s=>add('Viết',s,(h,a,n)=>orderQ(s,h,a,n)));S(1).forEach(s=>add('Viết',s,(h,a,n)=>transQ(s,h,a,n)));take(prioSent(FIX),1).forEach(s=>add('Viết',s,(h,a,n)=>transQ(s,h,a,n,'fix')));
   return Q}
+// Wrong answers of the last test, asked again until right (kept in memory only; after a reload "Sửa bài" opens the missed words as cards).
+let MBAD=[];
+function monthFix(){gram(null);keyH=null;let good=false;
+  if(!MBAD.length){mark('mfix');st.innerHTML='<div class="q">Sửa bài xong</div><p class="lbl">Bạn đã làm đúng lại mọi câu sai.</p><button class="btn pri" id="mp">Về Lộ trình</button>';$('mp').onclick=()=>go('plan');return}
+  const q=MBAD[0];q.run(`<div class="meta"><span>Sửa bài · ${q.sec}</span><span>Còn ${MBAD.length} câu</span></div>`,ok=>{good=ok},()=>{MBAD.shift();if(!good)MBAD.push(q);monthFix()})}
 function monthRun(k){const Q=monthItems(),res=[];let i=0;
   const next=()=>{if(i>=Q.length)return fin();const q=Q[i];
     q.run(`<div class="prog"><i style="width:${i/Q.length*100}%"></i></div><div class="meta"><span>Kiểm tra ${mName(k)} · ${q.sec} · câu ${i+1}/${Q.length}</span><span>Đúng ${res.filter(Boolean).length}</span></div>`,ok=>{res[i]=ok},()=>{if(!res[i])missPush([],q.x);i++;next()})};
   const fin=()=>{const parts={};Q.forEach((q,j)=>{const p=parts[q.sec]||(parts[q.sec]=[0,0]);p[0]+=res[j]?1:0;p[1]++});
     const ok=res.filter(Boolean).length,pct=Math.round(ok/Q.length*100),bad=Q.filter((_,j)=>!res[j]),gs=[...new Set(bad.filter(q=>q.g).map(q=>q.g))],H=store.get('monthly',{});
     if(!H[k]||pct>H[k].pct){H[k]={pct,parts};store.set('monthly',H)}   // best try counts
-    bad.filter(q=>q.sec==='Từ vựng').forEach(q=>stars.add(q.x.id));store.set('stars',[...stars]);mark('monthly');gain(100);gram(null);keyH=null;
+    bad.filter(q=>q.sec==='Từ vựng').forEach(q=>stars.add(q.x.id));store.set('stars',[...stars]);mark('monthly');MBAD=bad;if(!bad.length)mark('mfix');gain(100);gram(null);keyH=null;
     st.innerHTML=`<div class="lbl">Kiểm tra ${mName(k)}: kết quả</div><div class="big" style="color:${pct>=80?'var(--ok)':'var(--red)'}">${pct}%</div><p>Đúng ${ok}/${Q.length} câu. ${pct>=80?'Đạt!':'Chưa đạt 80%, ôn phần yếu rồi làm lại.'}</p>
     <table class="gt"><tbody>${Object.entries(parts).map(([n,[a,b]])=>`<tr><td>${esc(n)}</td><td><b style="color:${a/b>=.8?'var(--ok)':'var(--red)'}">${a}/${b}</b></td></tr>`).join('')}</tbody></table>
-    <div class="bar" style="margin-top:12px">${gs.length?`<button class="btn pri" id="mg">Luyện ${gs.length} điểm ngữ pháp sai</button>`:''}<button class="btn" id="mb">Về trang kiểm tra tháng</button></div>
+    <div class="bar" style="margin-top:12px">${bad.length?`<button class="btn pri" id="mx">Sửa ${bad.length} câu sai</button>`:''}${gs.length?`<button class="btn" id="mg">Luyện ${gs.length} điểm ngữ pháp sai</button>`:''}<button class="btn" id="mb">Về trang kiểm tra tháng</button></div>
     ${bad.length?`<ul class="res">${bad.map(q=>`<li><span class="hz">${esc(q.x.h)}</span><span><span style="color:var(--red)">${esc(q.x.p)}</span> · ${esc(q.x.v)}${q.g?` · <b>${esc(q.g.t)}</b>`:''}</span></li>`).join('')}</ul>`:''}`;
-    $('mb').onclick=monthly;if($('mg'))$('mg').onclick=()=>{go('grammar');gpractice(gs.map(g=>g.id))}};
+    $('mb').onclick=monthly;if($('mx'))$('mx').onclick=monthFix;if($('mg'))$('mg').onclick=()=>{go('grammar');gpractice(gs.map(g=>g.id))}};
   next()}
 
 /* ---------- NHẬT KÝ NGÀY + LỘ TRÌNH ---------- */
@@ -893,13 +903,13 @@ function prioSent(list,okEx){const seen=new Set(),out=[];
     if(!c.length&&okEx){const w=ALL.find(x=>x.h===h);if(w)c=((window.EX||{})[h]||[]).slice(1).map((e,j)=>{const[zh,py,vi]=e.split('|');return{id:20000+w.id*10+j,t:tok(zh),h:zh,p:py,v:vi}}).filter(s=>s.v&&!seen.has(s.h)&&okEx(s))}
     if(c.length){const s=fresh(c)[0];seen.add(s.h);out.push(s)}}
   return[...out,...fresh(list.filter(s=>!seen.has(s.h)))]}
-fetch('plan.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.plans){if(new Date().getDay()!==0)for(const m in d.plans)d.plans[m]=d.plans[m].map((t,_,l)=>t.go!=='paper'?t:l.some(x=>x.go==='cards')?{go:'sound',t:'Phân biệt âm',s:'Một lượt cặp âm dễ nhầm.',words:t.words}:{go:'cards',t:'Thẻ ghi nhớ: ôn từ của lộ trình',s:(t.words||[]).join(' · '),words:t.words});   // handwriting only on Sundays; other days swap it so the task count stays the same
+if(testDay())CP=testPlan();else fetch('plan.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.plans){if(new Date().getDay()!==0)for(const m in d.plans)d.plans[m]=d.plans[m].map((t,_,l)=>t.go!=='paper'?t:l.some(x=>x.go==='cards')?{go:'sound',t:'Phân biệt âm',s:'Một lượt cặp âm dễ nhầm.',words:t.words}:{go:'cards',t:'Thẻ ghi nhớ: ôn từ của lộ trình',s:(t.words||[]).join(' · '),words:t.words});   // handwriting only on Sundays; other days swap it so the task count stays the same
   CP=d;if(mode==='plan')plan();else if(mode==='overview')overview()}}).catch(()=>{});
 const CPGO=['cards','paper','sound','skills','hskk','test','exam','learn','write','match','tower','monthly'];
-function cpGo(g,it){if(g==='gramdrill'){go('grammar');gpractice((it&&it.gram)||[]);return}if(g==='gramcycle'){go('grammar');const ids=gcycle().map(x=>x.id);gpractice(ids,()=>{store.set('gcur',(store.get('gcur',0)+ids.length)%gOrder().length);ids.forEach(id=>GT[id]=true);store.set('gram',GT);mark('gcycle')});return}if(g==='lost'){PRIO=LOST;go('cards');cardsPrio();return}if(g==='miss'){PRIO=missWords();go('cards');cardsPrio();return}PRIO=it&&Array.isArray(it.words)?it.words:null;if(g==='cards'){go('cards');cardsPrio()}else if(g==='paper'){go('paper');paperPrio()}else if(g==='skills'&&it&&SKILLS[it.skill]){go('skills');skillRun(it.skill)}else if(g==='neww'){const nb=NEWB.findIndex((_,j)=>!LS.done.includes(BASEL+j));go('learn');startLesson(nb>=0?BASEL+nb:BASEL+NEWB.length-1)}
+function cpGo(g,it){if(g==='gramdrill'){go('grammar');gpractice((it&&it.gram)||[]);return}if(g==='gramcycle'){go('grammar');const ids=gcycle().map(x=>x.id);gpractice(ids,()=>{store.set('gcur',(store.get('gcur',0)+ids.length)%gOrder().length);ids.forEach(id=>GT[id]=true);store.set('gram',GT);mark('gcycle')});return}if(g==='mfix'){PRIO=null;if(MBAD.length){go('monthly');monthFix()}else if(mDue()||!missWords().length)go('monthly');else cpGo('miss');return}if(g==='lost'){PRIO=LOST;go('cards');cardsPrio();return}if(g==='miss'){PRIO=missWords();go('cards');cardsPrio();return}PRIO=it&&Array.isArray(it.words)?it.words:null;if(g==='cards'){go('cards');cardsPrio()}else if(g==='paper'){go('paper');paperPrio()}else if(g==='skills'&&it&&SKILLS[it.skill]){go('skills');skillRun(it.skill)}else if(g==='neww'){const nb=NEWB.findIndex((_,j)=>!LS.done.includes(BASEL+j));go('learn');startLesson(nb>=0?BASEL+nb:BASEL+NEWB.length-1)}
   else if(g==='hskmap')location.href='hsk-map/';else if(CPGO.includes(g))go(g)}
 // Which day-log key each plan task fills when it is done in the app (HSK Map writes 'hskmap' into the same log).
-const CPKEY={gramdrill:'gram',gramcycle:'gcycle',neww:'neww',cards:'cards',paper:'paper',sound:'sound',skills:'skills',hskk:'hskk',test:'review',exam:'exam',hskmap:'hskmap',learn:'lesson',write:'review',match:'match',tower:'tower',monthly:'monthly'};
+const CPKEY={gramdrill:'gram',gramcycle:'gcycle',neww:'neww',cards:'cards',paper:'paper',sound:'sound',skills:'skills',hskk:'hskk',test:'review',exam:'exam',hskmap:'hskmap',learn:'lesson',write:'review',match:'match',tower:'tower',monthly:'monthly',mfix:'mfix'};
 function cpState(){const mins=['30','60','90'].filter(m=>Array.isArray(CP.plans[m]));let m=store.get('cp-min',null);if(!mins.includes(m))m=mins.includes(String(PL&&PL.min))?String(PL.min):mins[0];
   const d=new Date(),td=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,
     // ticks belong to the day they were made: an old plan shown on a later day starts unticked
@@ -907,11 +917,11 @@ function cpState(){const mins=['30','60','90'].filter(m=>Array.isArray(CP.plans[
     auto=j=>!!lg[ts[j].go==='skills'&&ts[j].skill?'sk-'+ts[j].skill:CPKEY[ts[j].go]],done=ts.map((_,j)=>man.includes(j)||auto(j));return{mins,m,ts,mk,done,td}}
 function cpHTML(){if(!CP)return'';const{mins,m,ts,done,td}=cpState();if(!mins.length)return'';const nd=done.filter(Boolean).length;
   return `<div class="q">Lộ trình hôm nay</div><p class="lbl">${esc(CP.label||CP.date)}${CP.date!==td?' · lộ trình gần nhất, nhắn Claude "học" để có lộ trình hôm nay':''}${CP.title?' · '+esc(CP.title):''}</p>
-  <div class="bar" role="group" aria-label="Thời gian học">${mins.map(x=>`<button class="btn ${x===m?'pri':''}" data-cpm="${x}" aria-pressed="${x===m}">${x} phút</button>`).join('')}</div>
+  ${CP.test?'':`<div class="bar" role="group" aria-label="Thời gian học">${mins.map(x=>`<button class="btn ${x===m?'pri':''}" data-cpm="${x}" aria-pressed="${x===m}">${x} phút</button>`).join('')}</div>`}
   <p class="lbl">${nd>=ts.length?'🎉 Xong lộ trình hôm nay!':`Đã xong ${nd}/${ts.length} việc`}</p><div class="prog"><i style="width:${Math.min(100,nd/ts.length*100)}%"></i></div>
-  ${mDue()?`<div class="tower"><button class="floor" data-cpmon><span class="n">🗓️</span><span><span class="t">Kiểm tra ${mName(mDue())}</span><br><span class="s">30 câu, 15–20 phút, mọi từ và ngữ pháp đã học</span></span><span class="small">Làm ngay →</span></button></div>`:''}
-  ${missWords().length?`<div class="tower"><div class="floor" data-cpmiss role="button" tabindex="0"><span class="n" style="color:var(--red)">✗</span><span><span class="t">Ôn ${missWords().length} từ làm sai</span><br><span class="s">${esc(missWords().slice(0,10).join(' · '))}${missWords().length>10?' …':''} – từ sai nhiều nhất ra trước</span></span><span class="small">Làm ngay → <button class="btn" data-missclr style="min-height:32px;padding:0 10px;margin-left:6px">Đã thuộc, xóa</button></span></div></div>`:''}
-  ${LOST.length?`<div class="tower"><div class="floor" data-cplost role="button" tabindex="0"><span class="n" style="color:#d9a520">★</span><span><span class="t">Học lại ${LOST.length} thành bị mất</span><br><span class="s">${esc(LOST.slice(0,8).join(' · '))}${LOST.length>8?' …':''} – thẻ trước, rồi sang HSK Map 🏹 Công thành để chiếm lại</span></span><span class="small">Làm ngay →</span></div></div>`:''}
+  ${!CP.test&&mDue()?`<div class="tower"><button class="floor" data-cpmon><span class="n">🗓️</span><span><span class="t">Kiểm tra ${mName(mDue())}</span><br><span class="s">30 câu, 15–20 phút, mọi từ và ngữ pháp đã học</span></span><span class="small">Làm ngay →</span></button></div>`:''}
+  ${!CP.test&&missWords().length?`<div class="tower"><div class="floor" data-cpmiss role="button" tabindex="0"><span class="n" style="color:var(--red)">✗</span><span><span class="t">Ôn ${missWords().length} từ làm sai</span><br><span class="s">${esc(missWords().slice(0,10).join(' · '))}${missWords().length>10?' …':''} – từ sai nhiều nhất ra trước</span></span><span class="small">Làm ngay → <button class="btn" data-missclr style="min-height:32px;padding:0 10px;margin-left:6px">Đã thuộc, xóa</button></span></div></div>`:''}
+  ${!CP.test&&LOST.length?`<div class="tower"><div class="floor" data-cplost role="button" tabindex="0"><span class="n" style="color:#d9a520">★</span><span><span class="t">Học lại ${LOST.length} thành bị mất</span><br><span class="s">${esc(LOST.slice(0,8).join(' · '))}${LOST.length>8?' …':''} – thẻ trước, rồi sang HSK Map 🏹 Công thành để chiếm lại</span></span><span class="small">Làm ngay →</span></div></div>`:''}
   <div class="tower">${ts.map((it,j)=>`<div class="floor" data-cpj="${j}" role="button" tabindex="0"><button class="n" data-cpt="${j}" aria-label="Đánh dấu xong việc ${j+1}" style="background:none;border:2px solid var(--line);border-radius:50%;width:40px;height:40px;cursor:pointer;color:${done[j]?'var(--ok)':'var(--red)'}">${done[j]?'✓':j+1}</button><span><span class="t">${esc(it.go==='gramcycle'?'Ôn ngữ pháp từ đầu: '+gcycle().map(g=>g.t).join(' · '):it.t)}</span><br><span class="s">${esc(it.go==='gramcycle'?gcycleNote():it.s||'')}</span></span><span class="small">${done[j]?'Xong':(it.go&&it.go!=='none'?'Làm ngay →':'')}</span></div>`).join('')}</div>
   <p class="small">Làm xong trong app (hoặc trong HSK Map) là việc tự đánh dấu ✓. Việc không đo được thì bấm số ở đầu dòng.</p>`}
 function cpBind(){if(!CP)return;const{m:mm,mk:k}=cpState();
