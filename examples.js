@@ -2,6 +2,8 @@
 // App ghép thêm các câu trong ngân hàng câu có chứa từ đó, tối đa 3 câu.
 window.EX = {
 "用":["Dùng. 用 + đồ vật + động từ = dùng cái gì để làm gì.", "我用手机听音乐。|wǒ yòng shǒujī tīng yīnyuè.|Tôi dùng điện thoại nghe nhạc.", "我可以用你的电脑吗？|wǒ kěyǐ yòng nǐ de diànnǎo ma?|Tôi dùng máy tính của bạn được không?"],
+"站":["Ga, trạm, bến. 火车站 = ga tàu; 地铁站 = ga tàu điện ngầm. Lượng từ là 个.", "去火车站怎么走？|qù huǒchēzhàn zěnme zǒu?|Đến ga tàu đi thế nào?", "火车站在超市旁边。|huǒchēzhàn zài chāoshì pángbiān.|Ga tàu ở cạnh siêu thị.", "我在火车站等你。|wǒ zài huǒchēzhàn děng nǐ.|Tôi đợi bạn ở ga tàu."],
+"就":["Thì, liền. 要是 A，就 B = nếu A thì B; 就 đứng sau chủ ngữ, trước động từ.", "要是明天下雨，我就不去了。|yàoshi míngtiān xià yǔ, wǒ jiù bú qù le.|Nếu mai mưa thì tôi không đi.", "要是太贵，我就不买了。|yàoshi tài guì, wǒ jiù bù mǎi le.|Nếu đắt quá thì tôi không mua.", "他十点就睡觉了。|tā shí diǎn jiù shuìjiào le.|Mới 10 giờ anh ấy đã ngủ rồi."],
 "跳":["Nhảy. 跳舞 = nhảy múa; 跳芭蕾 = múa ba lê.", "她会跳芭蕾。|tā huì tiào bālěi.|Cô ấy biết múa ba lê.", "我不会跳舞。|wǒ bú huì tiàowǔ.|Tôi không biết nhảy."],
 "有意思":["Thú vị, hay. Phủ định: 没有意思 / 没意思 (chán).", "这个电影很有意思。|zhège diànyǐng hěn yǒu yìsi.|Phim này rất hay.", "我觉得汉语很有意思。|wǒ juéde Hànyǔ hěn yǒu yìsi.|Tôi thấy tiếng Hán rất thú vị."],
 "票":["Vé (xe, tàu, máy bay, phim). Lượng từ là 张.", "我想买两张电影票。|wǒ xiǎng mǎi liǎng zhāng diànyǐng piào.|Tôi muốn mua hai vé xem phim.", "这张票多少钱？|zhè zhāng piào duōshao qián?|Vé này bao nhiêu tiền?", "飞机票太贵了。|fēijī piào tài guì le.|Vé máy bay đắt quá."],
@@ -392,6 +394,7 @@ window.MW = {
 "汉字": "个|gè",
 "课": "节|jié",
 "房间": "个|gè",
+"站": "个|gè",
 "教室": "个|gè",
 "书": "本|běn",
 "词典": "本|běn",

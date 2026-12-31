@@ -62,7 +62,7 @@ window.GRAM = [
 {id:'2-17',lv:1,t:'还 (vẫn, còn, thêm)',d:'还没 = vẫn chưa; 还要 = còn muốn nữa; 还 + adj = cũng tạm.',e:'他还没来。|tā hái méi lái.|Anh ấy vẫn chưa đến.',r:'还(?!是)'},
 {id:'2-19',lv:1,t:'再 + động từ',d:'"Lại, nữa" cho việc CHƯA làm: 再说一遍; 明天再来.',e:'请再说一遍。|qǐng zài shuō yí biàn.|Xin nói lại một lần.',r:'再'},
 {id:'2-23',lv:1,t:'对 + người/việc',d:'"Đối với": 对我很好; 对……感兴趣 (HSK3).',e:'老师对我们很好。|lǎoshī duì wǒmen hěn hǎo.|Thầy cô rất tốt với chúng tôi.',r:'对(?!不起|面)'},
-{id:'2-25',lv:1,t:'非常 + tính từ',d:'"Vô cùng" (mạnh hơn 很), đứng ngay trước tính từ, không dùng 是.',e:'我的新衣服非常好看。|wǒ de xīn yīfu fēicháng hǎokàn.|Quần áo mới của tôi rất đẹp.',r:'非常'},
+{id:'2-25',lv:1,t:'非常 + tính từ',d:'"Vô cùng" (mạnh hơn 很), đứng ngay trước tính từ, không dùng 是.',e:'我的新衣服非常好看。|wǒ de xīn yīfu fēicháng hǎokàn.|Quần áo mới của tôi vô cùng đẹp.',r:'非常'},
 {id:'2-27',lv:1,t:'要 + động từ / danh từ',d:'"Muốn, cần, sẽ" (mạnh hơn 想). 要 + khoảng thời gian = mất bao lâu.',e:'我要一杯咖啡。|wǒ yào yì bēi kāfēi.|Tôi muốn một cốc cà phê.',r:'要'},
 // ---------- HSK 2 (HSK 3.0, sách "Ngữ pháp HSK2.pdf") ----------
 {id:"h2-01",lv:2,t:"Hậu tố 面: 上面 · 下面 · 里面 · 外面 · 前面 · 后面",d:"面 sau phương vị = phía, mặt (giống 边). 桌子上面 = trên mặt bàn.",e:"书包在椅子下面。|shūbāo zài yǐzi xiàmian.|Cặp sách ở dưới ghế.",r:"面"},
