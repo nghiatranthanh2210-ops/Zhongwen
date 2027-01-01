@@ -630,11 +630,15 @@ function skills(){
   st.innerHTML=`<div class="q">Nghe · Nói · Đọc · Viết</div><p class="lbl">Mỗi bài 10 câu, chỉ dùng câu có ngữ pháp đã học (${G.filter(gLearned).length} điểm, xem tab Ngữ pháp) và từ của nhóm đang chọn. Điểm cao nhất càng cao thì câu càng dài và khó. Đúng từ 80% trở lên là qua (+40 điểm).</p>
   <div class="tower">${Object.entries(SKILLS).map(([k,s])=>`<button class="floor" data-k="${k}"><span class="n">${s[0]}</span><span><span class="t">${s[1]}</span><br><span class="s">${s[2]}</span></span><span class="small">${SK[k]!=null?'Cao nhất '+SK[k]+'%':''}</span></button>`).join('')}</div>`;
   keyH=null;gram(null);st.querySelectorAll('.floor').forEach(b=>b.onclick=()=>skillRun(b.dataset.k))}
-function skillRun(k){const w=prioFirst(words()),half=k==='listen'||k==='speak',
-  ss=k==='para'?paraQs(5):prioSent(k==='fix'?FIX:pool(k),k==='fix'?null:()=>true).slice(0,half?5:10).sort((a,b)=>a.h.length-b.h.length),R={i:0,ok:0,wrong:[]};
+// Sentences missed in dictation / speaking: up to 4 come back in each new round of that skill until answered right.
+const SMISS=store.get('smiss',{dict:{},sayVi:{}});
+const SMISS_SEEDS=[['2027-01-01',{dict:['你看一下儿。|nǐ kàn yíxiàr.|Bạn xem thử đi.','狗在门外边。|gǒu zài mén wàibian.|Con chó ở ngoài cửa.','请在前边停车。|qǐng zài qiánbian tíng chē.|Xin dừng xe ở phía trước.','他十点就睡觉了。|tā shí diǎn jiù shuìjiào le.|Mới 10 giờ anh ấy đã ngủ rồi.','我早上差一刻八点去公司。|wǒ zǎoshang chà yí kè bā diǎn qù gōngsī.|Tôi đi đến công ty lúc 8 giờ kém 15 sáng.','要是你有空儿，我们去看电影吧。|yàoshi nǐ yǒu kòngr, wǒmen qù kàn diànyǐng ba.|Nếu bạn rảnh, mình đi xem phim nhé.','它在椅子上。|tā zài yǐzi shang.|Nó ở trên ghế.','王先生，您好！|Wáng xiānsheng, nín hǎo!|Chào ông Vương!','我的一天早上六点开始。|wǒ de yì tiān zǎoshang liù diǎn kāishǐ.|Một ngày của tôi bắt đầu lúc 6 giờ sáng.','你汉语很好！哪里哪里。|nǐ Hànyǔ hěn hǎo! nǎlǐ nǎlǐ.|Tiếng Hán bạn giỏi quá! Đâu có.','他有两辆摩托车。|tā yǒu liǎng liàng mótuōchē.|Anh ấy có hai chiếc xe máy.','讲座几点开始？下午五点半开始。|jiǎngzuò jǐ diǎn kāishǐ? xiàwǔ wǔ diǎn bàn kāishǐ.|Buổi tọa đàm mấy giờ bắt đầu? 5 giờ rưỡi chiều bắt đầu.','我想买一些水果，你知道哪儿有水果店吗？|wǒ xiǎng mǎi yìxiē shuǐguǒ, nǐ zhīdào nǎr yǒu shuǐguǒdiàn ma?|Tôi muốn mua ít trái cây, bạn có biết ở đâu có tiệm trái cây không?'],sayVi:['要是明天下雨，我就不去了。|yàoshi míngtiān xià yǔ, wǒ jiù bú qù le.|Nếu mai mưa thì tôi không đi.']}]];
+for(const[tag,o]of SMISS_SEEDS)if(!store.get('smissseed-'+tag,0)){for(const k in o)o[k].forEach(e=>{const[h,p,v]=e.split('|');SMISS[k][h]={t:tok(h),h,p,v}});store.set('smiss',SMISS);store.set('smissseed-'+tag,1)}
+function skillRun(k){const w=prioFirst(words()),half=k==='listen'||k==='speak',sm=SMISS[k],back=sm?shuf(Object.values(sm)).slice(0,4):[],
+  ss=k==='para'?paraQs(5):[...back,...prioSent(k==='fix'?FIX:pool(k),k==='fix'?null:()=>true).filter(s=>!sm||!sm[s.h])].slice(0,half?5:10).sort((a,b)=>a.h.length-b.h.length),R={i:0,ok:0,wrong:[]};
   const next=()=>{if(R.i>=10)return fin();const i=R.i,head=`<div class="prog"><i style="width:${i*10}%"></i></div><div class="meta"><span>${SKILLS[k][1]} · ${lvName(k)} · câu ${i+1}/10</span><span>Đúng ${R.ok}</span></div>`;
     const s=ss[(half?i>>1:i)%ss.length],wd=w.length?w[(half?i>>1:i>>2)%w.length]:null,nx=()=>{R.i++;next()};
-    const on=item=>ok=>{if(ok)R.ok++;else missPush(R.wrong,item)};
+    const on=item=>ok=>{if(ok)R.ok++;else missPush(R.wrong,item);if(sm){if(ok)delete sm[item.h];else sm[item.h]=item;store.set('smiss',SMISS)}};
     if(k==='listen'){if(i%2===0||!wd)sentMcq(s,head,on(s),nx,true);else listenType(wd,head,on(wd),nx)}
     else if(k==='speak'){const it=(i%2===0||!wd)?s:wd;speakQ(it,head,on(it),nx)}
     else if(k==='read')sentMcq(s,head,on(s),nx,false);
@@ -767,7 +771,9 @@ function transQ(x,head,onAns,onNext,kind){
   $('ti').focus();gram(x,false);let done=false;if(kind==='dict'){$('pl').onclick=()=>{say(x.h);$('ti').focus()};setTimeout(()=>say(x.h),250)}
   // 要 + verb is also right where the key has 想 + verb (want). shortcut: only skips 想 + 家/人/法/起/到/你/他/她/我 (miss/think), extend if another meaning slips through
   const YAO=/想(?![家人法起到你他她我])/g;
-  const grade=v=>{if(/[一-鿿]/.test(v)){const T=t=>kind==='dict'?plain(t).replace(/[她它]/g,'他'):plain(t),a=T(v),b=T(x.h),b2=kind==='dict'?b:plain(x.h.replace(YAO,'要'));return a===b||a===b2?2:sim(a,b)>=.85?-1:0}
+  // shortcut: two equal wordings (去上班 = 上班; 大部分越南人 = 越南人大部分), typed hanzi only; add more when a right answer is refused
+  const same=t=>t.replace(/去上班/g,'上班').replace(/大部分([^，。]{0,3}人)/g,'$1大部分');
+  const grade=v=>{if(/[一-鿿]/.test(v)){const T=t=>kind==='dict'?plain(t).replace(/[她它]/g,'他'):same(plain(t)),a=T(v),b=T(x.h),b2=kind==='dict'?b:same(plain(x.h.replace(YAO,'要')));return a===b||a===b2?2:sim(a,b)>=.85?-1:0}
     const a=nP(v),b=nP(x.p),b2=nP(x.p.replace(/xiǎng(\s+)(?!jiā|rén|fǎ|qǐ|dào|nǐ|tā|wǒ)/g,'yào$1'));return a===b||a===b2?2:strip(a)===strip(b)||strip(a)===strip(b2)?1:0};
   const fin=r=>{if(done)return;done=true;const ok=r>0;$('ti').disabled=true;say(x.h);gram(x,true);gain(ok?20:0);
     fbShow(ok,x,onAns,onNext,r===2?'Chính xác!':r===1?'Đúng, nhưng thiếu/sai dấu thanh':r===-1?'Gần đúng, còn sai vài chữ':'Chưa đúng');if(x.why)$('fb').insertAdjacentHTML('beforeend',`<br>💡 ${esc(x.why)}`);
