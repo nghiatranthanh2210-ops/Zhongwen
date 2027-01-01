@@ -1,6 +1,16 @@
 // Giải thích + câu ví dụ cho từng từ (Claude soạn). Dạng: "từ": ["giải thích", "câu|pinyin|nghĩa", ...]
 // App ghép thêm các câu trong ngân hàng câu có chứa từ đó, tối đa 3 câu.
 window.EX = {
+"真":["Thật, thật là. 真 + tính từ, dùng để khen/cảm thán, không thêm 了 hay 很: 真好看！", "这首歌真好听！|zhè shǒu gē zhēn hǎotīng!|Bài hát này hay thật!", "今天真冷！|jīntiān zhēn lěng!|Hôm nay lạnh thật!", "你的新衣服真漂亮！|nǐ de xīn yīfu zhēn piàoliang!|Quần áo mới của bạn đẹp thật!"],
+"小":["Nhỏ. Trái nghĩa với 大. Đọc xiǎo (thanh 3), khác 少 shǎo = ít.", "我的房间很小。|wǒ de fángjiān hěn xiǎo.|Phòng của tôi rất nhỏ.", "他家有一只小猫。|tā jiā yǒu yì zhī xiǎo māo.|Nhà anh ấy có một con mèo nhỏ.", "这张桌子有点儿小。|zhè zhāng zhuōzi yǒudiǎnr xiǎo.|Cái bàn này hơi nhỏ."],
+"漂亮":["Đẹp (người, đồ vật, nơi chốn). 亮 đọc nhẹ: piàoliang.", "你姐姐很漂亮。|nǐ jiějie hěn piàoliang.|Chị gái bạn rất đẹp.", "这件衣服真漂亮！|zhè jiàn yīfu zhēn piàoliang!|Bộ đồ này đẹp thật!", "岘港很漂亮。|Xiàngǎng hěn piàoliang.|Đà Nẵng rất đẹp."],
+"穿":["Mặc (quần áo), đi (giày). Lượng từ của 衣服 là 件.", "今天很冷，你多穿一件衣服吧。|jīntiān hěn lěng, nǐ duō chuān yí jiàn yīfu ba.|Hôm nay lạnh, bạn mặc thêm một áo đi.", "她喜欢穿新衣服。|tā xǐhuan chuān xīn yīfu.|Cô ấy thích mặc quần áo mới.", "你明天穿什么？|nǐ míngtiān chuān shénme?|Ngày mai bạn mặc gì?"],
+"唱":["Hát. 唱歌 = ca hát, động từ ly hợp: 唱一首歌.", "你会唱中文歌吗？|nǐ huì chàng Zhōngwén gē ma?|Bạn biết hát bài tiếng Trung không?", "我喜欢唱歌。|wǒ xǐhuan chàng gē.|Tôi thích hát.", "她唱得很好听。|tā chàng de hěn hǎotīng.|Cô ấy hát rất hay."],
+"歌":["Bài hát. Lượng từ là 首 shǒu: 一首歌. Đọc gē (thanh 1), cùng âm với 哥.", "我想听一首中文歌。|wǒ xiǎng tīng yì shǒu Zhōngwén gē.|Tôi muốn nghe một bài hát tiếng Trung.", "这首歌很好听。|zhè shǒu gē hěn hǎotīng.|Bài hát này rất hay.", "他会弹这首歌。|tā huì tán zhè shǒu gē.|Anh ấy biết đàn bài này."],
+"好听":["Hay, êm tai (nghe). 好 + động từ: 好吃 ngon, 好看 đẹp, 好听 hay.", "这首歌真好听！|zhè shǒu gē zhēn hǎotīng!|Bài hát này hay thật!", "你觉得哪首歌好听？|nǐ juéde nǎ shǒu gē hǎotīng?|Bạn thấy bài nào hay?", "他的吉他很好听。|tā de jítā hěn hǎotīng.|Tiếng guitar của anh ấy rất hay."],
+"车":["Xe. Lượng từ là 辆: 一辆车.", "他家有两辆车。|tā jiā yǒu liǎng liàng chē.|Nhà anh ấy có hai chiếc xe.", "我的车在公司前边。|wǒ de chē zài gōngsī qiánbian.|Xe của tôi ở trước công ty.", "这辆车太贵了。|zhè liàng chē tài guì le.|Chiếc xe này đắt quá."],
+"开车":["Lái ô tô. Xe máy, xe đạp thì dùng 骑. Biết lái = 会开车.", "你会开车吗？|nǐ huì kāichē ma?|Bạn biết lái xe không?", "他每天开车去上班。|tā měitiān kāichē qù shàngbān.|Anh ấy lái xe đi làm mỗi ngày.", "喝了酒就不能开车。|hē le jiǔ jiù bù néng kāichē.|Uống rượu rồi thì không được lái xe."],
+"小时":["Giờ đồng hồ, chỉ THỜI LƯỢNG: 两个小时 = 2 tiếng. Khác 点 (mấy giờ): 两点 = 2 giờ. Đứng SAU động từ.", "我每天学习一个小时。|wǒ měitiān xuéxí yí ge xiǎoshí.|Mỗi ngày tôi học một tiếng.", "他睡了八个小时。|tā shuì le bā ge xiǎoshí.|Anh ấy đã ngủ tám tiếng.", "电影有两个小时。|diànyǐng yǒu liǎng ge xiǎoshí.|Phim dài hai tiếng."],
 "用":["Dùng. 用 + đồ vật + động từ = dùng cái gì để làm gì.", "我用手机听音乐。|wǒ yòng shǒujī tīng yīnyuè.|Tôi dùng điện thoại nghe nhạc.", "我可以用你的电脑吗？|wǒ kěyǐ yòng nǐ de diànnǎo ma?|Tôi dùng máy tính của bạn được không?"],
 "站":["Ga, trạm, bến. 火车站 = ga tàu; 地铁站 = ga tàu điện ngầm. Lượng từ là 个.", "去火车站怎么走？|qù huǒchēzhàn zěnme zǒu?|Đến ga tàu đi thế nào?", "火车站在超市旁边。|huǒchēzhàn zài chāoshì pángbiān.|Ga tàu ở cạnh siêu thị.", "我在火车站等你。|wǒ zài huǒchēzhàn děng nǐ.|Tôi đợi bạn ở ga tàu."],
 "就":["Thì, liền. 要是 A，就 B = nếu A thì B; 就 đứng sau chủ ngữ, trước động từ.", "要是明天下雨，我就不去了。|yàoshi míngtiān xià yǔ, wǒ jiù bú qù le.|Nếu mai mưa thì tôi không đi.", "要是太贵，我就不买了。|yàoshi tài guì, wǒ jiù bù mǎi le.|Nếu đắt quá thì tôi không mua.", "他十点就睡觉了。|tā shí diǎn jiù shuìjiào le.|Mới 10 giờ anh ấy đã ngủ rồi."],
@@ -351,6 +361,7 @@ window.EX = {
 
 // Lượng từ đi kèm danh từ, hiện cạnh nghĩa sau mỗi câu trả lời. Dạng: "từ": "lượng từ|pinyin"
 window.MW = {
+"小时": "个|gè",
 "票": "张|zhāng",
 "饭馆": "个|gè",
 "杯子": "个|gè",
