@@ -835,6 +835,11 @@ function paraQ(s,head,onAns,onNext){const opts=shuf([s.h,...s.no]);gram(null);
   keyH=e=>{if(!done&&/^[1-3]$/.test(e.key))pick(bs[e.key-1]);else if(done&&e.key==='Enter'){e.preventDefault();onNext()}}}
 // Real mistakes from the chat practice (project note tu-moi-buoi-hoc.md): [wrong, right, pinyin, meaning, why]. Claude adds new ones after each session.
 const FIX=[
+['要是明天下雨，我就在家听音乐两小时。','要是明天下雨，我就在家听两个小时音乐。','yàoshi míngtiān xià yǔ, wǒ jiù zài jiā tīng liǎng ge xiǎoshí yīnyuè.','Nếu mai mưa thì tôi ở nhà nghe nhạc hai tiếng.','Thời lượng đứng GIỮA động từ và tân ngữ: 听两个小时音乐, 学一个小时汉语.'],
+['这首歌好听！你会唱吗？','这首歌真好听！你会唱吗？','zhè shǒu gē zhēn hǎotīng! nǐ huì chàng ma?','Bài hát này hay thật! Bạn biết hát không?','Tính từ làm vị ngữ cần 很 / 真 / 非常 đứng trước. "… thật!" = 真 + tính từ.'],
+['我不会辆车，我骑摩托车去公司。','我不会开车，我骑摩托车去公司。','wǒ bú huì kāichē, wǒ qí mótuōchē qù gōngsī.','Tôi không biết lái xe, tôi đi xe máy đến công ty.','开 = lái (động từ); 辆 = chiếc (lượng từ: 一辆车). Xe máy, xe đạp dùng 骑.'],
+['今天我十一点就下班。','今天我十一点就下班了。','jīntiān wǒ shíyī diǎn jiù xiàbān le.','Hôm nay mới 11 giờ tôi đã tan làm rồi.','"Mới… đã… rồi" = giờ + 就 + động từ + 了, không bỏ 了.'],
+['明天我想两个小时。','明天我想运动两个小时。','míngtiān wǒ xiǎng yùndòng liǎng ge xiǎoshí.','Ngày mai tôi muốn tập thể thao hai tiếng.','想 + ĐỘNG TỪ + thời lượng. 运动 = tập thể thao.'],
 ['要是我不喜欢咖啡，我们就喝茶吧。','要是你不喜欢咖啡，我们就喝茶吧。','yàoshi nǐ bù xǐhuan kāfēi, wǒmen jiù hē chá ba.','Nếu bạn không thích cà phê thì chúng ta uống trà nhé.','"Bạn" = 你, "tôi" = 我. Nhìn lại đề xem AI làm việc đó.'],
 ['下班以后你想去健身房。','下班以后我想去健身房。','xiàbān yǐhòu wǒ xiǎng qù jiànshēnfáng.','Sau khi tan làm, tôi muốn đi phòng gym.','Người ta hỏi 你 thì trả lời 我, không chép nguyên 你 từ câu hỏi.'],
 ['吃饭以后，我想睡觉一会儿。','吃饭以后，我想睡一会儿。','chī fàn yǐhòu, wǒ xiǎng shuì yíhuìr.','Sau khi ăn cơm, tôi muốn ngủ một lát.','睡觉 + thời gian thì bỏ 觉: 睡一会儿, 睡八个小时.'],
