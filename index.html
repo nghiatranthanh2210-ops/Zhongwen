@@ -179,7 +179,7 @@ const missWords=()=>Object.keys(MISS).filter(h=>ALL.some(x=>x.h===h)).sort((a,b)
 const LOST=(()=>{try{return JSON.parse(localStorage.getItem('hskmap.lost.v1')||'[]').filter(h=>typeof h==='string')}catch(e){return[]}})();
 if(ALL.some(x=>LOST.includes(x.h)&&!stars.has(x.id))){ALL.forEach(x=>{if(LOST.includes(x.h))stars.add(x.id)});store.set('stars',[...stars])}
 // Words Claude stars after a session (once per tag, so un-starring by hand sticks).
-const STAR_SEEDS=[['2026-12-31b',['开始','讲座','前边','哪里','先生']],['2026-12-31',['站','就','要是','非常','房间','号码','差','呢','几','派']],['2026-12-29',['用','跳','有意思','芭蕾','不过','鸡蛋']],['2026-12-27',['哪','哪儿','那','那儿']],['2026-12-24',['饭馆','商店','只','桌子','椅子','它','它们','台','以后']]];
+const STAR_SEEDS=[['2027-01-01',['一会儿','一下儿','一点儿','一些']],['2026-12-31b',['开始','讲座','前边','哪里','先生']],['2026-12-31',['站','就','要是','非常','房间','号码','差','呢','几','派']],['2026-12-29',['用','跳','有意思','芭蕾','不过','鸡蛋']],['2026-12-27',['哪','哪儿','那','那儿']],['2026-12-24',['饭馆','商店','只','桌子','椅子','它','它们','台','以后']]];
 for(const[tag,ws]of STAR_SEEDS)if(!store.get('starseed-'+tag,0)){ALL.forEach(x=>{if(ws.includes(x.h))stars.add(x.id)});store.set('stars',[...stars]);store.set('starseed-'+tag,1)}
 const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 const nPy=s=>s.toLowerCase().replace(/[\s'’…·-]/g,'');
@@ -780,6 +780,9 @@ function transQ(x,head,onAns,onNext,kind){
 
 /* Đọc đoạn: mỗi đoạn vài câu hỏi. q = [câu hỏi, đáp án đúng, pinyin đáp án, giải thích, ...đáp án sai] */
 const PARA=[
+{h:'今天下午学校有一个讲座，两点半开始。学校在火车站旁边，学校前边有一个超市。现在差一刻一点，我有点儿累，想在家休息一会儿。要是下午不下雨，我就骑自行车去。',
+ p:'jīntiān xiàwǔ xuéxiào yǒu yí gè jiǎngzuò, liǎng diǎn bàn kāishǐ. xuéxiào zài huǒchēzhàn pángbiān, xuéxiào qiánbian yǒu yí gè chāoshì. xiànzài chà yí kè yī diǎn, wǒ yǒudiǎnr lèi, xiǎng zài jiā xiūxi yíhuìr. yàoshi xiàwǔ bú xià yǔ, wǒ jiù qí zìxíngchē qù.',
+ q:[['讲座几点开始？','两点半','liǎng diǎn bàn','两点半开始 = bắt đầu lúc 2 giờ rưỡi.','一点半','差一刻一点'],['学校前边有什么？','超市','chāoshì','学校前边有一个超市. 火车站 ở bên cạnh trường.','火车站','饭馆']]},
 {h:'明天我和同事想去看电影。电影院在超市旁边。一张票八十块，我们买两张，一共一百六十块。电影是晚上七点半的。六点我们在电影院对面的饭馆吃晚饭。',
  p:'míngtiān wǒ hé tóngshì xiǎng qù kàn diànyǐng. diànyǐngyuàn zài chāoshì pángbiān. yì zhāng piào bāshí kuài, wǒmen mǎi liǎng zhāng, yígòng yìbǎi liùshí kuài. diànyǐng shì wǎnshang qī diǎn bàn de. liù diǎn wǒmen zài diànyǐngyuàn duìmiàn de fànguǎn chī wǎnfàn.',
  q:[['两张票一共多少钱？','一百六十块','yìbǎi liùshí kuài','一张票八十块, hai vé là 一百六十块.','八十块','一百八十块'],['他们在哪儿吃晚饭？','饭馆','fànguǎn','在电影院对面的饭馆吃晚饭. 超市 ở bên cạnh rạp phim.','超市','电影院']]},
@@ -813,6 +816,8 @@ function paraQ(s,head,onAns,onNext){const opts=shuf([s.h,...s.no]);gram(null);
   keyH=e=>{if(!done&&/^[1-3]$/.test(e.key))pick(bs[e.key-1]);else if(done&&e.key==='Enter'){e.preventDefault();onNext()}}}
 // Real mistakes from the chat practice (project note tu-moi-buoi-hoc.md): [wrong, right, pinyin, meaning, why]. Claude adds new ones after each session.
 const FIX=[
+['我有点儿累，想睡一下。','我有点儿累，想睡一会儿。','wǒ yǒudiǎnr lèi, xiǎng shuì yíhuìr.','Tôi hơi mệt, muốn ngủ một lát.','一会儿 = một lát (thời gian); 一下儿 = làm thử, làm nhanh (看一下儿, 介绍一下儿).'],
+['要是明天下雨，就我不去了。','要是明天下雨，我就不去了。','yàoshi míngtiān xià yǔ, wǒ jiù bú qù le.','Nếu mai mưa thì tôi không đi nữa.','就 đứng SAU chủ ngữ, trước động từ: 我就…, không nói 就我….'],
 ['电影开始几点？','电影几点开始？','diànyǐng jǐ diǎn kāishǐ?','Phim mấy giờ bắt đầu?','Giờ (kể cả 几点) đứng TRƯỚC động từ: 几点开始, 几点起床.'],
 ['现在二十点一刻，我想吃午饭。','现在十二点一刻，我想吃午饭。','xiànzài shí\'èr diǎn yí kè, wǒ xiǎng chī wǔfàn.','Bây giờ là 12 giờ 15, tôi muốn ăn trưa.','十二 = 12 (10 + 2); 二十 = 20 (2 × 10).'],
 ['八点四十五分是差一刻八点。','八点四十五分是差一刻九点。','bā diǎn sìshíwǔ fēn shì chà yí kè jiǔ diǎn.','8 giờ 45 là 9 giờ kém 15.','差 + số phút + giờ SẮP TỚI: 8:45 → 九点.'],
