@@ -822,6 +822,9 @@ function paraQ(s,head,onAns,onNext){const opts=shuf([s.h,...s.no]);gram(null);
   keyH=e=>{if(!done&&/^[1-3]$/.test(e.key))pick(bs[e.key-1]);else if(done&&e.key==='Enter'){e.preventDefault();onNext()}}}
 // Real mistakes from the chat practice (project note tu-moi-buoi-hoc.md): [wrong, right, pinyin, meaning, why]. Claude adds new ones after each session.
 const FIX=[
+['以后下班，我想在家休息。','下班以后，我想在家休息一会儿。','xiàbān yǐhòu, wǒ xiǎng zài jiā xiūxi yíhuìr.','Tan làm xong, tôi muốn ở nhà nghỉ một lát.','Việc + 以后 = sau khi…: 下班以后 (ngược tiếng Việt). Động từ + 一会儿 = … một lát.'],
+['学校前边有一个饭馆，那面条儿很好吃。','学校前边有一个饭馆，那儿的面条儿很好吃。','xuéxiào qiánbian yǒu yí gè fànguǎn, nàr de miàntiáor hěn hǎochī.','Trước trường có một quán ăn, mì ở đó rất ngon.','"… ở đó" = 那儿的 + danh từ: 那儿的面条儿, 那儿的衣服.'],
+['要是明天下午有空儿，我看电影。','要是明天下午有空儿，我就去看电影。','yàoshi míngtiān xiàwǔ yǒu kòngr, wǒ jiù qù kàn diànyǐng.','Nếu chiều mai rảnh thì tôi đi xem phim.','要是…，chủ ngữ + 就 + động từ. "Đi xem phim" = 去看电影.'],
 ['我有点儿累，想睡一下。','我有点儿累，想睡一会儿。','wǒ yǒudiǎnr lèi, xiǎng shuì yíhuìr.','Tôi hơi mệt, muốn ngủ một lát.','一会儿 = một lát (thời gian); 一下儿 = làm thử, làm nhanh (看一下儿, 介绍一下儿).'],
 ['要是明天下雨，就我不去了。','要是明天下雨，我就不去了。','yàoshi míngtiān xià yǔ, wǒ jiù bú qù le.','Nếu mai mưa thì tôi không đi nữa.','就 đứng SAU chủ ngữ, trước động từ: 我就…, không nói 就我….'],
 ['电影开始几点？','电影几点开始？','diànyǐng jǐ diǎn kāishǐ?','Phim mấy giờ bắt đầu?','Giờ (kể cả 几点) đứng TRƯỚC động từ: 几点开始, 几点起床.'],
